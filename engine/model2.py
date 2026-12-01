@@ -91,6 +91,44 @@ for p in sorted(PO,key=lambda p:p['season']):
     moves[c[0]['i']].append([p['season'],p['destination'] or '',p['origin']]); hit['ok']+=1
 print('portal links',hit)
 for r in pool: r['mv']=[[m[0],m[1]] for m in moves.get(r['i'],[])]
+# Player update (approved by JC Dec. 1, 2026; set ROSTERMOVES=0 to turn off): team rosters fill in transfers the portal data
+# misses (moves before 2021, wrong portal origins, blank destinations). Same CFBD source, read here in the official engine.
+import os as _os, glob as _glob
+RMV=collections.Counter(); RMX=[]
+if _os.environ.get('ROSTERMOVES','1')!='0':
+    ROS=collections.defaultdict(list); RID={}
+    for f in sorted(_glob.glob('/root/cfbd_pull/ros_*.json')):
+        y=int(f[-9:-5])
+        for x in json.load(open(f)):
+            ROS[str(x['id'])].append((y,x['team'],nn(x.get('lastName') or '')))
+            for q in x.get('recruitIds') or []: RID.setdefault(str(q),str(x['id']))
+    def lastn(n): 
+        w=[t for t in re.sub(r'\b(jr|sr|ii|iii|iv|v)\b\.?','',(n or '').lower()).split() if t]
+        return nn(w[-1]) if w else ''
+    for r in pool:
+        aid=str(r.get('athleteId') or '') or RID.get(str(r.get('id') or ''),'')
+        if not aid or aid not in ROS: continue
+        ln=lastn(r['name']); dy=r['d']['year'] if r['d'] else 9999
+        ss=sorted({(y,t) for y,t,l in ROS[aid] if l and (l==ln or ln.endswith(l) or l.endswith(ln)) and r['year']<=y<dy})
+        if not ss: continue
+        seq=[]
+        for y,t in ss:
+            if not seq or seq[-1][1]!=t: seq.append([y,t])
+        mv=[list(m) for m in r['mv']]; before=json.dumps(mv)
+        cur=lambda: next((m[1] for m in reversed(mv) if m[1]),r['committedTo'])
+        for y,t in seq:
+            if t==cur(): continue
+            if t==r['committedTo'] and not mv: continue
+            blank=next((m for m in mv if not m[1] and m[0]<=y+1),None)
+            if blank: blank[1]=t; RMV['filled blank destination']+=1; continue
+            near=next((m for m in mv if m[1] and abs(m[0]-y)<=1 and m[1]!=t),None)
+            if near and not any(t2==near[1] for _,t2 in seq): near[1]=t; RMV['portal destination corrected']+=1; continue
+            if t==r['committedTo'] or any(m[1]==t for m in mv): continue   # no 'returns' from roster listings alone
+            mv.append([y,t]); mv.sort(key=lambda m:m[0]); RMV['added from rosters']+=1
+        if json.dumps(mv)!=before:
+            RMX.append([r['name'],r['year'],r['committedTo'],json.loads(before),mv]); r['mv']=mv
+    print('roster moves',dict(RMV),'players changed',len(RMX))
+    json.dump(RMX,open('data/roster_moves_changed.json','w'))
 json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|{'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open('data/pool2.json','w'))
 print('pool',len(pool),'by class',sorted(collections.Counter(r['year'] for r in pool).items())[:3],'...')
 for y in (2002,2005,2008,2018,2020,2021,2022,2023,2024,2025,2026):
