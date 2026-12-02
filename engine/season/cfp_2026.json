@@ -1,3 +1,31 @@
-{"date": "2026-11-17",
- "source": "College Football Playoff selection committee, third rankings of 2026 (Nov. 17), as published by NCAA.com: https://ncaa.com/news/football/article/2026-11-17/georgia-leads-texas-enters-top-five-third-college-football-playoff-rankings-2026",
- "top25": ["Georgia","Utah","Alabama","UCLA","Texas","Notre Dame","Miami","Indiana","Tennessee","BYU","Wake Forest","Texas Tech","Oregon","Ohio State","Iowa","Kentucky","Boise State","USC","Arizona","Houston","South Carolina","Oklahoma","Louisville","Florida","Ole Miss"]}
+{
+ "date": "2026-11-24",
+ "source": "College Football Playoff selection committee, fourth rankings of 2026 (Nov. 24; games through Nov. 21): https://collegefootballplayoff.com/news/2026/11/24/rankings",
+ "top25": [
+  "Georgia",
+  "Utah",
+  "Texas",
+  "Notre Dame",
+  "Tennessee",
+  "Alabama",
+  "Miami",
+  "Wake Forest",
+  "UCLA",
+  "BYU",
+  "Texas Tech",
+  "Oregon",
+  "Iowa",
+  "Indiana",
+  "USC",
+  "Arizona",
+  "Oklahoma",
+  "Houston",
+  "Louisville",
+  "Florida",
+  "Ohio State",
+  "Ole Miss",
+  "Missouri",
+  "Washington",
+  "Nebraska"
+ ]
+}

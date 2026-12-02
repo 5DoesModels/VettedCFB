@@ -1,11 +1,104 @@
-{"asof": "2026-11-22",
- "note": "FBS head coaching changes during the 2026 season. Sources: blog.rallyfuel.com/college-football-coaching-carousel-2026 (Nov. 2), espn.com 2026 coaching carousel (Nov. 17), gunslingerbuzz.com FBS carousel tracker (Nov. 20), noticiasbo.com 2026 carousel (Nov. 21). Interim left null when no source names one.",
+{
+ "asof": "2026-11-29",
+ "note": "FBS head coaching changes during the 2026 season. Sources: blog.rallyfuel.com/college-football-coaching-carousel-2026 (Nov. 2), espn.com 2026 coaching carousel (Nov. 17), gunslingerbuzz.com FBS carousel tracker (Nov. 20), noticiasbo.com 2026 carousel (Nov. 21). Interim left null when no source names one. Dec. 1 update: espn.com 2026 coaching carousel (Nov. 30), Fox 4 KDFW and accsports.com (TCU, Nov. 22: Andy Avalos interim), si.com carousel live updates (Nov. 29). Not included: UTSA's Jeff Traylor (hired by Baylor, not fired); Colorado State's Jim Mora (administrative leave reported, not a firing).",
  "changes": [
-  {"school": "Maryland", "out": "Mike Locksley", "date": "2026-10-21", "interim": "Aazaar Abdul-Rahim", "reported_exit_record": "2-5"},
-  {"school": "NC State", "out": "Dave Doeren", "date": "2026-10-24", "interim": "Todd Goebbel", "reported_exit_record": "3-4", "next": "Philip Rivers (hired Nov. 13, starts 2027)"},
-  {"school": "Baylor", "out": "Dave Aranda", "date": "2026-10-25", "interim": "Joe Klanderman", "reported_exit_record": "4-3"},
-  {"school": "Sam Houston", "out": "Phil Longo", "date": "2026-10-28", "interim": "Eric Raisbeck and Freddie Aughtry-Lindsay", "reported_exit_record": "1-7"},
-  {"school": "Florida State", "out": "Mike Norvell", "date": "2026-11-01", "interim": "Rick Stockstill", "reported_exit_record": "3-5"},
-  {"school": "UTEP", "out": "Scotty Walden", "date": "2026-11-16", "interim": "Kyle Beyer", "reported_exit_record": "1-9"},
-  {"school": "Arkansas State", "out": "Butch Jones", "date": "2026-11-17", "interim": null, "reported_exit_record": null}
- ]}
+  {
+   "school": "Maryland",
+   "out": "Mike Locksley",
+   "date": "2026-10-21",
+   "interim": "Aazaar Abdul-Rahim",
+   "reported_exit_record": "2-5"
+  },
+  {
+   "school": "NC State",
+   "out": "Dave Doeren",
+   "date": "2026-10-24",
+   "interim": "Todd Goebbel",
+   "reported_exit_record": "3-4",
+   "next": "Philip Rivers (hired Nov. 13, starts 2027)"
+  },
+  {
+   "school": "Baylor",
+   "out": "Dave Aranda",
+   "date": "2026-10-25",
+   "interim": "Joe Klanderman",
+   "reported_exit_record": "4-3"
+  },
+  {
+   "school": "Sam Houston",
+   "out": "Phil Longo",
+   "date": "2026-10-28",
+   "interim": "Eric Raisbeck and Freddie Aughtry-Lindsay",
+   "reported_exit_record": "1-7"
+  },
+  {
+   "school": "Florida State",
+   "out": "Mike Norvell",
+   "date": "2026-11-01",
+   "interim": "Rick Stockstill",
+   "reported_exit_record": "3-5"
+  },
+  {
+   "school": "UTEP",
+   "out": "Scotty Walden",
+   "date": "2026-11-16",
+   "interim": "Kyle Beyer",
+   "reported_exit_record": "1-9"
+  },
+  {
+   "school": "Arkansas State",
+   "out": "Butch Jones",
+   "date": "2026-11-17",
+   "interim": null,
+   "reported_exit_record": null
+  },
+  {
+   "school": "TCU",
+   "out": "Sonny Dykes",
+   "date": "2026-11-22",
+   "interim": "Andy Avalos",
+   "reported_exit_record": "5-6"
+  },
+  {
+   "school": "Eastern Michigan",
+   "out": "Chris Creighton",
+   "date": "2026-11-25",
+   "interim": null,
+   "reported_exit_record": null,
+   "note": "after the season finale"
+  },
+  {
+   "school": "Akron",
+   "out": "Joe Moorhead",
+   "date": "2026-11-27",
+   "interim": null,
+   "reported_exit_record": null,
+   "note": "resigned; sources do not say whether he coached the Nov. 27 finale, so the game stays with him",
+   "type": "resigned"
+  },
+  {
+   "school": "Cincinnati",
+   "out": "Scott Satterfield",
+   "date": "2026-11-29",
+   "interim": null,
+   "reported_exit_record": null,
+   "note": "after the regular season"
+  },
+  {
+   "school": "New Mexico State",
+   "out": "Tony Sanchez",
+   "date": "2026-11-29",
+   "interim": null,
+   "reported_exit_record": null,
+   "note": "after the regular season"
+  },
+  {
+   "school": "California",
+   "out": "Tosh Lupoi",
+   "date": "2026-11-29",
+   "interim": null,
+   "reported_exit_record": "4-8",
+   "note": "after the regular season"
+  }
+ ]
+}

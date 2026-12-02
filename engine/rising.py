@@ -104,7 +104,7 @@ for Y in range(2021, 2026):
     past[Y] = dict(n=len(bd), rows=out, ev=sum(1 for x in out[:10] if x['up']))
 cur = board(2026)
 for r in cur[:15]: print(round(r['score']), r['name'], r['school'], f"{r['w']}-{r['l']}", r['parts'], r['rank'], r['prior'])
-json.dump(dict(asof='2026-11-19', rows=[{k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()} for r in cur], bt=bt, past=past), open(O + 'rising.json', 'w'), separators=(',', ':'))
+json.dump(dict(asof='2026-11-29', rows=[{k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()} for r in cur], bt=bt, past=past), open(O + 'rising.json', 'w'), separators=(',', ':'))
 
 # ---- Group of Five coaches hired by power schools: how the new team and the old team fared
 def wp(sch, y):
