@@ -472,7 +472,7 @@ for c in coaches:
             cls.append([y,s_['school'],x[0],round(tp),x[1],x[2],None if dv is None else round(dv,1),letter(tp),None if dv is None else letter(pctile(devy[y],dv))])
     c['cls']=sorted({(k[0],k[1]):k for k in cls}.values())
 POOL=lambda f:[f(c) for c in coaches if f(c) is not None]
-def devv(c): return c['ps'] if c['ns']>=4 else None
+def devv(c): return (c['ps']+(MUV*MUC[c['name']][2]/max(1,c['ns']) if MUV and c['name'] in MUC else 0)) if c['ns']>=4 else None
 def recv(c): return sum(k[3] for k in c['cls'])/len(c['cls']) if len(c['cls'])>=2 else None
 def liftv(c):
     if len(c['cls'])<2: return None
@@ -504,7 +504,22 @@ HON=json.load(open(E+'/data/coach_honors.json'))['coaches']
 def honb(nm):
     p=sum(x[4] for x in HON.get(nm,[])); return (6*(1-_m.exp(-p/10)) if p>=0 else -6*(1-_m.exp(p/10))),p
 # v1.35 (JC, Nov. 22): 'Players who left' no longer counts toward the overall grade (shown as information only); its weight goes to Development and Developing transfers.
-CATS=[('dev','Development',devv,.40),('rec','Recruiting',recv,.15),('lift','Recruits above his school\'s norm',liftv,.1),('win','Winning',winv,.25),('ret','Players who left',retv,0),('port','Developing transfers',portv,.10)]
+# Developed for the Power 4 (JC Dec. 3, under test): G5 signees who moved to a Power 4 school and played there, vs expected.
+MUS=float(_os.environ.get('MUS','0'))   # share of the grade for coaches/programs that have it (0 = off)
+MUB=float(_os.environ.get('MUB','0'))   # bonus variant: up to +MUB points for move-ups above expected, never a penalty
+MUV=float(_os.environ.get('MUV','0'))   # draft-equivalent points per move-up, added to development (no expected offset)
+MUD=json.load(open(E+'/data/mu.json'))['rows']
+def mub(k,D_):
+    a_=D_.get(k)
+    if not MUB or not a_ or a_[1]<=0: return 0.0
+    return MUB*(1-math.exp(-a_[1]/5))
+MUC=collections.defaultdict(lambda:[0,0.0,0]); MUP=collections.defaultdict(lambda:[0,0.0,0])
+for e_ in MUD:
+    for D_,k_ in ((MUC,e_['mc']),(MUP,e_['s'])):
+        if k_: a_=D_[k_]; a_[0]+=1; a_[1]+=e_['mu']-e_['e']; a_[2]+=e_['mu']
+def muv(c):
+    a_=MUC.get(c['name']); return a_[1]/a_[0] if a_ and a_[0]>=30 else None
+CATS=([('mu','Developed for the Power 4',muv,MUS/(1-MUS))] if MUS else [])+[('dev','Development',devv,.40),('rec','Recruiting',recv,.15),('lift','Recruits above his school\'s norm',liftv,.1),('win','Winning',winv,.25),('ret','Players who left',retv,0),('port','Developing transfers',portv,.10)]
 LOWBETTER={'ret'}
 vals={k:POOL(f) for k,_,f,_ in CATS}
 for c in coaches:
@@ -513,7 +528,7 @@ for c in coaches:
         v=f(c); p=pctile(vals[k],v,hi=k not in LOWBETTER)
         g[k]=None if p is None else [letter(p),round(p),round(v,3) if isinstance(v,float) else v]
         if p is not None and w>0: ps.append(p*w); ws+=w
-    _hb,_hp=honb(c['name'])
+    _hb,_hp=honb(c['name']); _hb+=mub(c['name'],MUC)
     g['all']=[letter(max(0,min(100,sum(ps)/ws+_hb))),None] if ws>=.5 else None
     c['raw']=round(max(0,sum(ps)/ws+_hb),2) if ws>=.5 else None
     c['hon']=[round(_hb,2),round(_hp,2),HON.get(c['name'],[])]; c['base']=round(sum(ps)/ws,1) if ws>=.5 else None
@@ -552,9 +567,14 @@ def dpp(name,rs):
     E=FY.get(name,set()); xs=[r['pts']-r['exp'] for r in rs if r['year'] in E]
     return (sum(xs)/len(xs) if xs else 0.0), len(xs)
 for p in progs: _v,_n=dpp(p['name'],byp[p['name']]); p['dpp']=round(_v,3); p['npp']=_n
+if MUV:
+    for p in progs:
+        if p['name'] in MUP and p['npp']: p['mup']=MUP[p['name']][2]; p['dpp']=round(p['dpp']+MUV*MUP[p['name']][2]/p['npp'],3)
 pv=[p['dpp'] for p in progs]; pse=[p['dpe'] for p in progs]
 for p in progs:
-    p['g']=letter(pctile(pv,p['dpp'])); p['gse']=letter(pctile(pse,p['dpe'])); p['g5']=letter(pctile([q['r5'] for q in progs],p['r5']))
+    _pp=pctile(pv,p['dpp']); _mx=MUP.get(p['name'])
+    if MUS and _mx and _mx[0]>=50: _pm=pctile([v[1]/v[0] for v in MUP.values() if v[0]>=50],_mx[1]/_mx[0]); p['mu']=[round(_mx[1]/_mx[0],4),_mx[0],_mx[2],round(_pm)]; _pp=(1-MUS)*_pp+MUS*_pm
+    _pp=min(100,_pp+mub(p['name'],MUP)); p['g']=letter(_pp); p['gse']=letter(pctile(pse,p['dpe'])); p['g5']=letter(pctile([q['r5'] for q in progs],p['r5']))
 # ---- player grade cutoffs (development = actual - expected draft points, all graded players)
 pv_=sorted(r['pae'] for r in SC)
 meta['pcut']=[[c_,round(pv_[min(len(pv_)-1,int(len(pv_)*c_/100))],2)] for c_,_ in CUT if c_>0]
@@ -582,6 +602,41 @@ print('JUCO',juco['n'],'signees',juco['dr'],'drafted',len(juco['progs']),'progra
 print('JUCO top progs',[(p[0],p[1],p[2],round(p[4]-p[5])) for p in sorted(juco['progs'],key=lambda p:-(p[4]-p[5]))[:6]])
 print('JUCO top coaches',[(c[0],c[2],c[3],round(c[5]-c[6])) for c in sorted(juco['coaches'],key=lambda c:-(c[5]-c[6]))[:6]])
 print('pcut',meta['pcut'])
+
+# v1.53 (JC Dec. 3: "go with your recommendation"). Two additions that do NOT change any official letter:
+# 1) Developed for the Power 4 (dp4): Group of Five signees who later transferred to a Power 4 school and played there,
+#    vs the expected rate for G5 signees of the same type, stars and class. Letter = percentile among G5 programs (50+ signees
+#    counted) or coaches (30+). Credit: signing school; the head coach there the season before he moved.
+# 2) Peer letter: the same score as the national letter, ranked only against programs/coaches at the same level
+#    (2026 conference for programs; 2026 school, or last school, for coaches).
+P4C={'SEC','Big Ten','Big 12','ACC'}
+FB26={x['school']:x['conference'] for x in json.load(open(E+'/../../vettedcfb/engine/season/cfbd_2026/fbs_teams_2026.json'))} if _os.path.exists(E+'/../../vettedcfb/engine/season/cfbd_2026/fbs_teams_2026.json') else {}
+def lvl(sch): return 'P4' if (FB26.get(sch) in P4C or sch=='Notre Dame') else ('G5' if sch in FB26 else None)
+def ltr_rank(vals,v):
+    p=pctile(vals,v); return letter(p),round(p),1+sum(1 for x in vals if x>v),len(vals)
+# dp4
+_PN={p['name'] for p in progs}; _pm={k:v for k,v in MUP.items() if v[0]>=50 and lvl(k)=='G5' and k in _PN}; _pv=[v[1]/v[0] for v in _pm.values()]
+for p in progs:
+    v=_pm.get(p['name'])
+    if v: L_,P_,rk,n=ltr_rank(_pv,v[1]/v[0]); p['dp4']=[L_,P_,v[2],v[0],round(v[1]+0,1),rk,n]
+_CN={c['name'] for c in coaches}; _cm={k:v for k,v in MUC.items() if k and v[0]>=30 and k in _CN}; _cv=[v[1]/v[0] for v in _cm.values()]
+for c in coaches:
+    v=_cm.get(c['name'])
+    if v: L_,P_,rk,n=ltr_rank(_cv,v[1]/v[0]); c['dp4']=[L_,P_,v[2],v[0],round(v[1],1),rk,n]
+# peer letters
+for lv in ('P4','G5'):
+    ps_=[p for p in progs if lvl(p['name'])==lv]; vv=[p['dpp'] for p in ps_]
+    for p in ps_: L_,P_,rk,n=ltr_rank(vv,p['dpp']); p['peer']=[lv,L_,rk,n]
+def clvl(c):
+    sch=c.get('now') or (c.get('last') or [None])[0]; return lvl(sch) if sch else None
+for lv in ('P4','G5'):
+    cs_=[c for c in coaches if c.get('raw') is not None and clvl(c)==lv]; vv=[c['raw'] for c in cs_]
+    for c in cs_: L_,P_,rk,n=ltr_rank(vv,c['raw']); c['peer']=[lv,L_,rk,n]
+MUROWS={}
+for e_ in MUD:
+    if e_['mu']: MUROWS.setdefault(e_['s'],[]).append([e_['n'],e_['c'],e_['ev']['to'],e_['ev']['y'],e_['pg'],e_['ev']['how']=='roster (OL)',e_['mc']])
+open(O+'dp4.json','w').write(json.dumps(dict(rule='G5 signees (2016-2025 classes) who transferred to a Power 4 school and played there',rows=MUROWS),separators=(',',':')))
+print('DP4 programs',len(_pm),'coaches',len(_cm),'peer progs',sum(1 for p in progs if p.get('peer')),'peer coaches',sum(1 for c in coaches if c.get('peer')))
 open(O+'data.json','w').write(json.dumps(dict(states=states,meta=meta,progs=progs,coaches=coaches,tags=tags,lb=[],stay=stayd,tx=txd,ana=ana,stats=stats,confs=confs,instate=instate,cn=CN,yrs=YRS,dist=dist,catn=[[k,l] for k,l,_,_ in CATS],juco=juco,fbs=sorted({_s['school'] for _c in C for _s in _c['seasons'] if _s['year']>=2002 and ((_s['games'] or 0)>0 or _s['year']==2026)})),separators=(',',':')))
 print('DIST',dist['bandDraft'],dist['bandMove'],dist['med'])
 print('RAD',sorted([(k,v[1]) for k,v in rad.items()],key=lambda x:x[1])[:4],sorted([(k,v[1]) for k,v in rad.items()],key=lambda x:-x[1])[:4])
