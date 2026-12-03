@@ -546,9 +546,15 @@ for x in STINT:
 print('STINT grades',len(STINT),sum(1 for x in STINT if x['c']['stg'][x['sch']][0]))
 # programs: development grade from per-year score
 for p in progs: p['dpe']=round(dpe(p['name'],byp[p['name']]),2); p['fy']=sorted(FY.get(p['name'],()))
-pv=[p['dpe'] for p in progs]
+# v1.49 (JC approved Dec. 1-2): the program grade is per player (draft points above expected per graded player in its FBS signing
+# classes), so big and small rosters compare fairly. Per FBS season stays as a sort with its own letter (gse).
+def dpp(name,rs):
+    E=FY.get(name,set()); xs=[r['pts']-r['exp'] for r in rs if r['year'] in E]
+    return (sum(xs)/len(xs) if xs else 0.0), len(xs)
+for p in progs: _v,_n=dpp(p['name'],byp[p['name']]); p['dpp']=round(_v,3); p['npp']=_n
+pv=[p['dpp'] for p in progs]; pse=[p['dpe'] for p in progs]
 for p in progs:
-    v=p['dpe']; p['g']=letter(pctile(pv,v)); p['g5']=letter(pctile([q['r5'] for q in progs],p['r5']))
+    p['g']=letter(pctile(pv,p['dpp'])); p['gse']=letter(pctile(pse,p['dpe'])); p['g5']=letter(pctile([q['r5'] for q in progs],p['r5']))
 # ---- player grade cutoffs (development = actual - expected draft points, all graded players)
 pv_=sorted(r['pae'] for r in SC)
 meta['pcut']=[[c_,round(pv_[min(len(pv_)-1,int(len(pv_)*c_/100))],2)] for c_,_ in CUT if c_>0]

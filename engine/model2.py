@@ -47,6 +47,30 @@ for v,ks in byrec.items():
             if k!=keep: del L[k]
 drafted={v:D[k] for k,v in L.items()}
 SA={(x['name'],x['year'],x['school']) for x in json.load(open('setaside.json'))['players']}   # passed away / career ended by a legal case
+# A1 (v1.49, JC Dec. 2: "ship it all"): recruits our source lists with no signing school (Kuechly, Mariota, Evans) were left out
+# everywhere. Fill the school from CFBD team rosters: same full name, exactly one roster ID first listed within a year of his class.
+import os as _os1, glob as _glob1
+A1=collections.Counter(); A1X=[]
+if _os1.environ.get('A1','1')!='0':
+    def _nn(s):
+        s=unicodedata.normalize('NFKD',s or '').encode('ascii','ignore').decode().lower()
+        s=re.sub(r'\b(jr|sr|ii|iii|iv|v)\b\.?','',s); return re.sub(r'[^a-z]','',s)
+    _FIRST={}; _NM=collections.defaultdict(set)
+    for f in sorted(_glob1.glob('/root/cfbd_pull/ros_*.json')):
+        y=int(f[-9:-5])
+        for x in json.load(open(f)):
+            q=str(x['id']); _NM[_nn(f"{x.get('firstName') or ''} {x.get('lastName') or ''}")].add(q)
+            if q not in _FIRST or y<_FIRST[q][0]: _FIRST[q]=(y,x['team'])
+    _sig=collections.defaultdict(set)
+    for r in R:
+        if r['committedTo']: _sig[_nn(r['name'])].add(r['year'])
+    for r in R:
+        if r['committedTo'] or not (2002<=r['year']<=LAST) or r['recruitType'] not in ('HighSchool','JUCO','PrepSchool'): continue
+        c=[q for q in _NM.get(_nn(r['name']),()) if r['year']-1<=_FIRST[q][0]<=r['year']+1]
+        if len(c)!=1: A1['no unique roster match' if c else 'not on a roster']+=1; continue
+        if any(r['year']-5<=y<=r['year'] for y in _sig.get(_nn(r['name']),())): A1['same name already a signee (likely same player re-recruited)']+=1; continue
+        r['committedTo']=_FIRST[c[0]][1]; r['a1']=1; A1['school filled']+=1; A1X.append([r['name'],r['year'],r['committedTo']])
+    print('A1',dict(A1)); json.dump(A1X,open('data/a1_filled.json','w'))
 pool=[r for r in R if 2002<=r['year']<=LAST and r['committedTo'] and r['recruitType'] in ('HighSchool','JUCO','PrepSchool') and (r['name'],r['year'],r['committedTo']) not in SA]
 print('set aside',sum(1 for r in R if (r['name'],r['year'],r['committedTo']) in SA))
 for r in pool:
@@ -54,7 +78,7 @@ for r in pool:
     if d and not (r['year']+1<=d['year']<=r['year']+8): d=None
     r['tier'],r['pts']=tier(d); r['d']=d
     r['k']=min(8,LAST-r['year'])          # draft years observed so far (0 = none yet)
-    r['bucket']=(r['recruitType']!='HighSchool', r['stars'] or 0, min(9,int(((r['rating'] or 0.7)-0.70)*30)) if (r['stars'] or 0)<5 else 9)
+    r['bucket']=(r['recruitType']!='HighSchool', r['stars'] or 0, -1 if (r.get('rating')==0.7 and (r['stars'] or 0)==2 and _os1.environ.get('R07','1')!='0') else min(9,int(((r['rating'] or 0.7)-0.70)*30)) if (r['stars'] or 0)<5 else 9)   # v1.49: 2,112 two-stars sit at exactly 0.7000, a placeholder floor; they get their own bucket, which falls back to the 2-star average
 # Fit expected points on MATURE classes only (all 8 draft years observed: 2008-2018)
 mat=[r for r in pool if r['k']==8]
 def mean(xs): return sum(xs)/len(xs) if xs else 0
@@ -96,17 +120,22 @@ for r in pool: r['mv']=[[m[0],m[1]] for m in moves.get(r['i'],[])]
 import os as _os, glob as _glob
 RMV=collections.Counter(); RMX=[]
 if _os.environ.get('ROSTERMOVES','1')!='0':
-    ROS=collections.defaultdict(list); RID={}
+    ROS=collections.defaultdict(list); RID={}; RNM={}
     for f in sorted(_glob.glob('/root/cfbd_pull/ros_*.json')):
         y=int(f[-9:-5])
         for x in json.load(open(f)):
             ROS[str(x['id'])].append((y,x['team'],nn(x.get('lastName') or '')))
             for q in x.get('recruitIds') or []: RID.setdefault(str(q),str(x['id']))
+            RNM.setdefault(nn(f"{x.get('firstName') or ''} {x.get('lastName') or ''}"),set()).add(str(x['id']))
     def lastn(n): 
         w=[t for t in re.sub(r'\b(jr|sr|ii|iii|iv|v)\b\.?','',(n or '').lower()).split() if t]
         return nn(w[-1]) if w else ''
     for r in pool:
         aid=str(r.get('athleteId') or '') or RID.get(str(r.get('id') or ''),'')
+        if (not aid or aid not in ROS) and _os.environ.get('NAMEMATCH','1')!='0':
+            # v1.49 (JC Dec. 2): no ID link -> same full name, listed at his signing school within a year of signing, exactly one such roster ID
+            cand=[q for q in RNM.get(nn(r['name']),()) if min(ROS[q])[0]>=r['year']-1 and any(t==r['committedTo'] and r['year']-1<=y<=r['year']+1 for y,t,_ in ROS[q])]
+            if len(cand)==1: aid=cand[0]; RMV['name-matched roster ID']+=1
         if not aid or aid not in ROS: continue
         ln=lastn(r['name']); dy=r['d']['year'] if r['d'] else 9999
         ss=sorted({(y,t) for y,t,l in ROS[aid] if l and (l==ln or ln.endswith(l) or l.endswith(ln)) and r['year']<=y<dy})
