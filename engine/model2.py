@@ -132,6 +132,8 @@ if _os.environ.get('ROSTERMOVES','1')!='0':
         return nn(w[-1]) if w else ''
     for r in pool:
         aid=str(r.get('athleteId') or '') or RID.get(str(r.get('id') or ''),'')
+        ln=lastn(r['name']); dy=r['d']['year'] if r['d'] else 9999
+        if aid in ROS and not any(l and (l==ln or ln.endswith(l) or l.endswith(ln)) and r['year']<=y<dy for y,t,l in ROS[aid]): aid=''   # ID points at someone else
         if (not aid or aid not in ROS) and _os.environ.get('NAMEMATCH','1')!='0':
             # v1.49 (JC Dec. 2): no ID link -> same full name, listed at his signing school within a year of signing, exactly one such roster ID
             cand=[q for q in RNM.get(nn(r['name']),()) if min(ROS[q])[0]>=r['year']-1 and any(t==r['committedTo'] and r['year']-1<=y<=r['year']+1 for y,t,_ in ROS[q])]
@@ -154,6 +156,12 @@ if _os.environ.get('ROSTERMOVES','1')!='0':
             if near and not any(t2==near[1] for _,t2 in seq): near[1]=t; RMV['portal destination corrected']+=1; continue
             if t==r['committedTo'] or any(m[1]==t for m in mv): continue   # no 'returns' from roster listings alone
             mv.append([y,t]); mv.sort(key=lambda m:m[0]); RMV['added from rosters']+=1
+        # drop moves that 'go' to the school he was already at (left behind when a wrong portal destination is corrected)
+        cl=[];prev=r['committedTo']
+        for m in mv:
+            if m[1] and m[1]==prev: continue
+            cl.append(m); prev=m[1] or prev
+        mv=cl
         if json.dumps(mv)!=before:
             RMX.append([r['name'],r['year'],r['committedTo'],json.loads(before),mv]); r['mv']=mv
     print('roster moves',dict(RMV),'players changed',len(RMX))
