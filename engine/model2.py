@@ -71,6 +71,102 @@ if _os1.environ.get('A1','1')!='0':
         if any(r['year']-5<=y<=r['year'] for y in _sig.get(_nn(r['name']),())): A1['same name already a signee (likely same player re-recruited)']+=1; continue
         r['committedTo']=_FIRST[c[0]][1]; r['a1']=1; A1['school filled']+=1; A1X.append([r['name'],r['year'],r['committedTo']])
     print('A1',dict(A1)); json.dump(A1X,open('data/a1_filled.json','w'))
+# v1.57 staged (JC Dec. 3: "do 1, 2 and 3"; NV=X,A,C to turn on, off until approved). Missing-recruit fixes:
+# X: recruits with no school, classes 2005-2008: same full name on a 2009 roster (the first roster year, so a player already in
+#    college shows up first in 2009), exactly one such roster ID, no same-name signee. Places drafted and undrafted players alike.
+# A: draft picks matched to a recruit at the same school listed under another form of the name (Jim Marten = James Marten).
+# C: recruits with no school whose exact, unique name matches a draft pick 2-6 years later: the draft record gives the school.
+NVX=collections.Counter()
+_nv=set(x for x in _os1.environ.get('NV','').split(',') if x)
+if _nv:
+    if 'X' in _nv:
+        if not A1: 
+            def _nn(s):
+                s=unicodedata.normalize('NFKD',s or '').encode('ascii','ignore').decode().lower()
+                s=re.sub(r'\b(jr|sr|ii|iii|iv|v)\b\.?','',s); return re.sub(r'[^a-z]','',s)
+        _F={};_N=collections.defaultdict(set)
+        for f in sorted(_glob1.glob('/root/cfbd_pull/ros_*.json')):
+            y=int(f[-9:-5])
+            for x in json.load(open(f)):
+                q=str(x['id']); _N[_nn(f"{x.get('firstName') or ''} {x.get('lastName') or ''}")].add(q)
+                if q not in _F or y<_F[q][0]: _F[q]=(y,x['team'])
+        _sg=collections.defaultdict(set)
+        for r in R:
+            if r['committedTo']: _sg[_nn(r['name'])].add(r['year'])
+        for r in R:
+            if r['committedTo'] or not (2005<=r['year']<=2008) or r['recruitType']!='HighSchool': continue
+            c=[q for q in _N.get(_nn(r['name']),()) if _F[q][0]==2009]
+            if len(c)!=1 or any(r['year']-5<=y<=r['year']+1 for y in _sg.get(_nn(r['name']),())): continue
+            r['committedTo']=_F[c[0]][1]; r['a1']=2; r['athleteId']=r.get('athleteId') or c[0]; NVX['X: school from 2009 roster']+=1
+    _DI={(d['year'],d['overall']):k for k,d in enumerate(D)}
+    _used=set(L.values())
+    _byn=collections.defaultdict(list)
+    for r in R: _byn[(r['name'],r['year'])].append(r)
+    for u in json.load(open('data/nv_links.json')):
+        if u['cat'] not in _nv: continue
+        k=_DI.get((u['draftYear'],u['overall']))
+        if k is None: continue
+        c=[r for r in _byn.get((u['rname'],u['ryear']),[]) if r['recruitType']==u['rtype'] and (r['committedTo']==u['rschool'] or (u['rschool'] is None and (not r['committedTo'] or r.get('a1'))))]
+        if len(c)!=1: NVX['recruit not found']+=1; continue
+        r=c[0]
+        if k in L and L[k]!=r['i']: NVX['pick linked to someone else']+=1; continue
+        if k not in L and r['i'] in _used: NVX['recruit already has a pick']+=1; continue
+        if u['cat']=='C':
+            if r['committedTo'] and r['committedTo']!=u['college']: NVX['C: roster school differs from draft school (skipped)']+=1; continue
+            if not r['committedTo']: r['committedTo']=u['college']; r['a1']=3
+        NVX[u['cat']+(': school filled (pick already linked)' if k in L else ': linked')]+=1; L[k]=r['i']; _used.add(r['i'])
+    drafted={v:D[k] for k,v in L.items()}
+    print('NV',dict(NVX))
+# v1.56 staged (JC Dec. 3: "walk-ons ... we're gonna treat them as 0 stars"; WALKON=1 to turn on, off until approved).
+# (a) Team rosters 2010-2026: players with no recruiting record (no recruit ID, roster ID not tied to a recruit, and no recruit
+#     with the same name within 6 years, which would be a transfer listed under a new ID, like Bo Nix at Oregon). Class = first
+#     roster season, school = first roster school. (b) Draft picks 2007+ still tied to no recruit, not on a 2010+ roster: class =
+#     draft year - 4. Both shown as 0-star; their expected draft points come from their own group (walk-ons), not from
+#     unranked recruits.
+WO=collections.Counter(); WOX=[]
+if _os1.environ.get('WALKON','0')!='0':
+    def _wn(s):
+        s=unicodedata.normalize('NFKD',s or '').encode('ascii','ignore').decode().lower()
+        s=re.sub(r'\b(jr|sr|ii|iii|iv|v)\b\.?','',s); return re.sub(r'[^a-z]','',s)
+    _RY=collections.defaultdict(set)
+    for r in R: _RY[_wn(r['name'])].add(r['year'])
+    _known={str(r.get('athleteId')) for r in R if r.get('athleteId')}
+    for v in json.load(open('/home/claude/foundation/link_recruit_roster.json')).values():
+        for x in v: _known.add(str(x[2]))
+    _S=collections.defaultdict(list); _I={}; _rec=set()
+    for f in sorted(_glob1.glob('/root/cfbd_pull/ros_*.json')):
+        y=int(f[-9:-5])
+        for x in json.load(open(f)):
+            q=str(x['id']); _S[q].append((y,x['team'])); _I.setdefault(q,x)
+            if x.get('recruitIds'): _rec.add(q)
+    _RP={'QB':'QB','RB':'RB','FB':'FB','WR':'WR','TE':'TE','OL':'OT','OT':'OT','G':'OG','C':'OC','DL':'DT','DT':'DT','NT':'DT','DE':'SDE','EDGE':'EDGE',
+         'LB':'LB','OLB':'OLB','ILB':'ILB','DB':'S','CB':'CB','S':'S','ATH':'ATH','PK':'K','P':'P','LS':'LS'}
+    _linkedD=set(L.keys()); _byAid=collections.defaultdict(list)
+    for k,d in enumerate(D):
+        if d.get('collegeAthleteId'): _byAid[str(d['collegeAthleteId'])].append(k)
+    _onros=set()
+    for q,ss in _S.items():
+        if q in _rec or q in _known: continue
+        ss=sorted(set(ss)); first=ss[0][0]
+        if first<2010: _onros.add(q); continue
+        x=_I[q]; nm=f"{x.get('firstName') or ''} {x.get('lastName') or ''}".strip()
+        if any(first-6<=y<=first+1 for y in _RY.get(_wn(nm),())): WO['same name as a recruit (left out)']+=1; _onros.add(q); continue
+        _onros.add(q)
+        r=dict(name=nm,year=first,recruitType='HighSchool',stars=0,rating=None,position=_RP.get(x.get('position'),'ATH'),committedTo=ss[0][1],
+               stateProvince=x.get('homeState'),city=x.get('homeCity'),athleteId=q,id=None,wo=1,i=len(R)); R.append(r); WO['walk-on from rosters']+=1
+        for k in _byAid.get(q,[]):
+            if k not in _linkedD and D[k]['year']>first: L[k]=r['i']; _linkedD.add(k); WO['walk-on drafted']+=1; WOX.append([nm,first,r['committedTo'],D[k]['year'],D[k]['overall']])
+    _DP={'Quarterback':'QB','Running Back':'RB','Fullback':'FB','Wide Receiver':'WR','Tight End':'TE','Offensive Tackle':'OT','Offensive Guard':'OG','Center':'OC','Offensive Line':'OT',
+         'Defensive Tackle':'DT','Defensive End':'SDE','Defensive Edge':'EDGE','Outside Linebacker':'OLB','Inside Linebacker':'ILB','Linebacker':'LB','Cornerback':'CB','Safety':'S','Defensive Back':'S',
+         'Kicker':'K','Punter':'P','Long Snapper':'LS'}
+    for k,d in enumerate(D):
+        if k in _linkedD or d['year']<2007 or str(d.get('collegeAthleteId')) in _onros: continue
+        if any(d['year']-7<=y<=d['year']-2 for y in _RY.get(_wn(d['name']),())): WO['pick with a same-name recruit (review list)']+=1; continue
+        r=dict(name=d['name'],year=d['year']-4,recruitType='HighSchool',stars=0,rating=None,position=_DP.get(d['position'],'ATH'),committedTo=d['collegeTeam'],
+               stateProvince=None,city=None,athleteId=d.get('collegeAthleteId'),id=None,wo=2,i=len(R)); R.append(r); L[k]=r['i']; _linkedD.add(k)
+        WO['pick added (no recruiting record, before rosters)']+=1; WOX.append([d['name'],r['year'],d['collegeTeam'],d['year'],d['overall']])
+    drafted={v:D[k] for k,v in L.items()}
+    print('WALKON',dict(WO)); json.dump(WOX,open('data/walkon_picks.json','w'))
 pool=[r for r in R if 2002<=r['year']<=LAST and r['committedTo'] and r['recruitType'] in ('HighSchool','JUCO','PrepSchool') and (r['name'],r['year'],r['committedTo']) not in SA]
 print('set aside',sum(1 for r in R if (r['name'],r['year'],r['committedTo']) in SA))
 for r in pool:
@@ -78,7 +174,8 @@ for r in pool:
     if d and not (r['year']+1<=d['year']<=r['year']+8): d=None
     r['tier'],r['pts']=tier(d); r['d']=d
     r['k']=min(8,LAST-r['year'])          # draft years observed so far (0 = none yet)
-    r['bucket']=(r['recruitType']!='HighSchool', r['stars'] or 0, -1 if (r.get('rating')==0.7 and (r['stars'] or 0)==2 and _os1.environ.get('R07','1')!='0') else min(9,int(((r['rating'] or 0.7)-0.70)*30)) if (r['stars'] or 0)<5 else 9)   # v1.49: 2,112 two-stars sit at exactly 0.7000, a placeholder floor; they get their own bucket, which falls back to the 2-star average
+    r['bucket']=(r['recruitType']!='HighSchool', r['stars'] or 0, -1 if (r.get('rating')==0.7 and (r['stars'] or 0)==2 and _os1.environ.get('R07','1')!='0') else min(9,int(((r['rating'] or 0.7)-0.70)*30)) if (r['stars'] or 0)<5 else 9)
+    if r.get('wo'): r['bucket']=(False,'WO',0)   # v1.56 staged: walk-ons get their own expectation group   # v1.49: 2,112 two-stars sit at exactly 0.7000, a placeholder floor; they get their own bucket, which falls back to the 2-star average
 # Fit expected points on MATURE classes only (all 8 draft years observed: 2008-2018)
 mat=[r for r in pool if r['k']==8]
 def mean(xs): return sum(xs)/len(xs) if xs else 0
@@ -166,7 +263,7 @@ if _os.environ.get('ROSTERMOVES','1')!='0':
             RMX.append([r['name'],r['year'],r['committedTo'],json.loads(before),mv]); r['mv']=mv
     print('roster moves',dict(RMV),'players changed',len(RMX))
     json.dump(RMX,open('data/roster_moves_changed.json','w'))
-json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|{'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open('data/pool2.json','w'))
+json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|({'wo':r['wo']} if r.get('wo') else {})|{'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open('data/pool2.json','w'))
 print('pool',len(pool),'by class',sorted(collections.Counter(r['year'] for r in pool).items())[:3],'...')
 for y in (2002,2005,2008,2018,2020,2021,2022,2023,2024,2025,2026):
     g=[r for r in pool if r['year']==y]; print(y,len(g),'drafted',sum(1 for r in g if r['d']),'pts',sum(r['pts'] for r in g),'exp-to-date',round(sum(r['exp'] for r in g)))

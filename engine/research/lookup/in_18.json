@@ -1,0 +1,299 @@
+[
+ {
+  "draftYear": 2014,
+  "overall": 233,
+  "round": 7,
+  "name": "Trevor Reilly",
+  "college": "Utah",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 241,
+  "round": 7,
+  "name": "C.B. Bryant",
+  "college": "Ohio State",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 251,
+  "round": 7,
+  "name": "Ken Bishop",
+  "college": "Northern Illinois",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 252,
+  "round": 7,
+  "name": "Lavelle Westbrooks",
+  "college": "Georgia Southern",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 19,
+  "round": 1,
+  "name": "Cameron Erving",
+  "college": "Florida State",
+  "draftPos": "Center",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 22,
+  "round": 1,
+  "name": "Bud Dupree",
+  "college": "Kentucky",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": "Bud Dupree (class 2011, no school listed, 3-star TE)"
+ },
+ {
+  "draftYear": 2015,
+  "overall": 51,
+  "round": 2,
+  "name": "Nate Orchard",
+  "college": "Utah",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": "Nate Orchard (class 2011, no school listed, 3-star WDE)"
+ },
+ {
+  "draftYear": 2015,
+  "overall": 62,
+  "round": 2,
+  "name": "Quinten Rollins",
+  "college": "Miami (OH)",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 65,
+  "round": 3,
+  "name": "D'Joun Smith",
+  "college": "Florida Atlantic",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 74,
+  "round": 3,
+  "name": "Owa Odighizuwa",
+  "college": "UCLA",
+  "draftPos": "Defensive End",
+  "ourCandidate": "Owamagbe Odighizuwa (class 2010, UCLA, 5-star SDE)"
+ },
+ {
+  "draftYear": 2015,
+  "overall": 83,
+  "round": 3,
+  "name": "Craig Mager",
+  "college": "Texas State",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 90,
+  "round": 3,
+  "name": "Carl Davis",
+  "college": "Iowa",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 96,
+  "round": 3,
+  "name": "Xavier Cooper",
+  "college": "Washington State",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 107,
+  "round": 4,
+  "name": "Justin Hardy",
+  "college": "East Carolina",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 125,
+  "round": 4,
+  "name": "Buck Allen",
+  "college": "USC",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 129,
+  "round": 4,
+  "name": "Jake Ryan",
+  "college": "Michigan",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": "Jake Ryan (class 2010, no school listed, 3-star ILB)"
+ },
+ {
+  "draftYear": 2015,
+  "overall": 132,
+  "round": 4,
+  "name": "DeAndre Smelter",
+  "college": "Georgia Tech",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "DeAndre Smelter (class 2010, no school listed, 3-star ATH)"
+ },
+ {
+  "draftYear": 2015,
+  "overall": 150,
+  "round": 5,
+  "name": "Ced Thompson",
+  "college": "Minnesota",
+  "draftPos": "Safety",
+  "ourCandidate": "Cedric Thompson (class 2011, Minnesota, 2-star CB)"
+ },
+ {
+  "draftYear": 2015,
+  "overall": 151,
+  "round": 5,
+  "name": "David Parry",
+  "college": "Stanford",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 153,
+  "round": 5,
+  "name": "Kyle Emanuel",
+  "college": "North Dakota State",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 158,
+  "round": 5,
+  "name": "Shaq Riddick",
+  "college": "West Virginia",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 168,
+  "round": 5,
+  "name": "Michael Burton",
+  "college": "Rutgers",
+  "draftPos": "Fullback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 195,
+  "round": 6,
+  "name": "Malcolm Johnson",
+  "college": "Mississippi State",
+  "draftPos": "Tight End",
+  "ourCandidate": "Malcolm Johnson (class 2008, no school listed, 3-star WR)"
+ },
+ {
+  "draftYear": 2015,
+  "overall": 199,
+  "round": 6,
+  "name": "L.T. Walton",
+  "college": "Central Michigan",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 206,
+  "round": 6,
+  "name": "Aaron Ripkowski",
+  "college": "Oklahoma",
+  "draftPos": "Fullback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 216,
+  "round": 6,
+  "name": "Christian Covington",
+  "college": "Rice",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 237,
+  "round": 7,
+  "name": "Brian Mihalik",
+  "college": "Boston College",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2015,
+  "overall": 244,
+  "round": 7,
+  "name": "Trent Brown",
+  "college": "Florida",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Trenton Brown (class 2013, Florida, 4-star OT)"
+ },
+ {
+  "draftYear": 2015,
+  "overall": 248,
+  "round": 7,
+  "name": "Ryan Smith-Murphy",
+  "college": "Oregon State",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2016,
+  "overall": 2,
+  "round": 1,
+  "name": "Carson Wentz",
+  "college": "North Dakota State",
+  "draftPos": "Quarterback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2016,
+  "overall": 8,
+  "round": 1,
+  "name": "Jack Conklin",
+  "college": "Michigan State",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2016,
+  "overall": 43,
+  "round": 2,
+  "name": "Austin Johnson",
+  "college": "Penn State",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": "Austin Johnson (class 2012, no school listed, 3-star DT)"
+ },
+ {
+  "draftYear": 2016,
+  "overall": 50,
+  "round": 2,
+  "name": "Nick Martin",
+  "college": "Notre Dame",
+  "draftPos": "Center",
+  "ourCandidate": "Nick Martin (class 2011, no school listed, 3-star OG)"
+ }
+]

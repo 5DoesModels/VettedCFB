@@ -1,0 +1,299 @@
+[
+ {
+  "draftYear": 2017,
+  "overall": 203,
+  "round": 6,
+  "name": "De'Angelo Henderson",
+  "college": "Coastal Carolina",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2017,
+  "overall": 204,
+  "round": 6,
+  "name": "Derrick Jones",
+  "college": "Ole Miss",
+  "draftPos": "Cornerback",
+  "ourCandidate": "Derrick Jones (class 2013, no school listed, 3-star WR)"
+ },
+ {
+  "draftYear": 2017,
+  "overall": 206,
+  "round": 6,
+  "name": "Sam Rogers",
+  "college": "Virginia Tech",
+  "draftPos": "Fullback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2017,
+  "overall": 207,
+  "round": 6,
+  "name": "Brandon Wilson",
+  "college": "Houston",
+  "draftPos": "Cornerback",
+  "ourCandidate": "Brandon Wilson (class 2012, no school listed, 3-star RB)"
+ },
+ {
+  "draftYear": 2017,
+  "overall": 213,
+  "round": 6,
+  "name": "Colin Holba",
+  "college": "Louisville",
+  "draftPos": "Long Snapper",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2017,
+  "overall": 223,
+  "round": 7,
+  "name": "Stevie Tu'Ikolovatu",
+  "college": "USC",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2017,
+  "overall": 224,
+  "round": 7,
+  "name": "Zane Gonzalez",
+  "college": "Arizona State",
+  "draftPos": "Place Kicker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2017,
+  "overall": 234,
+  "round": 7,
+  "name": "Ejuan Price",
+  "college": "Pittsburgh",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": "Ejuan Price (class 2011, Ohio State, 4-star OLB)"
+ },
+ {
+  "draftYear": 2017,
+  "overall": 240,
+  "round": 7,
+  "name": "Marquez Williams",
+  "college": "Miami",
+  "draftPos": "Fullback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2017,
+  "overall": 241,
+  "round": 7,
+  "name": "Khalfrani Muhammad",
+  "college": "California",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2017,
+  "overall": 248,
+  "round": 7,
+  "name": "Keion Adams",
+  "college": "Western Michigan",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 19,
+  "round": 1,
+  "name": "Leighton Vander Esch",
+  "college": "Boise State",
+  "draftPos": "Inside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 25,
+  "round": 1,
+  "name": "Hayden Hurst",
+  "college": "South Carolina",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 33,
+  "round": 2,
+  "name": "Austin Corbett",
+  "college": "Nevada",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Austin Corbett (class 2015, SMU, 3-star OLB)"
+ },
+ {
+  "draftYear": 2018,
+  "overall": 34,
+  "round": 2,
+  "name": "Will Hernandez",
+  "college": "UTEP",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 51,
+  "round": 2,
+  "name": "Anthony Miller",
+  "college": "Memphis",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Anthony Miller (class 2013, no school listed, 2-star WR)"
+ },
+ {
+  "draftYear": 2018,
+  "overall": 60,
+  "round": 2,
+  "name": "James Washington",
+  "college": "Oklahoma State",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "James Washington (class 2014, no school listed, 3-star WR)"
+ },
+ {
+  "draftYear": 2018,
+  "overall": 83,
+  "round": 3,
+  "name": "Orlando Brown",
+  "college": "Oklahoma",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 89,
+  "round": 3,
+  "name": "Joe Noteboom",
+  "college": "TCU",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": "Joseph Noteboom (class 2013, TCU, 3-star SDE)"
+ },
+ {
+  "draftYear": 2018,
+  "overall": 98,
+  "round": 3,
+  "name": "Jordan Akins",
+  "college": "UCF",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 116,
+  "round": 4,
+  "name": "Dorance Armstrong Jr.",
+  "college": "Kansas",
+  "draftPos": "Defensive End",
+  "ourCandidate": "Dorance Armstrong Jr. (class 2015, no school listed, 3-star WDE)"
+ },
+ {
+  "draftYear": 2018,
+  "overall": 142,
+  "round": 5,
+  "name": "D.J. Reed",
+  "college": "Kansas State",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 149,
+  "round": 5,
+  "name": "Michael Dickson",
+  "college": "Texas",
+  "draftPos": "Punter",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 157,
+  "round": 5,
+  "name": "Tyler Conklin",
+  "college": "Central Michigan",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 160,
+  "round": 5,
+  "name": "Obo Okoronkwo",
+  "college": "Oklahoma",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 201,
+  "round": 6,
+  "name": "Boston Scott",
+  "college": "Louisiana Tech",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 202,
+  "round": 6,
+  "name": "Jack Cichy",
+  "college": "Wisconsin",
+  "draftPos": "Inside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 206,
+  "round": 6,
+  "name": "Matt Pryor",
+  "college": "TCU",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 213,
+  "round": 6,
+  "name": "Colby Gossett",
+  "college": "App State",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 229,
+  "round": 7,
+  "name": "Jason Sanders",
+  "college": "New Mexico",
+  "draftPos": "Place Kicker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2018,
+  "overall": 232,
+  "round": 7,
+  "name": "James Looney",
+  "college": "California",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": "James Looney (class 2013, no school listed, 3-star DT)"
+ },
+ {
+  "draftYear": 2018,
+  "overall": 255,
+  "round": 7,
+  "name": "Austin Proehl",
+  "college": "North Carolina",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 21,
+  "round": 1,
+  "name": "Darnell Savage Jr.",
+  "college": "Maryland",
+  "draftPos": "Safety",
+  "ourCandidate": "Darnell Savage (class 2015, no school listed, 3-star CB)"
+ }
+]

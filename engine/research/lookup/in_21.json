@@ -1,0 +1,299 @@
+[
+ {
+  "draftYear": 2019,
+  "overall": 34,
+  "round": 2,
+  "name": "Rock Ya-Sin",
+  "college": "Temple",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 66,
+  "round": 3,
+  "name": "Diontae Johnson",
+  "college": "Toledo",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 81,
+  "round": 3,
+  "name": "Will Harris",
+  "college": "Boston College",
+  "draftPos": "Safety",
+  "ourCandidate": "William Harris (class 2015, Boston College, 3-star ATH)"
+ },
+ {
+  "draftYear": 2019,
+  "overall": 86,
+  "round": 3,
+  "name": "Kahale Warring",
+  "college": "San Diego State",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 96,
+  "round": 3,
+  "name": "Dawson Knox",
+  "college": "Ole Miss",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 132,
+  "round": 4,
+  "name": "Ugochukwu Amadi",
+  "college": "Oregon",
+  "draftPos": "Safety",
+  "ourCandidate": "Ugo Amadi (class 2015, no school listed, 3-star CB)"
+ },
+ {
+  "draftYear": 2019,
+  "overall": 143,
+  "round": 5,
+  "name": "Ryan Connelly",
+  "college": "Wisconsin",
+  "draftPos": "Inside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 145,
+  "round": 5,
+  "name": "Matt Gay",
+  "college": "Utah",
+  "draftPos": "Place Kicker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 149,
+  "round": 5,
+  "name": "Hunter Renfrow",
+  "college": "Clemson",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 157,
+  "round": 5,
+  "name": "Blake Cashman",
+  "college": "Minnesota",
+  "draftPos": "Inside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 172,
+  "round": 5,
+  "name": "Jordan Miller",
+  "college": "Washington",
+  "draftPos": "Cornerback",
+  "ourCandidate": "Jordan Miller (class 2015, no school listed, 3-star CB)"
+ },
+ {
+  "draftYear": 2019,
+  "overall": 173,
+  "round": 5,
+  "name": "Cole Holcomb",
+  "college": "North Carolina",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 184,
+  "round": 6,
+  "name": "Travis Fulgham",
+  "college": "Old Dominion",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 185,
+  "round": 6,
+  "name": "Ka'dar Hollman",
+  "college": "Toledo",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 191,
+  "round": 6,
+  "name": "Marcus Epps",
+  "college": "Wyoming",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 213,
+  "round": 6,
+  "name": "Donovan Wilson",
+  "college": "Texas A&M",
+  "draftPos": "Safety",
+  "ourCandidate": "Donovan Wilson (class 2014, no school listed, 3-star S)"
+ },
+ {
+  "draftYear": 2019,
+  "overall": 221,
+  "round": 7,
+  "name": "Donnie Lewis Jr.",
+  "college": "Tulane",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2019,
+  "overall": 254,
+  "round": 7,
+  "name": "Caleb Wilson",
+  "college": "UCLA",
+  "draftPos": "Tight End",
+  "ourCandidate": "Caleb Wilson (class 2015, no school listed, 3-star PRO)"
+ },
+ {
+  "draftYear": 2020,
+  "overall": 19,
+  "round": 1,
+  "name": "Damon Arnette",
+  "college": "Ohio State",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2020,
+  "overall": 68,
+  "round": 3,
+  "name": "Ashtyn Davis",
+  "college": "California",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2020,
+  "overall": 72,
+  "round": 3,
+  "name": "Josh Jones",
+  "college": "Houston",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": "Josh Jones (class 2015, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2020,
+  "overall": 102,
+  "round": 3,
+  "name": "Alex Highsmith",
+  "college": "Charlotte",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2020,
+  "overall": 119,
+  "round": 4,
+  "name": "Mykal Walker",
+  "college": "Fresno State",
+  "draftPos": "Inside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2020,
+  "overall": 123,
+  "round": 4,
+  "name": "Reggie Robinson II",
+  "college": "Tulsa",
+  "draftPos": "Cornerback",
+  "ourCandidate": "Reggie Robinson II (class 2015, no school listed, 3-star S)"
+ },
+ {
+  "draftYear": 2020,
+  "overall": 153,
+  "round": 5,
+  "name": "Colton McKivitz",
+  "college": "West Virginia",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2020,
+  "overall": 181,
+  "round": 6,
+  "name": "Netane Muti",
+  "college": "Fresno State",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Netane Muti (class 2016, Hawai'i, 2-star DT)"
+ },
+ {
+  "draftYear": 2020,
+  "overall": 188,
+  "round": 6,
+  "name": "Tyler Bass",
+  "college": "Georgia Southern",
+  "draftPos": "Place Kicker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2020,
+  "overall": 195,
+  "round": 6,
+  "name": "Justin Herron",
+  "college": "Wake Forest",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": "Justin Herron (class 2014, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2020,
+  "overall": 203,
+  "round": 6,
+  "name": "Blake Brandel",
+  "college": "Oregon State",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": "Blake Brandel (class 2015, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2020,
+  "overall": 208,
+  "round": 6,
+  "name": "Jake Hanson",
+  "college": "Oregon",
+  "draftPos": "Center",
+  "ourCandidate": "Jake Hanson (class 2015, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2020,
+  "overall": 213,
+  "round": 6,
+  "name": "Jordan Glasgow",
+  "college": "Michigan",
+  "draftPos": "Inside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2020,
+  "overall": 223,
+  "round": 7,
+  "name": "Chris Claybrooks",
+  "college": "Memphis",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2020,
+  "overall": 225,
+  "round": 7,
+  "name": "Kenny Willekes",
+  "college": "Michigan State",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ }
+]

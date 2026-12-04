@@ -1,0 +1,299 @@
+[
+ {
+  "draftYear": 2012,
+  "overall": 36,
+  "round": 2,
+  "name": "Derek Wolfe",
+  "college": "Cincinnati",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 37,
+  "round": 2,
+  "name": "Mitchell Schwartz",
+  "college": "California",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": "Mitchell Schwartz (class 2007, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 44,
+  "round": 2,
+  "name": "Jeff Allen",
+  "college": "Illinois",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Jeffery Allen (class 2008, Illinois, 3-star OG)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 50,
+  "round": 2,
+  "name": "Isaiah Pead",
+  "college": "Cincinnati",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 61,
+  "round": 2,
+  "name": "LaMichael James",
+  "college": "Oregon",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 67,
+  "round": 3,
+  "name": "Ronnie Hillman",
+  "college": "San Diego State",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 80,
+  "round": 3,
+  "name": "Jamell Fleming",
+  "college": "Oklahoma",
+  "draftPos": "Cornerback",
+  "ourCandidate": "Jamell Fleming (class 2007, no school listed, 3-star CB)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 87,
+  "round": 3,
+  "name": "John Hughes",
+  "college": "Cincinnati",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 95,
+  "round": 3,
+  "name": "Tony Bergstrom",
+  "college": "Utah",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Tony Bergstrom (class 2005, no school listed, 3-star OG)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 103,
+  "round": 4,
+  "name": "Frank Alexander",
+  "college": "Oklahoma",
+  "draftPos": "Defensive End",
+  "ourCandidate": "Frank Alexander (class 2007, no school listed, 3-star WDE)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 111,
+  "round": 4,
+  "name": "Evan Rodriguez",
+  "college": "Temple",
+  "draftPos": "Tight End",
+  "ourCandidate": "Evan Rodriguez (class 2007, no school listed, 3-star S)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 113,
+  "round": 4,
+  "name": "Kyle Wilber",
+  "college": "Wake Forest",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 126,
+  "round": 4,
+  "name": "Jared Crick",
+  "college": "Nebraska",
+  "draftPos": "Defensive End",
+  "ourCandidate": "Jared Crick (class 2007, no school listed, 3-star DT)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 129,
+  "round": 4,
+  "name": "Miles Burris",
+  "college": "San Diego State",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": "Miles Burris (class 2007, no school listed, 3-star ILB)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 136,
+  "round": 5,
+  "name": "Josh Chapman",
+  "college": "Alabama",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": "Josh Chapman (class 2007, no school listed, 3-star DT)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 140,
+  "round": 5,
+  "name": "Najee Goode",
+  "college": "West Virginia",
+  "draftPos": "Inside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 143,
+  "round": 5,
+  "name": "Josh Norman",
+  "college": "Coastal Carolina",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 149,
+  "round": 5,
+  "name": "Johnnie Troutman",
+  "college": "Penn State",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 157,
+  "round": 5,
+  "name": "Bradie Ewing",
+  "college": "Wisconsin",
+  "draftPos": "Fullback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 161,
+  "round": 5,
+  "name": "Randy Bullock",
+  "college": "Texas A&M",
+  "draftPos": "Place Kicker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 173,
+  "round": 6,
+  "name": "Alfred Morris",
+  "college": "Florida Atlantic",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 178,
+  "round": 6,
+  "name": "Mark Asper",
+  "college": "Oregon",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 180,
+  "round": 6,
+  "name": "Trent Robinson",
+  "college": "Michigan State",
+  "draftPos": "Safety",
+  "ourCandidate": "Trenton Robinson (class 2008, Michigan State, 3-star S)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 183,
+  "round": 6,
+  "name": "B.J. Cunningham",
+  "college": "Michigan State",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 191,
+  "round": 6,
+  "name": "Dan Herron",
+  "college": "Ohio State",
+  "draftPos": "Running Back",
+  "ourCandidate": "Daniel Herron (class 2007, no school listed, 3-star RB)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 197,
+  "round": 6,
+  "name": "Nate Ebner",
+  "college": "Ohio State",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 200,
+  "round": 6,
+  "name": "Brandon Washington",
+  "college": "Miami",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Brandon Washington (class 2007, Tulsa, 2-star OG)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 205,
+  "round": 6,
+  "name": "Billy Winn",
+  "college": "Boise State",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": "Billy Winn (class 2007, no school listed, 3-star SDE)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 226,
+  "round": 7,
+  "name": "David Molk",
+  "college": "Michigan",
+  "draftPos": "Center",
+  "ourCandidate": "David Molk (class 2007, no school listed, 3-star OG)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 230,
+  "round": 7,
+  "name": "Nathan Stupar",
+  "college": "Penn State",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 237,
+  "round": 7,
+  "name": "Cam Johnson",
+  "college": "Virginia",
+  "draftPos": "Defensive End",
+  "ourCandidate": "Cameron Johnson (class 2008, Virginia, 3-star S)"
+ },
+ {
+  "draftYear": 2012,
+  "overall": 239,
+  "round": 7,
+  "name": "Markus Kuhn",
+  "college": "NC State",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 241,
+  "round": 7,
+  "name": "Andrew Datko",
+  "college": "Florida State",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ }
+]

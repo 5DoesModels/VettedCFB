@@ -1,0 +1,299 @@
+[
+ {
+  "draftYear": 2020,
+  "overall": 237,
+  "round": 7,
+  "name": "Thakarius Keyes",
+  "college": "Tulane",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2020,
+  "overall": 247,
+  "round": 7,
+  "name": "Chris Williamson",
+  "college": "Minnesota",
+  "draftPos": "Cornerback",
+  "ourCandidate": "Chris Williamson (class 2015, no school listed, 3-star CB)"
+ },
+ {
+  "draftYear": 2021,
+  "overall": 32,
+  "round": 1,
+  "name": "Joe Tryon",
+  "college": "Washington",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2022,
+  "overall": 17,
+  "round": 1,
+  "name": "Zion Johnson",
+  "college": "Boston College",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2022,
+  "overall": 80,
+  "round": 3,
+  "name": "Greg Dulcich",
+  "college": "UCLA",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2022,
+  "overall": 130,
+  "round": 4,
+  "name": "Jordan Stout",
+  "college": "Penn State",
+  "draftPos": "Punter",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2022,
+  "overall": 225,
+  "round": 7,
+  "name": "Mark Robinson",
+  "college": "Ole Miss",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2022,
+  "overall": 236,
+  "round": 7,
+  "name": "Deane Leonard",
+  "college": "Ole Miss",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2022,
+  "overall": 260,
+  "round": 7,
+  "name": "Zander Horvath",
+  "college": "Purdue",
+  "draftPos": "Fullback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2023,
+  "overall": 25,
+  "round": 1,
+  "name": "Dalton Kincaid",
+  "college": "Utah",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2023,
+  "overall": 96,
+  "round": 3,
+  "name": "Brodric Martin",
+  "college": "Western Kentucky",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2023,
+  "overall": 114,
+  "round": 4,
+  "name": "Chandler Zavala",
+  "college": "NC State",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2023,
+  "overall": 124,
+  "round": 4,
+  "name": "Tavius Robinson",
+  "college": "Ole Miss",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2023,
+  "overall": 146,
+  "round": 5,
+  "name": "Jordan Howden",
+  "college": "Minnesota",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2023,
+  "overall": 182,
+  "round": 6,
+  "name": "Tre'Vius Hodges-Tomlinson",
+  "college": "TCU",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2023,
+  "overall": 244,
+  "round": 7,
+  "name": "Jalen Brooks",
+  "college": "South Carolina",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Jalen Brooks (class 2020, North Carolina, 0-star LB)"
+ },
+ {
+  "draftYear": 2023,
+  "overall": 256,
+  "round": 7,
+  "name": "Grant DuBose",
+  "college": "Charlotte",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2024,
+  "overall": 53,
+  "round": 2,
+  "name": "Ben Sinnott",
+  "college": "Kansas State",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2024,
+  "overall": 82,
+  "round": 3,
+  "name": "Tip Reiman",
+  "college": "Illinois",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2024,
+  "overall": 86,
+  "round": 3,
+  "name": "Dominick Puni",
+  "college": "Kansas",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2024,
+  "overall": 159,
+  "round": 5,
+  "name": "Hunter Nourzad",
+  "college": "Penn State",
+  "draftPos": "Center",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2024,
+  "overall": 169,
+  "round": 5,
+  "name": "Kitan Oladapo",
+  "college": "Oregon State",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2024,
+  "overall": 211,
+  "round": 6,
+  "name": "Kamal Hadden",
+  "college": "Tennessee",
+  "draftPos": "Cornerback",
+  "ourCandidate": "Kamal Hadden (class 2019, Central Michigan, 2-star CB)"
+ },
+ {
+  "draftYear": 2024,
+  "overall": 224,
+  "round": 7,
+  "name": "Daijahn Anthony",
+  "college": "Ole Miss",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2024,
+  "overall": 235,
+  "round": 7,
+  "name": "Devaughn Vele",
+  "college": "Utah",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2024,
+  "overall": 256,
+  "round": 7,
+  "name": "Nick Gargiulo",
+  "college": "South Carolina",
+  "draftPos": "Center",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2025,
+  "overall": 1,
+  "round": 1,
+  "name": "Cam Ward",
+  "college": "Miami",
+  "draftPos": "Quarterback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2025,
+  "overall": 33,
+  "round": 2,
+  "name": "Carson Schwesinger",
+  "college": "UCLA",
+  "draftPos": "Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2025,
+  "overall": 34,
+  "round": 2,
+  "name": "Jayden Higgins",
+  "college": "Iowa State",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2025,
+  "overall": 67,
+  "round": 3,
+  "name": "Harold Fannin Jr.",
+  "college": "Bowling Green",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2025,
+  "overall": 70,
+  "round": 3,
+  "name": "Isaac TeSlaa",
+  "college": "Arkansas",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2025,
+  "overall": 162,
+  "round": 5,
+  "name": "Francisco Mauigoa",
+  "college": "Miami",
+  "draftPos": "Linebacker",
+  "ourCandidate": "Francisco Mauigoa (class 2021, Washington State, 3-star OLB)"
+ },
+ {
+  "draftYear": 2025,
+  "overall": 230,
+  "round": 7,
+  "name": "Dan Jackson",
+  "college": "Georgia",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ }
+]

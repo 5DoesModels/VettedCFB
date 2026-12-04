@@ -1,0 +1,299 @@
+[
+ {
+  "draftYear": 2007,
+  "overall": 131,
+  "round": 4,
+  "name": "Brannon Condren",
+  "college": "Troy",
+  "draftPos": "Defensive Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 133,
+  "round": 4,
+  "name": "Martrez Milner",
+  "college": "Georgia",
+  "draftPos": "Tight End",
+  "ourCandidate": "Martrez Milner (class 2002, no school listed, 3-star ATH)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 134,
+  "round": 4,
+  "name": "Antwan Barnes",
+  "college": "Florida International",
+  "draftPos": "Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 136,
+  "round": 4,
+  "name": "Clint Session",
+  "college": "Pittsburgh",
+  "draftPos": "Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 139,
+  "round": 5,
+  "name": "Dustin Fry",
+  "college": "Clemson",
+  "draftPos": "Center",
+  "ourCandidate": "Dustin Fry (class 2002, no school listed, 3-star OG)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 142,
+  "round": 5,
+  "name": "Steve Breaston",
+  "college": "Michigan",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Steve Breaston (class 2002, no school listed, 4-star ATH)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 143,
+  "round": 5,
+  "name": "Dallas Sartz",
+  "college": "USC",
+  "draftPos": "Linebacker",
+  "ourCandidate": "Dallas Sartz (class 2002, no school listed, 4-star OLB)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 146,
+  "round": 5,
+  "name": "Aundrae Allison",
+  "college": "East Carolina",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 148,
+  "round": 5,
+  "name": "Kolby Smith",
+  "college": "Louisville",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 150,
+  "round": 5,
+  "name": "Josh Gattis",
+  "college": "Wake Forest",
+  "draftPos": "Defensive Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 154,
+  "round": 5,
+  "name": "Clifton Ryan",
+  "college": "Michigan State",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": "Clifton Ryan (class 2002, no school listed, 3-star SDE)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 159,
+  "round": 5,
+  "name": "C.J. Gaddis",
+  "college": "Clemson",
+  "draftPos": "Defensive Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 160,
+  "round": 5,
+  "name": "Justin Medlock",
+  "college": "UCLA",
+  "draftPos": "Place Kicker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 161,
+  "round": 5,
+  "name": "Will Herring",
+  "college": "Auburn",
+  "draftPos": "Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 163,
+  "round": 5,
+  "name": "Brandon Frye",
+  "college": "Virginia Tech",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 164,
+  "round": 5,
+  "name": "Tim Shaw",
+  "college": "Penn State",
+  "draftPos": "Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 169,
+  "round": 5,
+  "name": "Roy Hall",
+  "college": "Ohio State",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Roy Hall (class 2002, no school listed, 4-star WR)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 170,
+  "round": 5,
+  "name": "William Gay",
+  "college": "Louisville",
+  "draftPos": "Defensive Back",
+  "ourCandidate": "William Gay (class 2003, no school listed, 3-star S)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 171,
+  "round": 5,
+  "name": "Clint Oldenburg",
+  "college": "Colorado State",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 174,
+  "round": 5,
+  "name": "Troy Smith",
+  "college": "Ohio State",
+  "draftPos": "Quarterback",
+  "ourCandidate": "Troy Smith (class 2002, no school listed, 4-star DUAL)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 175,
+  "round": 6,
+  "name": "Oren O'Neal",
+  "college": "Arkansas State",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 176,
+  "round": 6,
+  "name": "Rufus Alexander",
+  "college": "Oklahoma",
+  "draftPos": "Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 181,
+  "round": 6,
+  "name": "Reagan Mauia",
+  "college": "Hawai'i",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 186,
+  "round": 6,
+  "name": "Thomas Clayton",
+  "college": "Kansas State",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 187,
+  "round": 6,
+  "name": "Matt Toeaina",
+  "college": "Oregon",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 188,
+  "round": 6,
+  "name": "Joel Filani",
+  "college": "Texas Tech",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Joel Filani (class 2002, no school listed, 3-star WR)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 190,
+  "round": 6,
+  "name": "Ken Shackleford",
+  "college": "Georgia",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": "Ken Shackleford (class 2003, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 195,
+  "round": 6,
+  "name": "Deon Anderson",
+  "college": "UConn",
+  "draftPos": "Running Back",
+  "ourCandidate": "Deon Anderson (class 2002, no school listed, 3-star ILB)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 196,
+  "round": 6,
+  "name": "Herbert Taylor",
+  "college": "TCU",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Herbert Taylor II (class 2002, no school listed, 3-star OG)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 197,
+  "round": 6,
+  "name": "Courtney Taylor",
+  "college": "Auburn",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 200,
+  "round": 6,
+  "name": "Melila Purcell",
+  "college": "Hawai'i",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 205,
+  "round": 6,
+  "name": "Jordan Palmer",
+  "college": "UTEP",
+  "draftPos": "Quarterback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 210,
+  "round": 6,
+  "name": "Jordan Kent",
+  "college": "Oregon",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ }
+]

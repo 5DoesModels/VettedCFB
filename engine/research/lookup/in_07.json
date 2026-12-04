@@ -1,0 +1,299 @@
+[
+ {
+  "draftYear": 2008,
+  "overall": 201,
+  "round": 6,
+  "name": "Steve Justice",
+  "college": "Wake Forest",
+  "draftPos": "Center",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2008,
+  "overall": 213,
+  "round": 7,
+  "name": "Chauncey Washington",
+  "college": "USC",
+  "draftPos": "Running Back",
+  "ourCandidate": "Chauncey Washington (class 2003, no school listed, 4-star RB)"
+ },
+ {
+  "draftYear": 2008,
+  "overall": 215,
+  "round": 7,
+  "name": "Justin Harper",
+  "college": "Virginia Tech",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Justin Harper (class 2004, no school listed, 3-star WR)"
+ },
+ {
+  "draftYear": 2008,
+  "overall": 221,
+  "round": 7,
+  "name": "Hilee Taylor",
+  "college": "North Carolina",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": "Hilee Taylor (class 2004, no school listed, 3-star WDE)"
+ },
+ {
+  "draftYear": 2008,
+  "overall": 222,
+  "round": 7,
+  "name": "Chester Adams",
+  "college": "Georgia",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Chester Adams (class 2004, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2008,
+  "overall": 224,
+  "round": 7,
+  "name": "Steve Johnson",
+  "college": "Kentucky",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2008,
+  "overall": 226,
+  "round": 7,
+  "name": "Chaz Schilens",
+  "college": "San Diego State",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Chazeray Schilens (class 2003, San Diego State, 2-star WR)"
+ },
+ {
+  "draftYear": 2008,
+  "overall": 230,
+  "round": 7,
+  "name": "King Dunlap",
+  "college": "Auburn",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": "King Dunlap (class 2003, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2008,
+  "overall": 233,
+  "round": 7,
+  "name": "Justin Forsett",
+  "college": "California",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2008,
+  "overall": 234,
+  "round": 7,
+  "name": "Corey Clark",
+  "college": "Texas A&M",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2008,
+  "overall": 235,
+  "round": 7,
+  "name": "Brandon Coutu",
+  "college": "Georgia",
+  "draftPos": "Place Kicker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2008,
+  "overall": 236,
+  "round": 7,
+  "name": "Jamey Richard",
+  "college": "Buffalo",
+  "draftPos": "Center",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2008,
+  "overall": 239,
+  "round": 7,
+  "name": "Mike Merritt",
+  "college": "UCF",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2008,
+  "overall": 240,
+  "round": 7,
+  "name": "Allen Patrick",
+  "college": "Oklahoma",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2008,
+  "overall": 241,
+  "round": 7,
+  "name": "Geoff Schwartz",
+  "college": "Oregon",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": "Geoff Schwartz (class 2004, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2008,
+  "overall": 245,
+  "round": 7,
+  "name": "Lionel Dotson",
+  "college": "Arizona",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2008,
+  "overall": 247,
+  "round": 7,
+  "name": "Kirk Barton",
+  "college": "Ohio State",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": "Kirk Barton (class 2003, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2008,
+  "overall": 249,
+  "round": 7,
+  "name": "Chris Horton",
+  "college": "UCLA",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2009,
+  "overall": 3,
+  "round": 1,
+  "name": "Tyson Jackson",
+  "college": "LSU",
+  "draftPos": "Defensive End",
+  "ourCandidate": "Tyson Jackson (class 2004, no school listed, 3-star SDE)"
+ },
+ {
+  "draftYear": 2009,
+  "overall": 4,
+  "round": 1,
+  "name": "Aaron Curry",
+  "college": "Wake Forest",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2009,
+  "overall": 9,
+  "round": 1,
+  "name": "B.J. Raji",
+  "college": "Boston College",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2009,
+  "overall": 13,
+  "round": 1,
+  "name": "Brian Orakpo",
+  "college": "Texas",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2009,
+  "overall": 25,
+  "round": 1,
+  "name": "Vontae Davis",
+  "college": "Illinois",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2009,
+  "overall": 26,
+  "round": 1,
+  "name": "Clay Matthews",
+  "college": "USC",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2009,
+  "overall": 32,
+  "round": 1,
+  "name": "Evander Hood",
+  "college": "Missouri",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2009,
+  "overall": 39,
+  "round": 2,
+  "name": "Eben Britton",
+  "college": "Arizona",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2009,
+  "overall": 40,
+  "round": 2,
+  "name": "Ron Brace",
+  "college": "Boston College",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": "Ron Brace (class 2004, no school listed, 3-star OG)"
+ },
+ {
+  "draftYear": 2009,
+  "overall": 42,
+  "round": 2,
+  "name": "Jairus Byrd",
+  "college": "Oregon",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2009,
+  "overall": 45,
+  "round": 2,
+  "name": "Clint Sintim",
+  "college": "Virginia",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": "Clint Sintim (class 2004, no school listed, 3-star SDE)"
+ },
+ {
+  "draftYear": 2009,
+  "overall": 47,
+  "round": 2,
+  "name": "Michael Mitchell",
+  "college": "Ohio",
+  "draftPos": "Safety",
+  "ourCandidate": "Mike Mitchell (class 2005, Ohio, 2-star ATH)"
+ },
+ {
+  "draftYear": 2009,
+  "overall": 48,
+  "round": 2,
+  "name": "Darcel McBath",
+  "college": "Texas Tech",
+  "draftPos": "Safety",
+  "ourCandidate": "Darcel McBath (class 2004, no school listed, 3-star CB)"
+ },
+ {
+  "draftYear": 2009,
+  "overall": 49,
+  "round": 2,
+  "name": "Max Unger",
+  "college": "Oregon",
+  "draftPos": "Center",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2009,
+  "overall": 55,
+  "round": 2,
+  "name": "William Moore",
+  "college": "Missouri",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ }
+]

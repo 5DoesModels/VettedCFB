@@ -1,0 +1,299 @@
+[
+ {
+  "draftYear": 2012,
+  "overall": 242,
+  "round": 7,
+  "name": "Antonio Allen",
+  "college": "South Carolina",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 246,
+  "round": 7,
+  "name": "Terrence Frederick",
+  "college": "Texas A&M",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2012,
+  "overall": 249,
+  "round": 7,
+  "name": "Travian Robertson",
+  "college": "South Carolina",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 4,
+  "round": 1,
+  "name": "Lane Johnson",
+  "college": "Oklahoma",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 5,
+  "round": 1,
+  "name": "Ezekiel Ansah",
+  "college": "BYU",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 22,
+  "round": 1,
+  "name": "Desmond Trufant",
+  "college": "Washington",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 31,
+  "round": 1,
+  "name": "Travis Frederick",
+  "college": "Wisconsin",
+  "draftPos": "Center",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 40,
+  "round": 2,
+  "name": "Cornellius (Tank) Carradine",
+  "college": "Florida State",
+  "draftPos": "Defensive End",
+  "ourCandidate": "Cornellius Carradine (class 2011, Florida State, 4-star SDE)"
+ },
+ {
+  "draftYear": 2013,
+  "overall": 52,
+  "round": 2,
+  "name": "Jamie Collins",
+  "college": "Southern Miss",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": "Jamie Collins (class 2009, no school listed, 3-star ATH)"
+ },
+ {
+  "draftYear": 2013,
+  "overall": 53,
+  "round": 2,
+  "name": "Margus Hunt",
+  "college": "SMU",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 55,
+  "round": 2,
+  "name": "Vance McDonald",
+  "college": "Rice",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 80,
+  "round": 3,
+  "name": "J. J. Wilcox",
+  "college": "Georgia Southern",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 84,
+  "round": 3,
+  "name": "Shawn Williams",
+  "college": "Georgia",
+  "draftPos": "Safety",
+  "ourCandidate": "Shawn Williams (class 2009, no school listed, 3-star S)"
+ },
+ {
+  "draftYear": 2013,
+  "overall": 86,
+  "round": 3,
+  "name": "Hugh Thornton",
+  "college": "Illinois",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 143,
+  "round": 5,
+  "name": "Jonathan Meeks",
+  "college": "Clemson",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 146,
+  "round": 5,
+  "name": "Quanterus Smith",
+  "college": "Western Kentucky",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 160,
+  "round": 5,
+  "name": "Zachary Stacy",
+  "college": "Vanderbilt",
+  "draftPos": "Running Back",
+  "ourCandidate": "Zac Stacy (class 2009, no school listed, 3-star RB)"
+ },
+ {
+  "draftYear": 2013,
+  "overall": 165,
+  "round": 5,
+  "name": "Sam Martin",
+  "college": "App State",
+  "draftPos": "Punter",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 166,
+  "round": 5,
+  "name": "Caleb Sturgis",
+  "college": "Florida",
+  "draftPos": "Place Kicker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 168,
+  "round": 5,
+  "name": "Ricky Wagner",
+  "college": "Wisconsin",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 169,
+  "round": 6,
+  "name": "Joshua Evans",
+  "college": "Florida",
+  "draftPos": "Safety",
+  "ourCandidate": "Joshua Evans (class 2009, no school listed, 3-star ATH)"
+ },
+ {
+  "draftYear": 2013,
+  "overall": 171,
+  "round": 6,
+  "name": "Corey Fuller",
+  "college": "Virginia Tech",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Corey Fuller (class 2008, no school listed, 2-star WR)"
+ },
+ {
+  "draftYear": 2013,
+  "overall": 176,
+  "round": 6,
+  "name": "David Quessenberry",
+  "college": "San Jos\u00e9 State",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 198,
+  "round": 6,
+  "name": "Christopher Jones",
+  "college": "Bowling Green",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": "Chris Jones (class 2009, Bowling Green, 2-star DT)"
+ },
+ {
+  "draftYear": 2013,
+  "overall": 214,
+  "round": 7,
+  "name": "Travis Bond",
+  "college": "North Carolina",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Travis Bond (class 2009, no school listed, 3-star OT)"
+ },
+ {
+  "draftYear": 2013,
+  "overall": 220,
+  "round": 7,
+  "name": "Ryan Seymour",
+  "college": "Vanderbilt",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 232,
+  "round": 7,
+  "name": "Samuel Barrington",
+  "college": "South Florida",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": "Sam Barrington (class 2009, no school listed, 3-star OLB)"
+ },
+ {
+  "draftYear": 2013,
+  "overall": 237,
+  "round": 7,
+  "name": "B.J. Daniels",
+  "college": "South Florida",
+  "draftPos": "Quarterback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2013,
+  "overall": 253,
+  "round": 7,
+  "name": "Michael Cox",
+  "college": "Massachusetts",
+  "draftPos": "Running Back",
+  "ourCandidate": "Michael Cox (class 2008, no school listed, 3-star RB)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 7,
+  "round": 1,
+  "name": "Mike Evans",
+  "college": "Texas A&M",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Mike Evans (class 2011, no school listed, 3-star WR)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 14,
+  "round": 1,
+  "name": "Kyle Fuller",
+  "college": "Virginia Tech",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 18,
+  "round": 1,
+  "name": "Calvin Pryor",
+  "college": "Louisville",
+  "draftPos": "Safety",
+  "ourCandidate": "Calvin Pryor (class 2011, no school listed, 3-star S)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 26,
+  "round": 1,
+  "name": "Marcus Smith",
+  "college": "Louisville",
+  "draftPos": "Defensive End",
+  "ourCandidate": "Marcus Smith (class 2010, no school listed, 3-star WDE)"
+ }
+]

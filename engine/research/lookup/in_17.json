@@ -1,0 +1,299 @@
+[
+ {
+  "draftYear": 2014,
+  "overall": 30,
+  "round": 1,
+  "name": "Jimmie Ward",
+  "college": "Northern Illinois",
+  "draftPos": "Safety",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 31,
+  "round": 1,
+  "name": "Bradley Roby",
+  "college": "Ohio State",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 58,
+  "round": 2,
+  "name": "Stan Jean-Baptiste",
+  "college": "Nebraska",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 67,
+  "round": 3,
+  "name": "Billy Turner",
+  "college": "North Dakota State",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 68,
+  "round": 3,
+  "name": "Dez Southward",
+  "college": "Wisconsin",
+  "draftPos": "Safety",
+  "ourCandidate": "Dezmen Southward (class 2009, Wisconsin, 2-star S)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 70,
+  "round": 3,
+  "name": "Marcus Martin",
+  "college": "USC",
+  "draftPos": "Center",
+  "ourCandidate": "Marcus Martin (class 2011, no school listed, 3-star OG)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 71,
+  "round": 3,
+  "name": "Chris Kirksey",
+  "college": "Iowa",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": "Christian Kirksey (class 2010, Iowa, 3-star OLB)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 74,
+  "round": 3,
+  "name": "Jay Bromley",
+  "college": "Syracuse",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 77,
+  "round": 3,
+  "name": "Chris Borland",
+  "college": "Wisconsin",
+  "draftPos": "Inside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 78,
+  "round": 3,
+  "name": "Spencer Long",
+  "college": "Nebraska",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 80,
+  "round": 3,
+  "name": "Dex McDougle",
+  "college": "Maryland",
+  "draftPos": "Cornerback",
+  "ourCandidate": "Dexter McDougle (class 2009, no school listed, 3-star ATH)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 82,
+  "round": 3,
+  "name": "Will Sutton",
+  "college": "Arizona State",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": "William Sutton (class 2009, no school listed, 3-star DT)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 85,
+  "round": 3,
+  "name": "Khyri Thornton",
+  "college": "Southern Miss",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 115,
+  "round": 4,
+  "name": "Shaq Evans",
+  "college": "UCLA",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Shaquelle Evans (class 2009, Notre Dame, 4-star WR)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 130,
+  "round": 4,
+  "name": "James White",
+  "college": "Wisconsin",
+  "draftPos": "Running Back",
+  "ourCandidate": "James White (class 2010, no school listed, 3-star RB)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 134,
+  "round": 4,
+  "name": "Brent Urban",
+  "college": "Virginia",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 138,
+  "round": 4,
+  "name": "Lorenzo Taliaferro",
+  "college": "Coastal Carolina",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 148,
+  "round": 5,
+  "name": "Bene Benwikere",
+  "college": "San Jos\u00e9 State",
+  "draftPos": "Cornerback",
+  "ourCandidate": "Bene Benwikere (class 2010, no school listed, 3-star CB)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 153,
+  "round": 5,
+  "name": "Cyril Richardson",
+  "college": "Baylor",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 159,
+  "round": 5,
+  "name": "Chris Smith",
+  "college": "Arkansas",
+  "draftPos": "Defensive End",
+  "ourCandidate": "Chris Smith (class 2010, no school listed, 3-star WDE)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 170,
+  "round": 5,
+  "name": "Keith Reaser",
+  "college": "Florida Atlantic",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 176,
+  "round": 5,
+  "name": "Jared Abbrederis",
+  "college": "Wisconsin",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 181,
+  "round": 6,
+  "name": "Alfred Blue",
+  "college": "LSU",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 185,
+  "round": 6,
+  "name": "Robert Herron",
+  "college": "Wyoming",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 190,
+  "round": 6,
+  "name": "Matt Hazel",
+  "college": "Coastal Carolina",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 197,
+  "round": 6,
+  "name": "Demetri Goodson",
+  "college": "Baylor",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 207,
+  "round": 6,
+  "name": "Matt Paradis",
+  "college": "Boise State",
+  "draftPos": "Center",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 216,
+  "round": 7,
+  "name": "Dre Hal",
+  "college": "Vanderbilt",
+  "draftPos": "Cornerback",
+  "ourCandidate": "Andre Hal (class 2010, no school listed, 3-star CB)"
+ },
+ {
+  "draftYear": 2014,
+  "overall": 218,
+  "round": 7,
+  "name": "Michael Campanaro",
+  "college": "Wake Forest",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 219,
+  "round": 7,
+  "name": "T.J. Carrie",
+  "college": "Ohio",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 221,
+  "round": 7,
+  "name": "Randell Johnson",
+  "college": "Florida Atlantic",
+  "draftPos": "Outside Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 225,
+  "round": 7,
+  "name": "Jabari Price",
+  "college": "North Carolina",
+  "draftPos": "Cornerback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2014,
+  "overall": 230,
+  "round": 7,
+  "name": "Rob Blanchflower",
+  "college": "Massachusetts",
+  "draftPos": "Tight End",
+  "ourCandidate": null
+ }
+]

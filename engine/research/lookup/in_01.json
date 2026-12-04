@@ -1,0 +1,299 @@
+[
+ {
+  "draftYear": 2006,
+  "overall": 174,
+  "round": null,
+  "name": "Josh Lay",
+  "college": "Pittsburgh",
+  "draftPos": "Defensive Back",
+  "ourCandidate": "Josh Lay (class 2002, no school listed, 3-star S)"
+ },
+ {
+  "draftYear": 2006,
+  "overall": 177,
+  "round": null,
+  "name": "Jonathan Lewis",
+  "college": "Virginia Tech",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": "Jonathan Lewis (class 2005, no school listed, 4-star SDE)"
+ },
+ {
+  "draftYear": 2006,
+  "overall": 195,
+  "round": null,
+  "name": "J.D. Runnels",
+  "college": "Oklahoma",
+  "draftPos": "Running Back",
+  "ourCandidate": "J.D. Runnels (class 2002, no school listed, 3-star FB)"
+ },
+ {
+  "draftYear": 2006,
+  "overall": 217,
+  "round": null,
+  "name": "Fred Matua",
+  "college": "USC",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Fred Matua (class 2002, no school listed, 4-star DT)"
+ },
+ {
+  "draftYear": 2006,
+  "overall": 224,
+  "round": null,
+  "name": "E.J. Whitley",
+  "college": "Texas Tech",
+  "draftPos": "Center",
+  "ourCandidate": "E.J. Whitley (class 2005, UNLV, 2-star CB)"
+ },
+ {
+  "draftYear": 2006,
+  "overall": 229,
+  "round": null,
+  "name": "Willie Andrews",
+  "college": "Baylor",
+  "draftPos": "Defensive Back",
+  "ourCandidate": "Willie Andrews (class 2002, no school listed, 3-star CB)"
+ },
+ {
+  "draftYear": 2006,
+  "overall": 237,
+  "round": null,
+  "name": "Stanley McClover",
+  "college": "Auburn",
+  "draftPos": "Defensive End",
+  "ourCandidate": "Stanley McClover (class 2003, no school listed, 4-star SDE)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 3,
+  "round": 1,
+  "name": "Joe Thomas",
+  "college": "Wisconsin",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": "Joe Thomas (class 2003, no school listed, 4-star OT)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 4,
+  "round": 1,
+  "name": "Gaines Adams",
+  "college": "Clemson",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 5,
+  "round": 1,
+  "name": "Levi Brown",
+  "college": "Penn State",
+  "draftPos": "Offensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 8,
+  "round": 1,
+  "name": "Jamaal Anderson",
+  "college": "Arkansas",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 11,
+  "round": 1,
+  "name": "Patrick Willis",
+  "college": "Ole Miss",
+  "draftPos": "Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 13,
+  "round": 1,
+  "name": "Adam Carriker",
+  "college": "Nebraska",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 16,
+  "round": 1,
+  "name": "Justin Harrell",
+  "college": "Tennessee",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": "Justin Harrell (class 2002, no school listed, 3-star DT)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 18,
+  "round": 1,
+  "name": "Leon Hall",
+  "college": "Michigan",
+  "draftPos": "Defensive Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 20,
+  "round": 1,
+  "name": "Aaron Ross",
+  "college": "Texas",
+  "draftPos": "Defensive Back",
+  "ourCandidate": "Aaron Ross (class 2002, no school listed, 4-star CB)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 24,
+  "round": 1,
+  "name": "Brandon Meriweather",
+  "college": "Miami",
+  "draftPos": "Defensive Back",
+  "ourCandidate": "Brandon Meriweather (class 2002, no school listed, 3-star S)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 25,
+  "round": 1,
+  "name": "Jon Beason",
+  "college": "Miami",
+  "draftPos": "Linebacker",
+  "ourCandidate": "Jon Beason (class 2003, no school listed, 4-star ILB)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 30,
+  "round": 1,
+  "name": "Craig Davis",
+  "college": "LSU",
+  "draftPos": "Wide Receiver",
+  "ourCandidate": "Craig Davis (class 2003, no school listed, 4-star WR)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 33,
+  "round": 2,
+  "name": "Alan Branch",
+  "college": "Michigan",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 35,
+  "round": 2,
+  "name": "Arron Sears",
+  "college": "Tennessee",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Arron Sears (class 2003, no school listed, 4-star OT)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 40,
+  "round": 2,
+  "name": "John Beck",
+  "college": "BYU",
+  "draftPos": "Quarterback",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 43,
+  "round": 2,
+  "name": "Drew Stanton",
+  "college": "Michigan State",
+  "draftPos": "Quarterback",
+  "ourCandidate": "Drew Stanton (class 2002, no school listed, 4-star PRO)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 47,
+  "round": 2,
+  "name": "David Harris",
+  "college": "Michigan",
+  "draftPos": "Linebacker",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 49,
+  "round": 2,
+  "name": "Kenny Irons",
+  "college": "Auburn",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 50,
+  "round": 2,
+  "name": "Chris Henry",
+  "college": "Arizona",
+  "draftPos": "Running Back",
+  "ourCandidate": "Chris Henry (class 2003, no school listed, 3-star ATH)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 52,
+  "round": 2,
+  "name": "Brian Leonard",
+  "college": "Rutgers",
+  "draftPos": "Running Back",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 53,
+  "round": 2,
+  "name": "Eric Wright",
+  "college": "UNLV",
+  "draftPos": "Defensive Back",
+  "ourCandidate": "Eric Wright (class 2003, no school listed, 3-star ATH)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 54,
+  "round": 2,
+  "name": "Turk McBride",
+  "college": "Tennessee",
+  "draftPos": "Defensive Tackle",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 58,
+  "round": 2,
+  "name": "Ikaika Alama-Francis",
+  "college": "Hawai'i",
+  "draftPos": "Defensive End",
+  "ourCandidate": null
+ },
+ {
+  "draftYear": 2007,
+  "overall": 59,
+  "round": 2,
+  "name": "Ryan Kalil",
+  "college": "USC",
+  "draftPos": "Center",
+  "ourCandidate": "Ryan Kalil (class 2003, no school listed, 3-star OG)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 60,
+  "round": 2,
+  "name": "Samson Satele",
+  "college": "Hawai'i",
+  "draftPos": "Offensive Guard",
+  "ourCandidate": "Samson Satele (class 2002, no school listed, 3-star OG)"
+ },
+ {
+  "draftYear": 2007,
+  "overall": 63,
+  "round": 2,
+  "name": "Brandon Jackson",
+  "college": "Nebraska",
+  "draftPos": "Running Back",
+  "ourCandidate": "Brandon Jackson (class 2004, no school listed, 3-star RB)"
+ }
+]
