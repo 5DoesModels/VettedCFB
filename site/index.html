@@ -586,6 +586,17 @@ main a:not(.btn):not(.hubcard):not(.libc):not(.mi):hover{color:var(--red)}
 header nav>*{flex:none!important}
 @media(max-width:820px){header nav{overflow-x:auto!important;scrollbar-width:none}header nav .mt{white-space:nowrap}}
 .seg{flex-wrap:wrap;background:var(--card)}
+/* home board fills the right side (JC Dec. 9) */
+.home .hero{align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.home .wall{height:auto;min-height:620px;max-height:none;align-self:stretch}
+@media(max-width:820px){.home .wall{min-height:380px;height:380px}}
+/* hits and misses: show more */
+.hml .hmx{display:none}.hml.hmopen .hmx{display:block}.hmb{margin-top:10px}
+/* search and menus: results always on top; menus stay shut while you're searching */
+.res{z-index:90}
+header:has(.search:focus-within) .mpanel,header:has(.res.on) .mpanel{opacity:0!important;visibility:hidden!important}
+.mm:hover .mpanel,.mm:focus-within .mpanel{transition-delay:.28s,.28s,0s}
+.ctl{position:static!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <clipPath id="cL"><rect x="0" y="0" width="19" height="52"/></clipPath><clipPath id="cR"><rect x="19" y="0" width="33" height="52"/></clipPath>
@@ -1028,9 +1039,10 @@ function archetype(c){const g=c.g||{},p=k=>g[k]?g[k][1]:null,dev=p('dev'),rec=p(
 function archHTML(c){if(!c.g)return '';const A=archetype(c);return `<div class="arch"><div class="small">ARCHETYPE</div><div class="an">${A.name}</div><p>${A.why}</p>${A.tags.length?`<div class="atags">${A.tags.map(x=>`<span class="pill mid">${esc(x)}</span>`).join('')}</div>`:''}</div>`}
 const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-');
 function coachActs(c){return `<div class="acts"><a class="btn solid" href="#recmap" data-hmap="coach|${esc(c.name)}">See where he recruits →</a>${c.cls&&c.cls.length?`<button class="btn" type="button" data-cbc="${slug(c.name)}">${esc(c.name)}: class by class ▾</button>`:''}</div>`}
-function bestWorst(c){const b=(c.best||[]).slice(0,3),w=(c.miss||[]).slice(0,3);if(!b.length&&!w.length)return '';
-  return `<div class="two" style="margin-top:14px"><div class="c"><h3>Best developments</h3><p class="small">Beat their recruiting ranking by the most</p><div class="tags2 mini">${b.map(i=>tag(T(i))).join('')}</div></div>
-  <div class="c bad"><h3>Biggest misses</h3><p class="small">Highly rated, finished college undrafted (classes through 2018)</p><div class="tags2 mini">${w.length?w.map(i=>tag(T(i))).join(''):'<p class="small">None in complete classes.</p>'}</div></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hm-more]');if(!b)return;const l=b.closest('.hml');const open=l.classList.toggle('hmopen');b.textContent=open?'Show fewer':'Show all '+l.querySelectorAll('.hmi').length});
+function bestWorst(c){const b=(c.best||[]),w=(c.miss||[]);if(!b.length&&!w.length)return '';const mk=(L)=>L.map((i,j)=>`<div class="hmi${j>=3?' hmx':''}">${tag(T(i))}</div>`).join('')+(L.length>3?`<button type="button" class="morebtn hmb" data-hm-more>Show all ${L.length}</button>`:'');
+  return `<div class="two" style="margin-top:14px"><div class="c"><h3>Best developments</h3><p class="small">Beat their recruiting ranking by the most</p><div class="tags2 mini hml">${mk(b)}</div></div>
+  <div class="c bad"><h3>Biggest misses</h3><p class="small">Highly rated, finished college undrafted (classes through 2018)</p><div class="tags2 mini hml">${w.length?mk(w):'<p class="small">None in complete classes.</p>'}</div></div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cbc]');if(!b)return;const d=document.getElementById('cbc-'+b.dataset.cbc);if(d){d.open=true;d.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}});
 function coachCover(c){if(!c.attr)return '';const a=c.attr;return `<p class="cover"><b>Who's counted:</b> ${a[0]} players credited to him, from ${a[5]} signing classes (${a[3]}–${a[4]}) across ${c.st.length} school${c.st.length>1?'s':''} (${c.st.map(x=>esc(x[0])+' '+x[1]+'–'+x[2]).join(', ')}). <b>${a[1]}</b> were inherited (signed before he arrived) and <b>${a[2]}</b> transferred in. Credit rule: each player counts for the head coach at his last school in his second season there (or his first season after transferring in), so a coach is credited with players he didn't recruit or coach at their position. Estimated data coverage: ${Math.round(100*c.cov)}% of a typical class. Results compare draft outcomes with recruiting-based expectations; they don't isolate what caused them. <a href="#methods">Methods</a></p>`}
 const TP={title:10,runner:4,cfp:2};const tpts=c=>c.hon?c.hon[2].reduce((t,x)=>t+(TP[x[1]]!==undefined?TP[x[1]]:x[4]),0):0;
@@ -2045,7 +2057,7 @@ function plus(){destPage('plus')}
 function home(){
   const m=D.meta,sr=m.sr;const ex3=sr[3][3],ex5=sr[5][3];
   const wallNames=['Khalil Mack','Kyle Pitts','DeVonta Smith','Justin Jefferson','Brock Purdy','Aaron Donald','Malik Nabers',"Ja'Marr Chase",'Joe Burrow','Travis Hunter'];
-  const wt=wallNames.map(findTag).filter(Boolean).map(tag).join('');
+  const pool=Object.values(D.tags).filter(t=>t.dy&&(t.pts||0)>=50&&(t.pae||0)>=30);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const wt=pool.slice(0,14).map(tag).join('');
   app.innerHTML=`<div class="page home"><section class="hero"><div><div class="hbrand"><svg class="hbm" viewBox="0 0 54 54" aria-hidden="true"><use href="#mark"/></svg><div><span class="hbw">${BRAND}</span><span class="hbt">The college football development research platform</span></div></div><p class="eyebrow">Welcome to ${BRAND}</p><h1>Explore college football through a different lens.</h1>
   <p class="lede">Recruiting rankings tell you who a program signs. We follow every FBS signee since 2002 to see what happened next, and who really developed him.</p>
   <div class="htasks"><a href="#programs"><b>Look up a program</b><span>Report cards for all ${D.progs.length} FBS programs</span></a><a href="#coaches"><b>Grade a head coach</b><span>${NGC()} coaches, compare any two</span></a><a href="#players"><b>Look up a player</b><span>Every signee since 2002</span></a><a href="#find"><b>Find a program for a recruit</b><span>Players like you: where they went</span></a><a href="#research"><b>Browse the research</b><span>Every study, one library</span></a></div>
