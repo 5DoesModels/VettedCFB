@@ -587,8 +587,8 @@ header nav>*{flex:none!important}
 @media(max-width:820px){header nav{overflow-x:auto!important;scrollbar-width:none}header nav .mt{white-space:nowrap}}
 .seg{flex-wrap:wrap;background:var(--card)}
 /* home board fills the right side (JC Dec. 9) */
-.home .hero{align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
-.home .wall{height:auto;min-height:620px;max-height:none;align-self:stretch}
+.home .hero{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.home .wall{height:560px;min-height:0;align-self:start;margin-top:6px}
 @media(max-width:820px){.home .wall{min-height:380px;height:380px}}
 /* hits and misses: show more */
 .hml .hmx{display:none}.hml.hmopen .hmx{display:block}.hmb{margin-top:10px}
@@ -2057,7 +2057,7 @@ function plus(){destPage('plus')}
 function home(){
   const m=D.meta,sr=m.sr;const ex3=sr[3][3],ex5=sr[5][3];
   const wallNames=['Khalil Mack','Kyle Pitts','DeVonta Smith','Justin Jefferson','Brock Purdy','Aaron Donald','Malik Nabers',"Ja'Marr Chase",'Joe Burrow','Travis Hunter'];
-  const pool=Object.values(D.tags).filter(t=>t.dy&&(t.pts||0)>=50&&(t.pae||0)>=30);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const wt=pool.slice(0,14).map(tag).join('');
+  const pool=Object.values(D.tags).filter(t=>t.dy&&(t.pts||0)>=50&&(t.pae||0)>=30);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const wt=pool.slice(0,5).map(tag).join('');
   app.innerHTML=`<div class="page home"><section class="hero"><div><div class="hbrand"><svg class="hbm" viewBox="0 0 54 54" aria-hidden="true"><use href="#mark"/></svg><div><span class="hbw">${BRAND}</span><span class="hbt">The college football development research platform</span></div></div><p class="eyebrow">Welcome to ${BRAND}</p><h1>Explore college football through a different lens.</h1>
   <p class="lede">Recruiting rankings tell you who a program signs. We follow every FBS signee since 2002 to see what happened next, and who really developed him.</p>
   <div class="htasks"><a href="#programs"><b>Look up a program</b><span>Report cards for all ${D.progs.length} FBS programs</span></a><a href="#coaches"><b>Grade a head coach</b><span>${NGC()} coaches, compare any two</span></a><a href="#players"><b>Look up a player</b><span>Every signee since 2002</span></a><a href="#find"><b>Find a program for a recruit</b><span>Players like you: where they went</span></a><a href="#research"><b>Browse the research</b><span>Every study, one library</span></a></div>
