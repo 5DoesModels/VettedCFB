@@ -4,7 +4,7 @@
 <title>Vetted CFB</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 52 52%27%3E%3Cdefs%3E%3CclipPath id=%27l%27%3E%3Crect width=%2719%27 height=%2752%27/%3E%3C/clipPath%3E%3CclipPath id=%27r%27%3E%3Crect x=%2719%27 width=%2733%27 height=%2752%27/%3E%3C/clipPath%3E%3C/defs%3E%3Cg fill=%27none%27 stroke-width=%279%27 stroke-miterlimit=%2710%27%3E%3Cpath d=%27M5 27 L19 42 L47 9%27 stroke=%27%2314213D%27 clip-path=%27url(%23l)%27/%3E%3Cpath d=%27M5 27 L19 42 L47 9%27 stroke=%27%23B23A2E%27 clip-path=%27url(%23r)%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a recruiting office's honest scouting desk: plain-spoken, exact, sample sizes always shown.
    IDEA: the magnet board and the printed scouting sheet from a college staff room.
@@ -371,7 +371,9 @@ nav a.rkl{margin-left:auto;background:var(--card);color:var(--ink);border:2px so
 html[data-vt=light]{--line:#E2DCCD;--cell:#F3EFE6;--tab:#EEE9DD}
 @media (prefers-color-scheme:dark){:root:not([data-vt=light]){--bg:#0F1626;--card:#172035;--line:#28324A;--cell:#1C263D;--tab:#1C263D;--ink:#ECE7DB;--pen:#A3AABA;--red:#E0705F;--band:#172035;--boardbg:#0F1626}}
 html[data-vt=dark]{--bg:#0F1626;--card:#172035;--line:#28324A;--cell:#1C263D;--tab:#1C263D;--ink:#ECE7DB;--pen:#A3AABA;--red:#E0705F;--band:#172035;--boardbg:#0F1626}
-body{font:16.5px/1.55 var(--fu);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
+body{font:16.5px/1.55 var(--fu);font-variant-numeric:normal;font-feature-settings:normal;-webkit-font-smoothing:antialiased}
+/* tabular numbers only where numbers line up in columns (Inter widens hyphens under tnum) */
+td,.val,.rk,.lrk,.hb b,.pcs3 b,.cells .v,.qstats b,.stats .d,.rsc b{font-variant-numeric:tabular-nums}
 h1,h2,h3,.d{font-family:var(--fd);font-weight:700;letter-spacing:-.01em;line-height:1.12}
 h1{font-size:clamp(30px,4.2vw,44px)}h2{font-size:clamp(22px,2.6vw,28px)}h3{font-size:19px}
 .lede{font-size:18px;color:var(--pen)}
@@ -445,30 +447,12 @@ details.row.cur>summary{box-shadow:inset 3px 0 var(--red);background:var(--cell)
 .pill.now{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .funnel .fs:nth-child(2){background:#4A5A7A}.funnel .fs:nth-child(3){background:var(--red)}
 .big2,.panel .big,.cmp .big,.cmpn b,.qstats b,.ln,.stats .d,.rsc b,.yrv{font-family:var(--fd);font-weight:700}
-/* ---------- the signature: round grade badges ---------- */
-.gp{display:inline-grid;place-items:center;min-width:0;width:2.05em;height:2.05em;padding:0;border-radius:50%;font:700 13px/1 var(--fu);letter-spacing:-.02em;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.6px currentColor;vertical-align:middle}
-.gp.gS{background:var(--sgold);color:#14213D;box-shadow:none}
-.gp.gA{background:#14213D;color:#fff;box-shadow:none}
-.gp.gB{color:#14213D;box-shadow:inset 0 0 0 2px #14213D;background:var(--card)}
-.gp.gC{color:#6B7183;box-shadow:inset 0 0 0 1.6px #9AA0AE;background:var(--card)}
-.gp.gD,.gp.gF{color:#B23A2E;box-shadow:inset 0 0 0 2px #B23A2E;background:var(--card)}
+/* ---------- the signature: round grade badges, in color (JC Dec. 9: keep color on grades) ---------- */
+.gp,.gp.big{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;flex:none!important;width:2.25em!important;height:2.25em!important;min-width:0!important;padding:0!important;border-radius:50%!important;font:800 14px/1 var(--fu)!important;letter-spacing:-.03em;color:#fff;background:#7D828E;box-shadow:none;vertical-align:middle;margin-right:6px}
+.gp.big{font-size:26px!important;width:2.4em!important;height:2.4em!important}
+.gp.gS{background:#D4A72C;color:#14213D;box-shadow:0 0 0 2px #14213D inset}
+.gp.gA{background:#1F6B4E;color:#fff}.gp.gB{background:#2F5A9C;color:#fff}.gp.gC{background:#7D828E;color:#fff}.gp.gD{background:#B5602A;color:#fff}.gp.gF{background:#A32D2D;color:#fff}
 .gp.gN{background:var(--card);color:var(--pen);box-shadow:inset 0 0 0 1.4px var(--line)}
-.gp.big{font-size:26px;width:2.3em;height:2.3em;min-width:0;border-radius:50%}
-html[data-vt=dark] .gp.gA{background:#ECE7DB;color:#0F1626}html[data-vt=dark] .gp.gB{color:#ECE7DB;box-shadow:inset 0 0 0 2px #ECE7DB}html[data-vt=dark] .gp.gC{color:#A3AABA;box-shadow:inset 0 0 0 1.6px #6B7387}html[data-vt=dark] .gp.gD,html[data-vt=dark] .gp.gF{color:#E0705F;box-shadow:inset 0 0 0 2px #E0705F}
-@media (prefers-color-scheme:dark){html:not([data-vt=light]) .gp.gA{background:#ECE7DB;color:#0F1626}html:not([data-vt=light]) .gp.gB{color:#ECE7DB;box-shadow:inset 0 0 0 2px #ECE7DB}html:not([data-vt=light]) .gp.gC{color:#A3AABA;box-shadow:inset 0 0 0 1.6px #6B7387}html:not([data-vt=light]) .gp.gD,html:not([data-vt=light]) .gp.gF{color:#E0705F;box-shadow:inset 0 0 0 2px #E0705F}}
-/* ---------- one accent: no green, blue or purple ---------- */
-.pill.good{background:var(--ink);border-color:var(--ink);color:var(--bg)}.pill.bad{background:var(--red);border-color:var(--red);color:#fff}
-tr.tgood td:first-child{box-shadow:inset 3px 0 var(--ink)}tr.tbad td:first-child{box-shadow:inset 3px 0 var(--red)}td.rg{color:var(--ink)}td.rb{color:var(--red)}
-.rcard.hit{border-left:3px solid var(--ink)!important}
-.tk-nfl,.tk-draft,.tk-fun,.tk-route{border-color:var(--line);background:var(--card)}.tk-nfl{border-color:var(--ink)}
-.bdg.dia,.bdg.sleeper,.bdg.lock,.bdg.next,.bdg.fit,.bdg.call{background:var(--card);border-color:var(--ink);color:var(--ink)}.bdg.watch{background:var(--card);border-color:var(--red);color:var(--red)}
-.vchip.up{border-color:var(--ink);color:var(--ink)}
-.pill.cool{background:var(--card);color:var(--red);border-color:var(--red)}.pill.heat{background:var(--card);color:var(--ink);border-color:var(--ink)}
-:root{--s-avail:var(--ink);--s-dev:#4A5A7A;--s-soon:var(--pen);--s-research:var(--pen);--s-maint:var(--red);--cd:var(--ink);--cr:var(--red);--cp:var(--ink)}
-html[data-vt=dark],html[data-vt=light]{--s-avail:var(--ink);--s-dev:var(--pen);--s-soon:var(--pen);--s-research:var(--pen);--s-maint:var(--red);--cd:var(--ink);--cr:var(--red);--cp:var(--ink)}
-.cmpc.top{border-color:var(--ink)!important}
-.meter2 .mb i.g{background:var(--sgold)}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}input[type=range]:focus-visible{outline:2px solid var(--red)}
 /* ---------- motion: bars grow, rows fade in ---------- */
 @media(prefers-reduced-motion:no-preference){
  .hb i,.cbar i,.kbar i{animation:grow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
@@ -505,7 +489,6 @@ html[data-vt=dark] .hleg .ramp{background:linear-gradient(90deg,#22304B,#ECE7DB)
 .hb b{text-align:right;font-family:var(--fd);font-size:17px}
 .hfoot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px}.hfoot a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 .newsv2{margin-top:34px}.newsv2 ol{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}.newsv2 li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.newsv2 time{color:var(--pen);font-size:13.5px;padding-top:2px}
-.gp,.gp.big{flex:none!important;width:2.05em!important;height:2.05em!important;min-width:0!important}.gp.big{width:2.3em!important;height:2.3em!important}
 /* big toggle rows become text tabs with a red underline */
 .bigseg{gap:0;border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:16px}
 .bigseg button{flex:none;min-height:46px;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:none!important;color:var(--pen);font:600 15px var(--fu)!important;padding:0 16px}
@@ -526,6 +509,24 @@ html[data-vt=dark] .hleg .ramp{background:linear-gradient(90deg,#22304B,#ECE7DB)
 .cc s{position:absolute;left:-1px;right:-1px;border-top:2px solid var(--red)}.cc em{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:500 11px var(--fu);color:var(--pen);font-style:normal}
 .hb s{position:absolute;top:-3px;bottom:-3px;border-left:2px solid var(--red)}.hb .t{overflow:visible}.hb i.gd{background:var(--sgold)}.hb i.lo{background:#9AA0AE}
 @media(prefers-reduced-motion:no-preference){.cc i{animation:growy .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}@keyframes growy{from{transform:scaleY(0)}}.vxt i{animation:grow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}}
+.hcl{margin-top:14px}.hcl .hcchip{margin-top:6px}.hcl .pill{font-size:11px}
+/* ---------- coach card tabs ---------- */
+.ctabs{margin-top:20px}
+.ctl{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;background:var(--card);z-index:2}
+.ctl button{flex:none;border:0;background:none;border-bottom:2px solid transparent;min-height:46px;padding:0 14px;font:600 14.5px var(--fu);color:var(--pen);cursor:pointer}
+.ctl button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}.ctl button:hover{color:var(--ink)}
+.ctp{padding-top:14px}
+@media(prefers-reduced-motion:no-preference){.ctp:not([hidden]){animation:rowin .3s ease-out both}}
+.cmpb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}.cmpb h3{display:flex;align-items:center;gap:4px;font-size:18px}
+.cmpr{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.cmpr small{display:block;color:var(--pen);font-size:13px}.cmpr a{color:var(--ink)}
+.gbtn{flex:none}
+.rc>div{align-items:center}.rc .gp{font-size:16px!important}.rc .gp.big{font-size:28px!important}
+/* JC Dec. 9: keep the original homepage and the board cards exactly as they were (Oswald) */
+.home h1,.home h2,.home h3,.home .d,.home .eyebrow,.hbw,.hbt,.home .htasks b,.home .btn,.home .evbtn,.home .dk,.home .dt,.home .dgo,.home .sh b,.home .stage li b,.home .sn,.home .ticker .lbl,.home .cmp .big,
+.tag .nm,.cells .k,.cells .v,.cor,.cor .yr,.cor .pm,.cor .p{font-family:Oswald,"Arial Narrow",sans-serif!important;font-weight:500;letter-spacing:normal}
+.hbw{font-weight:700}.home h1,.home h2{font-weight:500;letter-spacing:0}
+.home .eyebrow{font-size:15px;letter-spacing:.2em}.hbt{letter-spacing:.16em}
+@media(max-width:600px){.lgrid{grid-template-columns:1fr 1fr}.lgrid .lr{padding:8px}.lrk{font-size:20px;min-width:1.9em}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <clipPath id="cL"><rect x="0" y="0" width="19" height="52"/></clipPath><clipPath id="cR"><rect x="19" y="0" width="33" height="52"/></clipPath>
@@ -534,10 +535,10 @@ html[data-vt=dark] .hleg .ramp{background:linear-gradient(90deg,#22304B,#ECE7DB)
 <header><div class="wrap">
 <div class="top"><a class="brand" href="#home" aria-label="Vetted CFB home"><svg width="34" height="34" aria-hidden="true"><use href="#mark"/></svg><b>VETTED</b></a>
 <div class="search" role="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-<input type="search" id="sq" placeholder="Search a program, coach, player or class" aria-label="Search a program, coach, player or class" autocomplete="off"><div class="res" id="sr" role="listbox"></div></div>
+<input type="search" id="sq" placeholder="Search a program, coach or player" aria-label="Search a program, coach or player" autocomplete="off"><div class="res" id="sr" role="listbox"></div></div>
 <span class="fresh" id="fresh"></span>
 <button class="thm" id="thm" type="button" aria-label="Switch between day and night mode"><span id="thmi">☾</span> <span id="thml">Night</span></button></div>
-<nav aria-label="Sections"><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#players">Players</a><a href="#bestclasses">Classes</a><a href="#recruiting">Recruiting</a><a href="#research">Research</a><a href="#methods" data-g="about">How it works</a><a href="#everything" class="allf" aria-label="Every page">☰ All pages</a></nav><div id="subbar" class="subrow" hidden></div>
+<nav aria-label="Sections"><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#players">Players</a><a href="#recruiting">Recruiting</a><a href="#research">Research</a><a href="#methods" data-g="about">How it works</a><a href="#everything" class="allf" aria-label="Every page">☰ All pages</a></nav><div id="subbar" class="subrow" hidden></div>
 </div></header>
 <div id="teambar" hidden><div class="wrap tb"><span>You're viewing</span><b id="tbn"></b><span class="tbk" id="tbk">report card</span><button id="tbc" type="button">Close ✕</button></div></div>
 <main class="wrap" id="app"><p class="empty">Loading…</p></main>
@@ -585,7 +586,7 @@ const moreA=(t,b,s)=>more(t,b,s).replace('<details class="more"','<details class
 const more=(title,body,sub)=>`<details class="more"><summary><span>${title}${sub?`<small>${sub}</small>`:''}</span></summary>${body}</details>`;
 const cellsHTML=c=>`<div class="cells">${c.map(([k,v])=>`<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div>`;
 const posTable=pos=>`<div class="scroll"><table><tr><th>Position</th><th>Players</th><th>Drafted</th><th>1st rd</th><th>Pts vs exp.</th><th>Ratio</th></tr>${Object.entries(pos).filter(([g,a])=>a[0]>=10).map(([g,a])=>`<tr><td>${POS[g]}</td><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td class="${a[3]>=a[4]?'pos':'neg'}">${f0(a[3]-a[4])}</td><td>${rat(a[3],a[4])}</td></tr>`).join('')}</table></div>`;
-const GROUPS={programs:[['programs','Overview'],['rankings','Rankings'],['transfers','Transfer portal'],['analytics','Does it win?']],coaches:[['coaches','Overview'],['crank','Coach rankings'],['moveup','Coaches moving up'],['adapt','Portal adaptation']],players:[['players','Player lookup'],['nfl','NFL careers']],recruiting:[['recruiting','Overview'],['find','Find a Program'],['predictions','Current players'],['c2027','2027 commits'],['roster','2027 Roster Center'],['recmap','Recruiting maps'],['stayhome','Distance and home']],research:[['research','Library'],['g5','Group of Five'],['xferdraft','Transfers and the draft'],['portal','Portal vs winning'],['talent','More team than talent']],about:[['about','About'],['contact','Contact'],['methods','How it works'],['coverage','Data coverage']]};
+const GROUPS={programs:[['programs','Overview'],['rankings','Rankings'],['transfers','Transfer portal'],['analytics','Does it win?']],coaches:[['coaches','Overview'],['crank','Coach rankings'],['moveup','Coaches moving up'],['adapt','Portal adaptation']],players:[['players','Player lookup'],['predictions','Current players'],['nfl','NFL careers']],recruiting:[['recruiting','Overview'],['find','Find a Program'],['c2027','2027 commits'],['roster','2027 Roster Center'],['recmap','Recruiting maps'],['stayhome','Distance and home']],research:[['research','Library'],['g5','Group of Five'],['xferdraft','Transfers and the draft'],['portal','Portal vs winning'],['talent','More team than talent'],['bestclasses','Best classes'],['switches','Position switches'],['fivestars','Five-stars']],about:[['about','About'],['contact','Contact'],['methods','How it works'],['coverage','Data coverage']]};
 const GOF={};for(const g in GROUPS)for(const [r] of GROUPS[g])GOF[r]=g;
 function setNav(r){const g=GOF[r]||r;document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+g||a.dataset.g===g));{const f=document.getElementById('fresh');if(f&&!f.textContent&&typeof D!=='undefined'&&D&&D.meta)f.textContent=`Updated ${NEWS[0][0]} · drafts through ${D.meta.draft[1]}`}const n=document.querySelector('header nav'),c=n&&n.querySelector('a[aria-current]');if(n&&c&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,c.offsetLeft-n.offsetLeft-24)}
 const GNAME={programs:'Programs',coaches:'Coaches',players:'Players',recruiting:'Recruiting',research:'Research',about:'About'};
@@ -622,7 +623,7 @@ const stCap=k=>{const s=D.states[k];return s&&POP[k]?s[1]/POP[k]:null};
 const stVal=(k,m)=>{const a=D.states[k];if(!a)return null;return m==='picks'?a[1]:m==='cap'?stCap(k):a[3]/a[4]};
 function stGrade(k,m){m=m||'ratio';const L=Object.entries(D.states).filter(([s,a])=>ST[s]&&(m==='ratio'?a[0]>=150:m==='cap'?POP[s]:true)).sort((a,b)=>stVal(b[0],m)-stVal(a[0],m));const i=L.findIndex(x=>x[0]===k);const n=L.length;return i<0?null:[letterP(100*(n-i-0.5)/n),i+1,n]}
 const PB=[[0,25,'#E9DFC9',0],[25,75,'#B5C5DF',0],[75,150,'#7C97C3',1],[150,300,'#41629A',1],[300,1e9,'#14213D',1]];
-const GCOL=L=>({S:['#D4A72C',0],A:['#14213D',1],B:['#4A5A7A',1],C:['#A7ADBA',0],D:['#D99A8F',0],F:['#B23A2E',1]})[L[0]];
+const GCOL=L=>({S:['#C9A227',0],A:['#1F6B4E',1],B:['#2F5A9C',1],C:['#7D828E',1],D:['#B5602A',1],F:['#A32D2D',1]})[L[0]];
 function stBin(k){const s=D.states[k];if(!s||(mapMode==='ratio'&&s[0]<150))return ['#F4F1EA',0];{const g=stGrade(k,mapMode);if(g)return GCOL(g[0])}const v=mapMode==='picks'?s[1]:mapMode==='cap'?(stCap(k)??0):s[3]/s[4];const b=(mapMode==='picks'?PB:mapMode==='cap'?CB:RB).find(x=>v>=x[0]&&v<x[1]);return [b[2],b[3]]}
 function drawMap(){
   const el=document.getElementById('map');if(!el||!MAP)return;
@@ -882,7 +883,7 @@ function coachCard(c){if(!c.g)return '';const G=c.g;
   const tn=ctx?`<div style="grid-column:1/-1;background:transparent;padding:6px 4px 0"><b class="small">FOR CONTEXT (NOT GRADED)</b></div>${ctx}`:'',lv='';
   const cell=(k,l,sub,big)=>G[k]?`<div${big?' style="grid-column:1/-1"':''}><button type="button" class="gbtn" data-why="${k}|${esc(c.name)}" aria-label="Why ${esc(l)} is ${G[k][0]}">${gp(G[k][0],big)}</button><span><b>${l}</b><small>${sub}</small></span></div>`:`<div><span class="gp gN" title="Not enough data">–</span><span><b>${l}</b><small>Not enough data to grade yet</small></span></div>`;
   return `<div class="rc" style="margin:0 0 6px">${G.all?cell('all','Overall grade',G.all[1]+' on the Saban scale (Nick Saban = 100) · tap any grade to see why · '+Object.entries(CW).map(([k,w])=>w+'% '+CATL[k].toLowerCase()).join(', '),1):''}${Object.keys(CW).map(k=>cell(k,(D.catn.find(x=>x[0]===k)||[k,CATL[k]])[1],CATX[k])).join('')}${posGradeRow(c)}${lv}${tn}</div>
-  ${honHTML(c)}${(()=>{const st=c.st.filter(x=>x[2]>=2021&&PW&&PW.team&&PW.team[x[0]]);if(!st.length&&!(c.now&&PW&&PW.team&&PW.team[c.now]))return '';const L=st.map(x=>[x[0],Array.from({length:Math.min(x[2],2025)-Math.max(x[1],2021)+1},(_,i)=>Math.max(x[1],2021)+i)]);if(c.now){const e=L.find(z=>z[0]===c.now);if(e)e[1].push(2026);else L.push([c.now,[2026]])}return `<div style="margin:6px 0 12px"><h3 style="margin:0 0 4px">Roster building (not graded)</h3>${L.map(([t,y])=>`<p class="small" style="margin:4px 0 2px"><b>${esc(t)}</b></p>${rosterHTML(t,y)}`).join('')}</div>`})()}${smallS(c)?`<p class="small" style="margin:0 0 10px"><span class="pill">small sample</span> Graded on ${c.a[0]} players so far; a few results move these grades a lot.</p>`:''}
+  <!--HON-->${honHTML(c)}<!--/HON--><!--RB-->${(()=>{const st=c.st.filter(x=>x[2]>=2021&&PW&&PW.team&&PW.team[x[0]]);if(!st.length&&!(c.now&&PW&&PW.team&&PW.team[c.now]))return '';const L=st.map(x=>[x[0],Array.from({length:Math.min(x[2],2025)-Math.max(x[1],2021)+1},(_,i)=>Math.max(x[1],2021)+i)]);if(c.now){const e=L.find(z=>z[0]===c.now);if(e)e[1].push(2026);else L.push([c.now,[2026]])}return `<div style="margin:6px 0 12px"><h3 style="margin:0 0 4px">Roster building (not graded)</h3>${L.map(([t,y])=>`<p class="small" style="margin:4px 0 2px"><b>${esc(t)}</b></p>${rosterHTML(t,y)}`).join('')}</div>`})()}<!--/RB-->${smallS(c)?`<p class="small" style="margin:0 0 10px"><span class="pill">small sample</span> Graded on ${c.a[0]} players so far; a few results move these grades a lot.</p>`:''}
   <div class="acts" style="margin:0 0 12px"><button class="btn" type="button" data-shot="${esc(c.name)}">📷 Save report card image</button><button class="btn" type="button" data-cmp="${esc(c.name)}">Compare with another coach</button></div>`}
 function rfInfo(c){if(!c.rf)return null;const w=c.rf[0],l=c.rf[1],g=w+l;if(g<20)return null;const pw=c.w-w,pl=c.l-l,pg=pw+pl,r=w/g,b=pw>=0&&pl>=0&&pg>=24?pw/pg:null,d=b===null?null:r-b;return {w,l,r,b,d,t:d===null?'No trend yet':d>=.08?'Heating up':d<=-.08?'Cooling off':'Steady'}}
 const lastLab=c=>c.now?'':c.last?`Last coached: ${c.last[0]}, ${c.last[1]}`:'';
@@ -978,21 +979,38 @@ function lvlHTML(n){const e=CLV&&CLV.c[n];if(!e||(!e.p&&!e.g))return '';const R=
 function nrcHTML(n){const e=CLV&&CLV.c[n];if(!e)return '';return `<div class="small">NO REPORT CARD YET</div><h2 style="margin:4px 0 6px">${esc(n)}</h2><p style="margin:0 0 8px">2026: head coach at <b>${esc(e.now||'')}</b>${e.r26?` · ${e.r26[0]}–${e.r26[1]} so far`:''}</p>${lvlHTML(n)||'<p class="small">No FBS head coaching seasons before 2026 in our data (he was a coordinator, an FCS head coach or new to the job).</p>'}<p class="small" style="margin-top:8px">${['Army','Navy','Air Force'].includes(e.now)?'Service academies are left out of every Vetted grade because their players owe military service, so he has no report card.':`A Vetted report card needs 40 graded players: signees credited to him who have finished college. His players are mostly still playing, so he isn't graded yet.`}</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nrc]');if(!b)return;e.preventDefault();popup(nrcHTML(b.dataset.nrc),'Coach')},true);
 function coachSheet(c){return lvlBox(c,'c')+coachSheet0(c)}
+/* v2 coach card (JC Dec. 9): grades first, then ranks on every list, then tabs; hits and misses at the bottom. */
+const STGK=['dev','win','rec','lift'];
+function stintPool(){if(window._stp)return window._stp;const P=[];D.coaches.forEach(o=>Object.entries(o.stg||{}).forEach(([sch,g])=>{if(g&&g[0]&&g[2])P.push({c:o,sch,g})}));return window._stp=P}
+function compsHTML(c){const P=stintPool(),mine=P.filter(x=>x.c===c);if(!mine.length)return '<p class="small">Not enough graded seasons at any one school to compare yet.</p>';
+  const dist=(a,b)=>{let s=0,n=0;for(const k of STGK){const x=a.g[2][k],y=b.g[2][k];if(x&&y){s+=(x[1]-y[1])**2;n++}}return n>=3?Math.sqrt(s/n):1e9};
+  const stl=(o,sch)=>{const s=(o.st||[]).filter(x=>x[0]===sch);return s.length?`${Math.min(...s.map(x=>x[1]))}–${Math.max(...s.map(x=>x[2]))}`:''};
+  const line=(x,d)=>`<div class="cmpr">${gp(x.g[0])}<span><b><a href="#c/${enc(x.c.name)}">${esc(x.c.name)}</a> at ${esc(x.sch)}</b><small>${stl(x.c,x.sch)} · ${STGK.map(k=>x.g[2][k]?CATL[k].replace("Above his school's norm",'Above norm')+' '+x.g[2][k][0].replace('-','−'):'').filter(Boolean).join(' · ')} · ${Math.max(0,Math.round(100-2.5*d))}% match</small></span></div>`;
+  return `<p class="small" style="margin:0 0 10px">Each of his school stints next to the most similar stints by other head coaches since 2002, matched on the four grades a stint gets (development, winning, recruiting, recruits above the school's norm). A match is a resemblance in results, not a prediction.</p>${mine.map(m=>{const nb=P.filter(x=>x.c!==c).map(x=>[x,dist(m,x)]).filter(z=>z[1]<1e8).sort((a,b)=>a[1]-b[1]).slice(0,3);
+    return `<div class="cmpb"><h3>${gp(m.g[0])}${esc(c.name)} at ${esc(m.sch)} <span class="small" style="font-weight:400">${stl(c,m.sch)}</span></h3><p class="small" style="margin:2px 0 8px">Most like:</p>${nb.length?nb.map(([x,d])=>line(x,d)).join(''):'<p class="small">No close match.</p>'}</div>`}).join('')}`}
+function stintTable(c){const S=Object.entries(c.stg||{});if(!S.length)return '';return `<h3 style="margin:16px 0 6px">Grade at each school</h3><div class="tline">${S.map(([sch,g])=>`<div class="tl">${g&&g[0]?`<button type="button" class="gbtn" data-why="stg:${esc(sch)}|${esc(c.name)}">${gp(g[0])}</button>`:'<span class="gp gN">–</span>'}<span><b>${esc(sch)}</b><small>${g&&g[0]?g[1]+' of 100 · tap for the breakdown':'not enough data here'}</small></span></div>`).join('')}</div>`}
 function coachSheet0(c){
-  const [n,d,r1,pts,exp]=c.a;
+  const [n,d,r1,pts,exp]=c.a;const id=slug(c.name);
+  const card=coachCard(c),cut=(a,b)=>{const i=card.indexOf(a),j=card.indexOf(b);return i<0||j<0?'':card.slice(i+a.length,j)};
+  const hon=cut('<!--HON-->','<!--/HON-->'),rb=cut('<!--RB-->','<!--/RB-->'),grid=card.replace(/<!--HON-->[\s\S]*<!--\/RB-->/,'');
+  const pr=c.pl&&c.pl[8]?`<h3 style="margin:16px 0 6px">Portal or recruiting? (since 2021)</h3>${cellsHTML([['Transfers in',c.pl[0]],['HS signees',c.pl[1]],['Portal share',(100*c.pl[0]/Math.max(1,c.pl[0]+c.pl[1])).toFixed(0)+'%']])}<p style="margin-top:10px">${leanLab(c.pl[0]/Math.max(1,c.pl[0]+c.pl[1]))} Develops signees: ${goodBad(c.pl[5],c.pl[6],c.pl[7])} · Develops transfers: ${goodBad(c.pl[2],c.pl[3],c.pl[4])}</p>`:'';
+  const T=[
+    c.cls&&c.cls.length?['cls','Class by class',classTable(c)]:null,
+    ['sch','By school',`${stintTable(c)}<h3 style="margin:16px 0 6px">Players by school</h3><div class="scroll"><table><tr><th>School</th><th>Players</th><th>Drafted</th><th>1st rd</th><th>Pts vs exp.</th><th>Ratio</th></tr>${c.sch.map(a=>`<tr><td>${esc(a[0])}</td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td class="${a[4]>=a[5]?'pos':'neg'}">${f0(a[4]-a[5])}</td><td>${rat(a[4],a[5])}</td></tr>`).join('')}</table></div>`],
+    ['car','Career',`<div class="scroll"><table><tr><th>School</th><th>Seasons</th><th>Record</th></tr>${c.st.map(s=>`<tr><td>${esc(s[0])}</td><td>${s[1]}–${s[2]}</td><td>${s[3]}–${s[4]}</td></tr>`).join('')}</table></div>${lvlHTML(c.name)}`],
+    ['pos','By position',posTable(c.pos)],
+    (rb||pr)?['rb','Roster building',rb+pr]:null,
+    hon?['hon','Titles and honors',hon]:null,
+    ['cmp','Comparisons',compsHTML(c)],
+    ['ctx','Archetype and data',`${archHTML(c)}${cellsHTML([['Record',`${c.w}–${c.l}`],['Players',n],['Drafted',d],['First round',r1],['Actual ÷ exp.',rat(pts,exp)]])}${coachCover(c)}`]].filter(Boolean);
   return `<div class="sheet"><p class="take">${c.now?(s26(c)&&s26(c).st==='fired'?`<span class="small"><b>${esc(s26txt(c))}</b></span><br>`:`<span class="small">2026: head coach at <b>${esc(c.now)}</b>${s26(c)?` · ${esc(s26txt(c))}`:''}</span><br>`):c.last?`<span class="small">Not a head coach in 2026 · last coached <b>${esc(c.last[0])}</b> in ${c.last[1]}</span><br>`:''}<b>${esc(c.name)}</b>: ${n} graded players, ${d} drafted, ${r1} in the first round, ${rat(pts,exp)} expected draft value.</p>
-  ${c.cov<.6?`<div class="plain" style="margin:0 0 12px"><b>Thin early data.</b> Most of his players signed before 2010, when our data source lists only about half of each class (${Math.round(100*c.cov)}% of a typical class for his players). Drafted players it doesn't list can't be credited to him, so these grades probably undersell him. <a href="#coverage">Data coverage by year</a></div>`:''}${archHTML(c)}${coachActs(c)}
-  ${coachCard(c)}
+  ${c.cov<.6?`<div class="plain" style="margin:0 0 12px"><b>Thin early data.</b> Most of his players signed before 2010, when our data source lists only about half of each class (${Math.round(100*c.cov)}% of a typical class for his players). Drafted players it doesn't list can't be credited to him, so these grades probably undersell him. <a href="#coverage">Data coverage by year</a></div>`:''}
+  ${grid}
   ${ranksHTML(c)}
-  ${lvlHTML(c.name)}
-  ${bestWorst(c)}
-  ${cellsHTML([['Record',`${c.w}–${c.l}`],['Players',n],['Drafted',d],['First round',r1],['Actual ÷ exp.',rat(pts,exp)]])}
-  ${coachCover(c)}
-  ${c.cls&&c.cls.length?`<details class="more" id="cbc-${slug(c.name)}"><summary><span>${esc(c.name)}: class by class<small>every signing class, its grades and its players</small></span></summary>${classTable(c)}</details>`:''}
-  ${more('Career',`<div class="scroll"><table><tr><th>School</th><th>Seasons</th><th>Record</th></tr>${c.st.map(s=>`<tr><td>${esc(s[0])}</td><td>${s[1]}–${s[2]}</td><td>${s[3]}–${s[4]}</td></tr>`).join('')}</table></div>`)}
-  ${more('By school',`<div class="scroll"><table><tr><th>School</th><th>Players</th><th>Drafted</th><th>1st rd</th><th>Pts vs exp.</th><th>Ratio</th></tr>${c.sch.map(a=>`<tr><td>${esc(a[0])}</td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td class="${a[4]>=a[5]?'pos':'neg'}">${f0(a[4]-a[5])}</td><td>${rat(a[4],a[5])}</td></tr>`).join('')}</table></div>`)}
-  ${more('By position',posTable(c.pos))}
-  ${c.pl&&c.pl[8]?more('Portal or recruiting?',`${cellsHTML([['Transfers in',c.pl[0]],['HS signees',c.pl[1]],['Portal share',(100*c.pl[0]/Math.max(1,c.pl[0]+c.pl[1])).toFixed(0)+'%']])}<p style="margin-top:10px">${leanLab(c.pl[0]/Math.max(1,c.pl[0]+c.pl[1]))} Develops signees: ${goodBad(c.pl[5],c.pl[6],c.pl[7])} · Develops transfers: ${goodBad(c.pl[2],c.pl[3],c.pl[4])}</p>`,'since 2021'):''}</div>`}
+  <div class="acts" style="margin:14px 0 0"><a class="btn" href="#recmap" data-hmap="coach|${esc(c.name)}">See where he recruits →</a></div>
+  <div class="ctabs"><div class="ctl" role="tablist">${T.map(([k,l],i)=>`<button type="button" role="tab" data-ctab="${k}" aria-selected="${i===0}">${l}</button>`).join('')}</div>${T.map(([k,,h],i)=>`<div class="ctp" data-ctp="${k}"${i?' hidden':''}>${h}</div>`).join('')}</div>
+  <h3 style="margin:22px 0 0">Hits and misses</h3>${bestWorst(c)}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ctab]');if(!b)return;const w=b.closest('.ctabs');w.querySelectorAll('[data-ctab]').forEach(x=>x.setAttribute('aria-selected',x===b));w.querySelectorAll('[data-ctp]').forEach(p=>p.hidden=p.dataset.ctp!==b.dataset.ctab)});
 
 function rkConf(){
   document.getElementById('rz').innerHTML=`<p class="lede" style="margin-top:16px">Which conferences get the most out of their players? Average per program, per year, by 2026 membership. Tap a conference to see its programs.</p>${yrHTML('fy2',2002,2023,lY,[[2002,2023,'All years'],[2019,2023,'Last 5 years'],[2002,2018,'2002–2018']],'Players who signed in')}<div class="list" id="list" style="margin-top:12px"></div>`;
@@ -1951,45 +1969,31 @@ function destPage(k){const d=DEST[k];const items=PRODUCTS.filter(p=>p.d===k||(p.
 function data(){destPage('data')}
 function recruiting(){destPage('recruiting')}
 function plus(){destPage('plus')}
-let HMV='st';
 function home(){
-  const m=D.meta;
-  app.innerHTML=`<div class="page home2"><section class="h2home"><div>
-  <p class="eyebrow">College football development research</p>
-  <h1>Who really develops players?</h1>
-  <p class="lede">We follow every FBS high school signee since ${m.classes[0]} to the NFL draft, then grade programs and coaches on what their players became against what their recruiting rankings predicted.</p>
-  <div class="look" role="list">
-   <a href="#programs"><b>Look up a program</b><span>Report cards for all ${D.progs.length} FBS programs</span><i aria-hidden="true">→</i></a>
-   <a href="#coaches"><b>Look up a coach</b><span>${NGC()} head coaches graded; compare any two</span><i aria-hidden="true">→</i></a>
-   <a href="#players"><b>Look up a player</b><span>Every signee since ${m.classes[0]}, with his school path</span><i aria-hidden="true">→</i></a>
-   <a href="#bestclasses"><b>Look up a class</b><span>The best and worst development classes since 2002</span><i aria-hidden="true">→</i></a>
-   <a href="#find"><b>Find a program for a recruit</b><span>Players like you: where they went and how it turned out</span><i aria-hidden="true">→</i></a>
-  </div>
-  <p class="dver">Free and open to everyone · Recruiting classes ${m.classes[0]}–${m.classes[1]} · NFL Drafts through ${m.draft[1]} · Ratings: 247Sports Composite · <a href="#methods">How it works</a></p></div>
-  <div><div class="hcard"><div class="hh"><h2>Where draft picks come from</h2><div class="tog" role="group" aria-label="Map view"><button type="button" data-hm="st" aria-pressed="${HMV==='st'}">By state</button><button type="button" data-hm="dot" aria-pressed="${HMV==='dot'}">Every pick, by hometown</button></div></div>
-   <p class="sub" id="hmsub"></p>
-   <div class="hmap${HMV==='dot'?' dot':''}" id="hmap"><div class="st8" id="hst" role="img" aria-label="US map: drafted high school signees by home state"></div><div class="dots" aria-hidden="true"><img class="lt" src="dots_light.svg" alt="" loading="lazy"><img class="dk" src="dots_dark.svg" alt="" loading="lazy"></div></div>
-   <div class="hleg" id="hleg"></div><p class="hmtip small" id="hmtip" aria-live="polite"></p>
-   <div class="hfoot"><a href="#recmap">Explore the full recruiting maps →</a></div></div>
-  <div class="hcard feat" id="hfeat"><p class="small">Loading the featured study…</p></div></div></section>
-  <section class="newsv2" aria-labelledby="newsh"><h2 id="newsh">What's new</h2><ol class="fade">${NEWS.map(([d,t])=>`<li><time>${d}</time><span>${t}</span></li>`).join('')}</ol></section></div>`;
-  const setV=v=>{HMV=v;document.getElementById('hmap').classList.toggle('dot',v==='dot');app.querySelectorAll('[data-hm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hm===v));
-    document.getElementById('hmsub').textContent=v==='dot'?'Every drafted high school signee since 2002, placed at his hometown.':`High school signees drafted since ${m.classes[0]}, by home state. Darker = more players drafted. Tap a state.`;
-    document.getElementById('hleg').innerHTML=v==='dot'?'<span>Each dot is one NFL draft pick</span>':'<span>Fewer</span><span class="ramp"></span><span>More drafted</span>'};
-  app.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>setV(b.dataset.hm));setV(HMV);
-  (MAP?Promise.resolve():fetch('map.json').then(r=>r.json()).then(j=>{MAP=j})).then(()=>{const el=document.getElementById('hst');if(!el)return;
-    const mx=Math.max(...Object.values(D.states).map(v=>v[1]));
-    el.innerHTML=`<svg viewBox="0 0 975 610">${Object.entries(MAP).map(([k,[d]],i)=>{const v=D.states[k]?D.states[k][1]:0,t=Math.round(100*Math.sqrt(v/mx));return `<path d="${d}" data-s="${k}" tabindex="0" role="button" aria-label="${ST[k]||k}: ${v} drafted" style="--i:${i};fill:color-mix(in srgb,var(--ink) ${Math.max(6,t)}%,var(--cell))"><title>${ST[k]||k}</title></path>`}).join('')}</svg>`;
-    el.querySelectorAll('path').forEach(p=>{const show=()=>{const k=p.dataset.s,v=D.states[k];el.querySelectorAll('path').forEach(q=>q.classList.toggle('sel',q===p));
-      document.getElementById('hmtip').innerHTML=v?`<b>${ST[k]||k}</b>: ${v[1].toLocaleString()} drafted of ${v[0].toLocaleString()} high school signees${v[5]&&v[5][0]?` · most from ${esc(v[5][0][0])} (${v[5][0][2]})`:''} · <a href="#recmap">see the full map</a>`:`<b>${ST[k]||k}</b>: no signees in our data`};p.onclick=show;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}}})}).catch(()=>{const el=document.getElementById('hst');if(el)el.innerHTML='<p class="empty">The map did not load. Refresh to try again.</p>'});
-  (STD?Promise.resolve():fetch('studies.json').then(r=>r.json()).then(j=>{STD=j})).then(()=>{const el=document.getElementById('hfeat');if(!el)return;
-    const PN={QB:'Quarterback',RB:'Running back',WR:'Receiver',TE:'Tight end',OL:'Offensive line',DL:'Defensive line',EDGE:'Edge rusher',LB:'Linebacker',DB:'Defensive back'};
-    const F=STD.five.filter(r=>r[1]>=10).map(r=>[r[0],r[1],r[2],Math.round(100*r[2]/r[1])]).sort((a,b)=>b[3]-a[3]),T=STD.fivetot,mx=Math.max(...F.map(r=>r[3]));
-    el.innerHTML=`<p class="eyebrow">Featured study</p><h2>Did the five-stars hit?</h2><p class="sub">${T[0]} high school five-stars (${m.classes[0]}–2020): <b>${Math.round(100*T[1]/T[0])}% drafted</b>, ${Math.round(100*T[2]/T[0])}% in the first round. Draft rate by position:</p>
-    ${F.map((r,i)=>`<div class="hb"><span>${PN[r[0]]||r[0]}</span><span class="t"><i class="${i===0?'hi':''}" style="width:${(100*r[3]/mx).toFixed(1)}%;animation-delay:${i*60}ms"></i></span><b>${r[3]}%</b></div>`).join('')}
-    <div class="hfoot"><a href="#fivestars">Read the study →</a><a href="#research">All studies</a></div>`}).catch(()=>{const el=document.getElementById('hfeat');if(el)el.innerHTML='<p class="small"><a href="#research">Browse the research library →</a></p>'});
+  const m=D.meta,sr=m.sr;const ex3=sr[3][3],ex5=sr[5][3];
+  const wallNames=['Khalil Mack','Kyle Pitts','DeVonta Smith','Justin Jefferson','Brock Purdy','Aaron Donald','Malik Nabers',"Ja'Marr Chase",'Joe Burrow','Travis Hunter'];
+  const wt=wallNames.map(findTag).filter(Boolean).map(tag).join('');
+  app.innerHTML=`<div class="page home"><section class="hero"><div><div class="hbrand"><svg class="hbm" viewBox="0 0 54 54" aria-hidden="true"><use href="#mark"/></svg><div><span class="hbw">${BRAND}</span><span class="hbt">The college football development research platform</span></div></div><p class="eyebrow">Welcome to ${BRAND}</p><h1>Explore college football through a different lens.</h1>
+  <p class="lede">Recruiting rankings tell you who a program signs. We follow every FBS signee since 2002 to see what happened next, and who really developed him.</p>
+  <div class="htasks"><a href="#programs"><b>Look up a program</b><span>Report cards for all ${D.progs.length} FBS programs</span></a><a href="#coaches"><b>Grade a head coach</b><span>${NGC()} coaches, compare any two</span></a><a href="#players"><b>Look up a player</b><span>Every signee since 2002</span></a><a href="#find"><b>Find a program for a recruit</b><span>Players like you: where they went</span></a><a href="#research"><b>Browse the research</b><span>Every study, one library</span></a></div>
+  <div class="btns"><a class="btn" href="#rankings">Rankings</a><a class="btn" href="#everything">Explore everything</a><button type="button" class="btn" id="tostart">Help me pick a starting point ↓</button></div>
+  <p class="dver">Free and open to everyone · Player data updated Dec. 2, 2026 · 2026 season through Nov. 29 · Recruiting classes ${m.classes[0]}–${m.classes[1]} · NFL Drafts through ${m.draft[1]} · Recruiting ratings: 247Sports Composite · Methodology v1.2</p></div>
+  <div class="wall" aria-label="Moving board of player cards"><div class="col"><div class="set">${wt}</div><div class="set" aria-hidden="true">${wt}</div></div></div></section>
+  ${newsHTML()}
+  <section id="start" class="startsec"><h2>Not sure where to start?</h2><p class="lede">Explore the area that interests you most. Everything is open to everyone, and you're always welcome to explore the entire platform.</p>
+  <div class="dcards">${['data','recruiting','plus'].map(destCard).join('')}</div>
+  <a class="evbtn evwide" href="#everything">Explore everything <span>Every page on ${BRAND} in one place →</span></a></section>
+  <section class="hstats"><h2>By the numbers</h2><div class="stats"><div><div class="d" data-n="${m.n}">${m.n.toLocaleString()}</div><p>signees tracked since ${m.classes[0]}</p></div><div><div class="d" data-n="${m.dr}">${m.dr.toLocaleString()}</div><p>drafted into the NFL</p></div><div><div class="d" data-n="${m.pn}">${m.pn.toLocaleString()}</div><p>transfer portal entries</p></div><div><div class="d" data-n="${D.progs.length}">${D.progs.length}</div><p>programs graded</p></div><div><div class="d" data-n="${NGC()}">${NGC()}</div><p>head coaches graded</p></div></div>
+  <div class="ticker" id="tk1"><span class="lbl">DID YOU KNOW</span><span class="tx"></span></div></section>
+  <section class="roadsec"><h2>What we're building</h2><p class="lede">${BRAND} is growing. Here's what is being built next and what comes after it. Tap any item to see what it will do and where it stands.</p>${roadmapHTML()}${stKey(PRODUCTS)}</section>
+  <section><h2>How the score works</h2><p class="lede">Every player is judged against what players with his star rating, composite rating and position usually do in the NFL draft. Same draft slot, very different credit:</p>
+  <div class="cmp"><div class="c"><div class="small">A typical 3-star, drafted late in round one</div><div class="big">80 − ${ex3.toFixed(1)} = <span class="pos">+${(80-ex3).toFixed(1)}</span></div><p class="small">Only ${(+sr[3][2]).toFixed(1)}% of 3-stars go in round one. Huge credit to his coaches.</p></div>
+  <div class="c"><div class="small">A typical 5-star, drafted late in round one</div><div class="big">80 − ${ex5.toFixed(1)} = <span class="pos">+${(80-ex5).toFixed(1)}</span></div><p class="small">${(+sr[5][2]).toFixed(0)}% of 5-stars go in round one. Good, but expected.</p></div></div>
+  <h3 style="margin-top:22px">Then every score gets a letter grade</h3><p class="small" style="font-size:16px;margin:4px 0 0">Grades compare players, programs and coaches with each other. They don't round up: an average result is a C. A player who gets drafted never grades below a D, and one who goes undrafted never grades above a C.</p><div class="rc">${GKEY.map(([l,t])=>`<div>${gp(l)}<span>${t}</span></div>`).join('')}<div><span class="gp gN">–</span><span>not enough data</span></div></div>
+  <p class="small" style="margin-top:12px">Draft points: top-10 pick 100, picks 11–22 90, picks 23–32 80, round two 50, round three 30, round four 20, round five 12, round six 8, round seven 5, undrafted 0. <a href="#methods">Full method</a> · <a href="#about">About ${BRAND}</a></p></section></div>`;
+  countUp(app);ticker('tk1',facts());wireVision(app);
+  document.getElementById('tostart').onclick=()=>document.getElementById('start').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});
   }
-
 function overHTML(){return `<section><h2 style="margin-top:8px">Where overachievers come from</h2><p class="lede">High school signees by home state, graded against what players with their rankings usually do. Tap a state to see which programs got the most out of its players.</p>
   <div class="ctrl"><div class="seg" role="group" aria-label="Map shows"><button data-mm="ratio" aria-pressed="${mapMode==='ratio'}">Draft value vs expected</button><button data-mm="picks" aria-pressed="${mapMode==='picks'}">Players drafted</button><button data-mm="cap" aria-pressed="${mapMode==='cap'}">Drafted per million residents</button></div></div>
   <div class="mapwrap"><div><div class="map" id="map"><p class="empty">Drawing the map…</p></div><div class="legend" id="leg"></div></div><div class="panel" id="sp" aria-live="polite"></div></div></section>`}
@@ -2086,7 +2090,8 @@ function progTop(p){
   return `<div class="pv2"><div class="hcard pcard"><div class="pch">${gp(p.g,1)}<div><div class="pcr">#${rk} <span>of ${G.length} FBS programs</span></div>${p.peer?`<div class="small">#${p.peer[2]} of ${p.peer[3]} in the ${p.peer[0]==='P4'?'Power 4':'Group of Five'}</div>`:''}</div></div>
     <div class="pcs3"><div><b>${a[0].toLocaleString()}</b><span>graded players</span></div><div><b>${a[1]}</b><span>drafted</span></div><div><b>${a[2]}</b><span>first-rounders</span></div></div>
     <div class="vxb"><div class="vxl"><span>Draft value vs expected</span><b>${ratio.toFixed(2)}×</b></div><div class="vxt"><i style="width:${bw}%"${ratio>2?' class="g"':''}></i><s style="left:${100/Math.max(2,ratio)}%"></s></div><div class="small">${a[3].toLocaleString()} draft points vs ${Math.round(a[4]).toLocaleString()} expected · red line = what the rankings predicted (1.0×)</div></div>
-    ${p.cur?`<div class="hcchip">${hg?gp(hg):''}<div><span class="small">Head coach</span><br>${hc?`<a href="#c/${enc(p.cur)}">${esc(p.cur)}</a>`:esc(p.cur)}</div></div>`:''}
+    ${(()=>{const sg=n=>{const o=D.coaches.find(x=>x.name===n);return o&&o.stg&&o.stg[p.name]&&o.stg[p.name][0]?o.stg[p.name][0]:null};const rows=(p.coaches||[]).slice().sort((a,b)=>(+String(b[7]).slice(0,4)||0)-(+String(a[7]).slice(0,4)||0));const cur=p.cur&&!rows.some(r=>r[0]===p.cur)?[[p.cur,0,0,0,0,0,2026,2026]]:[];
+      return `<div class="hcl"><div class="small" style="margin-bottom:6px">HEAD COACHES, GRADED ON THEIR TIME AT ${esc(p.name.toUpperCase())}</div>${cur.concat(rows).slice(0,6).map(r=>{const g=sg(r[0]),o=D.coaches.find(x=>x.name===r[0]);return `<div class="hcchip">${g?`<button type="button" class="gbtn" data-why="stg:${esc(p.name)}|${esc(r[0])}">${gp(g)}</button>`:'<span class="gp gN" title="Not graded at this school yet">–</span>'}<div><b>${o?`<a href="#c/${enc(r[0])}">${esc(r[0])}</a>`:esc(r[0])}</b>${r[0]===p.cur?' <span class="pill">now</span>':''}<br><span class="small">${r[6]===r[7]?r[6]:String(r[6]).slice(0,4)+'–'+String(r[7]).slice(0,4)} at ${esc(p.name)}${g?'':r[0]===p.cur?' · not graded here yet':' · not enough data here'}</span></div></div>`}).join('')}</div>`})()}
     ${p.cov?`<p class="small" style="margin:10px 0 0">Data coverage: about ${Math.round(100*p.cov)}% of a typical class. <a href="#coverage">What this means</a></p>`:''}</div>
   <div class="hcard"><h2>Class by class</h2><p class="sub">Draft points earned by each signing class. Red tick = what its rankings predicted; gold = more than double.</p>
     <div class="cchart" role="img" aria-label="Draft points by signing class">${yrs.map(([y,r],i)=>`<div class="cc" title="${y}: ${r[3]} pts vs ${Math.round(r[4])} expected · ${r[1]} drafted of ${r[0]}"><i class="${r[3]>2*r[4]&&r[4]>0?'g':''}" style="height:${(100*r[3]/mx).toFixed(1)}%;animation-delay:${i*25}ms"></i><s style="bottom:${(100*r[4]/mx).toFixed(1)}%"></s><em>${y%4===2?"'"+String(y).slice(2):''}</em></div>`).join('')}</div>
