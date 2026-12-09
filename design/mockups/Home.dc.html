@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC}
+a{color:#14213D;text-decoration:none}a:hover{color:#B23A2E}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;color:#14213D;background:#F6F3EC;font-feature-settings:'tnum' 1">
+<header style="border-bottom:1px solid #E2DCCD;background:#F6F3EC">
+<div style="max-width:1280px;margin:0 auto;padding:12px 24px 0;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+<a href="#" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;letter-spacing:.05em"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 14 L10 21" stroke="#14213D" stroke-width="4" stroke-linecap="round"/><path d="M10 21 L23 4" stroke="#B23A2E" stroke-width="4" stroke-linecap="round"/></svg>VETTED</a>
+<label style="flex:1;min-width:240px;max-width:460px;display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:8px;padding:0 12px;min-height:38px;color:#737985"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.7"/></svg><input aria-label="Search" placeholder="Search a program, coach, player or class" style="border:0;outline:0;font:inherit;color:#14213D;width:100%;background:transparent"></label>
+<span style="flex:1"></span><span style="font-size:12px;color:#737985">Updated Dec. 9, 2026 · drafts through 2026</span>
+<button style="font:inherit;font-size:13px;font-weight:600;border:1px solid #E2DCCD;background:#FFFFFF;color:#14213D;border-radius:999px;padding:6px 14px;min-height:34px">☾ Night</button>
+</div>
+<nav style="max-width:1280px;margin:0 auto;padding:0 24px;display:flex;gap:26px;flex-wrap:wrap"><a href="#" style="padding:12px 0;font-weight:600;color:#5B6170;border-bottom:2px solid transparent">Programs</a><a href="#" style="padding:12px 0;font-weight:600;color:#5B6170;border-bottom:2px solid transparent">Coaches</a><a href="#" style="padding:12px 0;font-weight:600;color:#5B6170;border-bottom:2px solid transparent">Players</a><a href="#" style="padding:12px 0;font-weight:600;color:#5B6170;border-bottom:2px solid transparent">Classes</a><a href="#" style="padding:12px 0;font-weight:600;color:#5B6170;border-bottom:2px solid transparent">Recruiting</a><a href="#" style="padding:12px 0;font-weight:600;color:#5B6170;border-bottom:2px solid transparent">Research</a><span style="flex:1"></span><a href="#" style="padding:12px 0;color:#5B6170;font-weight:600">How it works</a></nav>
+</header>
+<section style="max-width:1280px;margin:0 auto;padding:28px 24px 8px;display:flex;align-items:end;gap:24px;flex-wrap:wrap">
+<div style="flex:1;min-width:320px"><p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#B23A2E">THE COLLEGE FOOTBALL DEVELOPMENT RESEARCH PLATFORM</p><h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:40px;line-height:1.08">Who turns recruits into NFL players?</h1><p style="margin:8px 0 0;color:#5B6170;font-size:15px;max-width:680px">Every FBS program and head coach since 2002, graded on draft results against what recruiting rankings predicted.</p></div>
+</section>
+<main style="max-width:1280px;margin:0 auto;padding:18px 24px;display:flex;flex-direction:column;gap:28px"><div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px"><div style="grid-column:span 4"><a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #E2DCCD;animation:fade .6s ease-out 0.0s both"><span><b style="font-size:16px">Look up a program</b><br><span style="color:#5B6170">127 FBS programs, graded on development</span></span><span style="color:#B23A2E;font-size:18px">→</span></a><a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #E2DCCD;animation:fade .6s ease-out 0.1s both"><span><b style="font-size:16px">Look up a coach</b><br><span style="color:#5B6170">345 head coaches, 2002–2026</span></span><span style="color:#B23A2E;font-size:18px">→</span></a><a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #E2DCCD;animation:fade .6s ease-out 0.2s both"><span><b style="font-size:16px">Look up a player</b><br><span style="color:#5B6170">Every signee since 2002 and where he ended up</span></span><span style="color:#B23A2E;font-size:18px">→</span></a><a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #E2DCCD;animation:fade .6s ease-out 0.3s both"><span><b style="font-size:16px">Look up a class</b><br><span style="color:#5B6170">Signing classes 2002–2027</span></span><span style="color:#B23A2E;font-size:18px">→</span></a><a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #E2DCCD;animation:fade .6s ease-out 0.4s both"><span><b style="font-size:16px">Find a program for a recruit</b><br><span style="color:#5B6170">By position, star rating and home state</span></span><span style="color:#B23A2E;font-size:18px">→</span></a></div><div style="grid-column:span 8"><div style="background:#FFFFFF;border:1px solid #E2DCCD;border-radius:14px;padding:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:22px">Where NFL players come from</h2>
+<div role="group" aria-label="Map view" style="display:inline-flex;border:1px solid #E2DCCD;border-radius:999px;padding:3px;background:#F6F3EC"><button onClick="{{showStates}}" style="{{bS}}">By state</button><button onClick="{{showDots}}" style="{{bD}}">Every pick, by hometown</button></div></div>
+<sc-if value="{{isStates}}" hint-placeholder-val="{{true}}"><div style="animation:fade .5s ease-out both"><img src="/_blob/d2710c87d50ffd5b70889b445a8759e2" alt="Map of drafted high school signees by home state, darker states produced more" style="display:block;width:100%;height:auto"><p style="margin:8px 0 0;font-size:13px;color:#5B6170">Drafted high school signees by home state, classes 2002–2020. <b style="color:#14213D">Florida 454 · Texas 432 · California 341 · Georgia 247</b></p></div></sc-if>
+<sc-if value="{{isDots}}" hint-placeholder-val="{{false}}"><div style="animation:fade .5s ease-out both"><img src="/_blob/56d81e1db7986e4b87ff75b4de94637c" alt="Dot map of every drafted high school signee's hometown since 2002" style="display:block;width:100%;height:auto"><p style="margin:8px 0 0;font-size:13px;color:#5B6170">3,435 drafted high school signees by hometown. Gold: first round · red: rounds 2–3 · navy: rounds 4–7.</p></div></sc-if>
+</div></div></div><div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;align-items:center;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:14px;padding:24px">
+<div style="grid-column:span 5"><p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#B23A2E">NEW STUDY</p><h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:26px;line-height:1.15">Does transferring cost you the draft?</h2><p style="margin:8px 0 12px;color:#5B6170">31,252 high school signees from the 2010–2021 classes, each transfer compared with similar players who never left. Moving up from the Group of Five was the exception.</p><a href="#" style="font-weight:600;color:#B23A2E">Read the study →</a> <span style="color:#737985">&nbsp;·&nbsp;</span> <a href="#" style="font-weight:600">All research</a></div>
+<div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px">
+<div><div style="display:flex;justify-content:space-between"><b>Similar players who stayed</b><b style="font-family:'Source Serif 4',Georgia,serif;font-size:22px">12.7%</b></div><span style="display:block;height:14px;background:#ECE7DA;border-radius:4px;overflow:hidden"><span style="display:block;height:14px;width:100%;background:#14213D;border-radius:4px;transform-origin:left;animation:grow 1s cubic-bezier(.2,.7,.2,1) 0.20s both"></span></span></div>
+<div><div style="display:flex;justify-content:space-between"><b>Players who transferred</b><b style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#B23A2E">4.5%</b></div><span style="display:block;height:14px;background:#ECE7DA;border-radius:4px;overflow:hidden"><span style="display:block;height:14px;width:35%;background:#B23A2E;border-radius:4px;transform-origin:left;animation:grow 1s cubic-bezier(.2,.7,.2,1) 0.40s both"></span></span></div>
+<div><div style="display:flex;justify-content:space-between"><b>Moved up, Group of Five to power</b><b style="font-family:'Source Serif 4',Georgia,serif;font-size:22px">10.4% <span style="font-size:13px;color:#5B6170">vs 2.2%</span></b></div><span style="display:block;height:14px;background:#ECE7DA;border-radius:4px;overflow:hidden"><span style="display:block;height:14px;width:82%;background:#D4A72C;border-radius:4px;transform-origin:left;animation:grow 1s cubic-bezier(.2,.7,.2,1) 0.60s both"></span></span></div>
+<p style="margin:0;font-size:12px;color:#737985">Share drafted. What happened, not what transferring causes.</p></div></div></main><footer style="border-top:1px solid #E2DCCD;margin-top:28px"><div style="max-width:1280px;margin:0 auto;padding:20px 24px;display:flex;gap:32px;flex-wrap:wrap;font-size:13px;color:#5B6170"><span><b style="color:#14213D">Vetted CFB</b> · the college football development research platform</span><span>Ratings: 247Sports Composite via CollegeFootballData.com</span><a href="#">How it works</a><a href="#">Data coverage</a><a href="#">@Prod5CFB</a></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+  state = { v: 'states' };
+  renderVals() {
+    const s = this.state.v === 'states';
+    return { isStates: s, isDots: !s, bS: s ? 'font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:7px 14px;min-height:34px;background:#14213D;color:#FFFFFF;cursor:pointer' : 'font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:7px 14px;min-height:34px;background:transparent;color:#5B6170;cursor:pointer', bD: s ? 'font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:7px 14px;min-height:34px;background:transparent;color:#5B6170;cursor:pointer' : 'font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:7px 14px;min-height:34px;background:#14213D;color:#FFFFFF;cursor:pointer',
+      showStates: () => this.setState({ v: 'states' }), showDots: () => this.setState({ v: 'dots' }) };
+  }
+}
+</script>
+</body>
+</html>
