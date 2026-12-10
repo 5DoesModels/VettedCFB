@@ -5,7 +5,8 @@ Roster = CFBD team roster for that season. A player is matched to his recruiting
   Homegrown   = signed with this school out of high school (or prep school).
   Transfer    = on another college's roster in an earlier season, or signed out of high school with another school.
   JUCO        = signed with this school out of junior college.
-  No record   = no recruiting record (walk-ons and players the recruiting data misses).
+  No record   = no recruiting record (walk-ons and players the recruiting data misses). If the roster has no recruit ID,
+                we match on exact name when the recruit's committed school is in that player's own roster history.
   Blue-chip share = 4- and 5-star players among players with a high school star rating (the usual "blue-chip ratio").
 Drafted later = picked in an NFL draft after that season (CFBD draft, matched on the college athlete ID); recent seasons are incomplete.
 Contributors (2019 on, all positions) = players with a recorded stat in at least 4 games that season (CFBD box scores);
@@ -41,7 +42,12 @@ SEED = {2024: {'Oregon': 1, 'Georgia': 2, 'Boise State': 3, 'Arizona State': 4, 
                'Oklahoma': 8, 'Alabama': 9, 'Miami': 10, 'Tulane': 11, 'James Madison': 12}}
 RANKR = {'Champion': 5, 'Final': 4, 'Semifinal': 3, 'Quarterfinal': 2, 'First round': 1}
 
-REC = {r['id']: r for r in json.load(open(D + '/recruits.json')) if r.get('id')}
+_RECS = json.load(open(D + '/recruits.json'))
+REC = {r['id']: r for r in _RECS if r.get('id')}
+# Fallback (Dec. 10): CFBD rosters often carry no recruit ID (BYU 2026: 53 of 76 "no record" players were in the recruiting data).
+# Match on exact name when the recruit's committed school appears in that player's own roster history; skip ambiguous names.
+NAME = collections.defaultdict(list)
+for r in _RECS: NAME[(r.get('name') or '').lower().replace('.', '').strip()].append(r)
 DR = collections.defaultdict(list)
 for d in json.load(open(D + '/draft.json')):
     if d.get('collegeAthleteId'): DR[str(d['collegeAthleteId'])].append(d)
@@ -71,6 +77,11 @@ def profile(y, team, G=None):
         q = str(x['id']); r = None
         for rid in (x.get('recruitIds') or []):
             if rid in REC: r = REC[rid]; break
+        if r is None:
+            nm = f"{x.get('firstName','')} {x.get('lastName','')}".lower().replace('.', '').strip()
+            mine = {t for (_, t) in HIST[q]}
+            c = [z for z in NAME.get(nm, []) if (z.get('year') or 0) <= y and z.get('committedTo') in mine]
+            if len(c) == 1: r = c[0]
         earlier = [t for (yy, t) in HIST[q] if yy < y and t != team]
         if r is None: o = 'none'
         elif earlier or (r.get('committedTo') and r['committedTo'] != team and r['recruitType'] != 'JUCO'): o = 'transfer'

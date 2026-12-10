@@ -44,3 +44,10 @@ Write `out_NN.json` (same NN as your input) in this folder: a JSON list, one obj
 `starsStatus` describes the star rating you'd use: Confirmed when 2+ sources agree on the same service's rating (or on 0/unrated).
 
 Write the output file as you go (rewrite it every ~5 players) so work isn't lost. At the end, reply with one short summary: players done, Confirmed / Single source / Conflict / notFound counts, and any player you think needs a human look.
+
+## JC's decisions (Dec. 10, 2026) — apply to every player
+1. **Class year:** always the player's high-school graduating class (the year he finished high school), even for prep-school, JUCO, gap-year or mission players. Put the year he enrolled at the 4-year school in notes. Consistency matters more than which year.
+2. **Lower-division starts** (FCS, D2, D3, NAIA) then FBS: route = "FCS/D2 transfer" (they're transfers). Walk-on status goes in notes.
+3. **Rating number but no star count:** convert to stars and mark it `"converted": true` with the source rating. Scale: 247/On3 0–100: 98+ = 5, 90–97 = 4, 80–89 = 3, 70–79 = 2. 247 Composite 0–1: .9834+ = 5, .8900+ = 4, .7970+ = 3, else 2. Rivals: 6.1+ = 5, 5.8–6.0 = 4, 5.5–5.7 = 3, 5.0–5.4 = 2. ESPN grade: 80+ = 4 or 5 per ESPN's own label; 70–79 = 3; below 70 = 2.
+4. Use your own scratch folder /tmp/lkNN. Never /tmp/lk.
+5. (Added Dec. 10, round 3) On3 "industry" or old-Rivals numbers on the 0–100 scale don't line up with the 247 cutoffs for pre-2015 players (On3 calls David Molk a "former 4-star" at 88.10). So: any star count a page states in words ("former 4-star") always wins. If you convert an On3 industry number, add "convertedFrom": "on3-industry" so it can be reviewed as weaker evidence.
