@@ -117,6 +117,60 @@ if _nv:
         NVX[u['cat']+(': school filled (pick already linked)' if k in L else ': linked')]+=1; L[k]=r['i']; _used.add(r['i'])
     drafted={v:D[k] for k,v in L.items()}
     print('NV',dict(NVX))
+# v1.63 (JC Dec. 11: "push the update to the website now"). Hand lookup of 783 draft picks missing from our recruiting data
+# (/home/claude/work/lookup, merged into data/lookup_merged.json). Applied: rows whose signing school and class year are
+# Confirmed or Single source. Held: Conflict, Not found, Not sure it's him, not searched. If our suggested candidate is the
+# same player (match yes, or unsure with the same name and class), the pick links to that record and gets his school;
+# otherwise a new record: class = high-school year, stars = the star count found (None = unrated, walk-ons included),
+# rating = the 247 Composite if found, else the middle of that star band. School credit: the FBS school he signed with;
+# JUCO, lower-division, other-sport and non-FBS starts are credited to the school he was drafted from.
+LK=collections.Counter()
+_DP0={'Quarterback':'QB','Running Back':'RB','Fullback':'FB','Wide Receiver':'WR','Tight End':'TE','Offensive Tackle':'OT','Offensive Guard':'OG','Center':'OC','Offensive Line':'OT','Defensive Tackle':'DT','Defensive End':'SDE','Defensive Edge':'EDGE','Outside Linebacker':'OLB','Inside Linebacker':'ILB','Linebacker':'LB','Cornerback':'CB','Safety':'S','Defensive Back':'S','Kicker':'K','Punter':'P','Long Snapper':'LS'}
+if _os1.environ.get('LOOKUP','1')!='0':
+    _FBS=set()
+    for f in _glob1.glob('/root/cfbd_pull/ros_*.json'):
+        for x in json.load(open(f)): _FBS.add(x['team'])
+    _DI2={(d['year'],d['overall']):k for k,d in enumerate(D)}
+    _used2=set(L.values())
+    _byny=collections.defaultdict(list)
+    for r in R: _byny[(r['name'],r['year'])].append(r)
+    _MID={5:.99,4:.93,3:.845,2:.75}
+    _TYPE={'JUCO':'JUCO','PrepSchool':'PrepSchool'}
+    for x in json.load(open('data/lookup_merged.json')):
+        if x['grp'] not in ('Confirmed','Single source') or not x['school'] or not isinstance(x['cls'],int): LK['held: '+x['grp']]+=1; continue
+        k=_DI2.get((x['dy'],x['pick']))
+        if k is None: LK['pick not in draft data']+=1; continue
+        cy=x['cls']; d=D[k]
+        if k in L:
+            r0=R[L[k]]
+            if r0['committedTo'] and r0['recruitType'] in ('HighSchool','JUCO','PrepSchool') and 2002<=r0['year']<=LAST: LK['pick already linked and counted']+=1; continue
+            if r0['recruitType'] not in ('HighSchool','JUCO','PrepSchool'): LK['linked record is a '+str(r0['recruitType'])+' (left as is)']+=1; continue
+            if not (2002<=r0['year']<=LAST): LK['linked record outside 2002+ (left)']+=1; continue
+            same=abs(r0['year']-cy)<=1
+            if same:
+                r0['committedTo']=x['school'] if x['school'] in _FBS and x['route'] not in ('JUCO','FCS/D2 transfer','Other') else d['collegeTeam']; r0['lk']=1; LK['school filled on linked record']+=1; continue
+            del L[k]; LK['linked to wrong record: relinked']+=1
+        if not (cy+1<=d['year']<=cy+8): LK['class too far from draft (held)']+=1; continue
+        cand=None
+        if x['cand'] and x['match'] in ('yes','unsure'):
+            import re as _re2
+            m=_re2.match(r'(.+?) \(class (\d{4})',x['cand'])
+            if m:
+                cn,cyy=m.group(1),int(m.group(2))
+                if x['match']=='yes' or cyy==cy:
+                    c=[r for r in _byny.get((cn,cyy),[]) if (not r['committedTo'] or r.get('a1')) and r['i'] not in _used2]
+                    if len(c)==1: cand=c[0]
+        sch=x['school'] if x['school'] in _FBS and x['route'] not in ('JUCO','FCS/D2 transfer','Other') else d['collegeTeam']
+        if cand is not None:
+            cand['committedTo']=cand['committedTo'] or sch; cand['lk']=1; L[k]=cand['i']; _used2.add(cand['i']); LK['linked to existing record']+=1; continue
+        st=x['stars'] if isinstance(x['stars'],int) and 0<=x['stars']<=5 else None
+        if st==0: st=None
+        rt=_TYPE.get(x['route'],'HighSchool')
+        r=dict(name=x['name'],year=cy,recruitType=rt,stars=st,rating=_MID.get(st) if st else None,position=_DP0.get(d['position'],'ATH'),committedTo=sch,
+               stateProvince=x['state'] or None,city=None,athleteId=d.get('collegeAthleteId'),id=None,lk=1,i=len(R))
+        R.append(r); L[k]=r['i']; _used2.add(r['i']); LK['new record added']+=1; LK['  of which '+(f'{st}-star' if st else 'unrated')]+=1
+    drafted={v:D[k] for k,v in L.items()}
+    print('LOOKUP',dict(LK))
 # v1.56 staged (JC Dec. 3: "walk-ons ... we're gonna treat them as 0 stars"; WALKON=1 to turn on, off until approved).
 # (a) Team rosters 2010-2026: players with no recruiting record (no recruit ID, roster ID not tied to a recruit, and no recruit
 #     with the same name within 6 years, which would be a transfer listed under a new ID, like Bo Nix at Oregon). Class = first
@@ -263,7 +317,7 @@ if _os.environ.get('ROSTERMOVES','1')!='0':
             RMX.append([r['name'],r['year'],r['committedTo'],json.loads(before),mv]); r['mv']=mv
     print('roster moves',dict(RMV),'players changed',len(RMX))
     json.dump(RMX,open('data/roster_moves_changed.json','w'))
-json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|({'wo':r['wo']} if r.get('wo') else {})|{'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open('data/pool2.json','w'))
+json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|({'wo':r['wo']} if r.get('wo') else {})|({'lk':1} if r.get('lk') else {})|{'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open('data/pool2.json','w'))
 print('pool',len(pool),'by class',sorted(collections.Counter(r['year'] for r in pool).items())[:3],'...')
 for y in (2002,2005,2008,2018,2020,2021,2022,2023,2024,2025,2026):
     g=[r for r in pool if r['year']==y]; print(y,len(g),'drafted',sum(1 for r in g if r['d']),'pts',sum(r['pts'] for r in g),'exp-to-date',round(sum(r['exp'] for r in g)))
