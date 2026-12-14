@@ -34,6 +34,21 @@ const server=http.createServer((req,res)=>{
   const visit=async(page,hash,selector)=>{await page.goto(url+hash);await page.locator(selector).first().waitFor({state:'visible'})};
   const content=()=>p.locator('main').innerText();
   await visit(p,'#home','#home-team');
+  const news=p.locator('[data-hpop="new"]'),newsDialog=p.getByRole('dialog',{name:"What's new"});
+  await news.click();await newsDialog.waitFor();
+  assert.equal(await newsDialog.locator('#news-title').evaluate(e=>document.activeElement===e),true);
+  assert.equal(await newsDialog.locator('.box').count(),0); // dialog itself is the scroll container
+  assert.equal(await newsDialog.evaluate(e=>e.scrollTop),0);
+  const dates=await newsDialog.locator('.newsl>li>time').evaluateAll(es=>es.map(e=>e.dateTime));
+  assert.ok(dates.length>=6);assert.deepEqual(dates,[...new Set(dates)].sort().reverse());
+  assert.match(await newsDialog.locator('.newsl>li').first().innerText(),/Added: Ask Vetted preview/);
+  assert.match(await newsDialog.locator('.newsl>li').first().innerText(),/Fixed: Search, loading/);
+  assert.equal(await newsDialog.getByRole('button',{name:'Close',exact:true}).count(),1);
+  await newsDialog.locator('#news-title').press('Tab');assert.equal(await newsDialog.getByRole('button',{name:'Close'}).evaluate(e=>document.activeElement===e),true);
+  await newsDialog.getByRole('button',{name:'Close'}).press('Escape');assert.equal(await newsDialog.isVisible(),false);
+  assert.equal(await news.evaluate(e=>document.activeElement===e),true);
+  await p.locator('[data-hpop="hot"]').click();await p.getByRole('dialog',{name:"What's hot"}).getByRole('link',{name:/Playoff breakdown/}).waitFor();await p.getByRole('dialog',{name:"What's hot"}).getByRole('button',{name:'Close'}).click();
+  console.log('PASS desktop changelog grouping, focus, Escape, and What’s Hot unchanged');
   await p.locator('#home-team').fill('UL Lafayette');await p.locator('#home-team-form button[type=submit]').click();
   await p.waitForURL('**/#p/Louisiana');await p.locator('main h1').filter({hasText:'Louisiana'}).waitFor();
   await visit(p,'#home','#home-team');await p.locator('#home-team').fill('zzzzzz');await p.locator('#home-team-form button[type=submit]').click();assert.match(await p.locator('#home-team-status').innerText(),/No match/);
@@ -61,6 +76,16 @@ const server=http.createServer((req,res)=>{
   console.log('PASS Ask Vetted end-to-end examples, unsupported prompt, filtered Finder, keyboard and quota');
   const mobile=await newPage({width:390,height:844}),m=mobile.page;
   await visit(m,'#home','#home-team');assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile homepage overflow');
+  await m.locator('[data-hpop="new"]').click();
+  const mobileNews=m.getByRole('dialog',{name:"What's new"});
+  await mobileNews.waitFor();
+  assert.ok(await mobileNews.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'changelog horizontal overflow');
+  await mobileNews.evaluate(e=>e.scrollTop=e.scrollHeight);
+  const mobileClose=mobileNews.getByRole('button',{name:'Close',exact:true}),closeBox=await mobileClose.boundingBox();
+  assert.ok(closeBox&&closeBox.y>=0&&closeBox.y+closeBox.height<=844,'changelog close should stay visible on scroll');
+  await mobileClose.click();assert.equal(await mobileNews.isVisible(),false);
+  console.log('PASS mobile changelog bounds and sticky close');
+
   await m.locator('#avtoggle').click();await m.locator('#avpanel').waitFor();const box=await m.locator('#avpanel').boundingBox();assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=392&&box.y+box.height<=846,'assistant panel outside viewport');
   await m.locator('#avquestion').fill('Compare Ohio State and LSU');await m.locator('#avsubmit').click();await m.locator('#avanswer').getByText('Ohio State has the higher',{exact:false}).waitFor();assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile answer overflow');
   await m.locator('#avclose').click();await visit(m,'#roster','#r27sort');assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile roster overflow');
