@@ -2839,7 +2839,7 @@ function askPosition(spec,rows){
   }else if(spec.teams.length===1){verdict=a?a.k+' has an eligible historical result for this cohort.':'No eligible graded result for this program and cohort.'}
   else verdict=a?a.k+' leads eligible programs by total draft points above expected.':'No eligible programs with these filters.';
   const rating=p=>p.ge<SMIN?'Small sample · not graded':p.low?'Too little expected · not graded':p.ge<SLIM?'Limited sample':'Eligible';
-  return `<p><b>${esc(verdict)}</b></p><p class="small">${esc(label[0].toUpperCase()+label.slice(1))} · signing classes 2002–2023 · same-school finishers only.</p>${selected.length?`<div class="avtable scroll"><table><thead><tr><th>Program</th><th>Listed / graded</th><th>Drafted (listed)</th><th>Above expected (total)</th><th>Per graded player</th></tr></thead><tbody>${selected.map(p=>`<tr><td><a href="#p/${enc(p.k)}">${esc(p.k)}</a><small>${rating(p)}</small></td><td>${p.n} / ${p.ge}</td><td>${p.d}${p.n?' ('+(100*p.d/p.n).toFixed(1)+'%)':''}</td><td>${p.ge&&!p.low?askSigned(p.v):'—'}</td><td>${p.ge&&!p.low?askSigned(p.v/p.ge):'—'}</td></tr>`).join('')}</tbody></table></div>`:''}<p class="small">Recruiting Finder ranks total points above expectation, so larger groups can lead. Per-graded-player figures give additional context; still-active undrafted players are excluded from grades. Drafted counts use all listed players, not just graded ones. Minimum: 5 graded players and 5 expected points; 5–9 graded players are limited samples. For transfer outcomes use the separate transfer finder. These are historical outcomes, not personal predictions.</p><p><a href="#find/${enc(spec.pos)}/${spec.star||'any'}">Open matching Recruiting Finder filters →</a> · <a href="#methods">Methods</a></p>`;
+  return `<p><b>${esc(verdict)}</b></p><p class="small">${esc(label[0].toUpperCase()+label.slice(1))} · signing classes 2002–2023 · same-school finishers only.</p>${selected.length?`<div class="avtable scroll"><table><thead><tr><th>Program</th><th>Listed / graded</th><th>Drafted (listed)</th><th>Above expected (total)</th><th>Per graded player</th></tr></thead><tbody>${selected.map(p=>`<tr><td>${D.progs.some(t=>t.name===p.k)?`<a href="#p/${enc(p.k)}">${esc(p.k)}</a>`:esc(p.k)+' <small>Historical report unavailable</small>'}<small>${rating(p)}</small></td><td>${p.n} / ${p.ge}</td><td>${p.d}${p.n?' ('+(100*p.d/p.n).toFixed(1)+'%)':''}</td><td>${p.ge&&!p.low?askSigned(p.v):'—'}</td><td>${p.ge&&!p.low?askSigned(p.v/p.ge):'—'}</td></tr>`).join('')}</tbody></table></div>`:''}<p class="small">Recruiting Finder ranks total points above expectation, so larger groups can lead. Per-graded-player figures give additional context; still-active undrafted players are excluded from grades. Drafted counts use all listed players, not just graded ones. Minimum: 5 graded players and 5 expected points; 5–9 graded players are limited samples. For transfer outcomes use the separate transfer finder. These are historical outcomes, not personal predictions.</p><p><a href="#find/${enc(spec.pos)}/${spec.star||'any'}">Open matching Recruiting Finder filters →</a> · <a href="#methods">Methods</a></p>`;
 }
 function askInit(){
   const trigger=document.getElementById('avtoggle'),panel=document.getElementById('avpanel'),form=document.getElementById('avform'),input=document.getElementById('avquestion'),out=document.getElementById('avanswer'),usage=document.getElementById('avusage'),submit=document.getElementById('avsubmit');
@@ -2849,7 +2849,7 @@ function askInit(){
   const open=()=>{panel.hidden=false;trigger.setAttribute('aria-expanded','true');update();input.focus()};
   trigger.onclick=()=>panel.hidden?open():close();document.getElementById('avclose').onclick=()=>close();
   panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});
-  panel.addEventListener('click',e=>{const btn=e.target.closest('[data-av-example]');if(btn){input.value=btn.textContent;input.focus()}if(e.target.closest('a[href^="#"]'))close(false)});
+  panel.addEventListener('click',e=>{const btn=e.target.closest('[data-av-example]');if(btn){input.value=btn.textContent;input.focus()}const link=e.target.closest('a[href^="#"]');if(link)close(link.hash===location.hash)});
   form.onsubmit=async e=>{
     e.preventDefault();if(busy||!update())return;const q=input.value.trim();if(!q||!D){out.textContent=D?'Enter a question.':'The site data is still loading. Try again shortly.';return}
     const spec=askParse(q,D.progs);if(spec.error){out.textContent=spec.error;return}
@@ -2858,6 +2858,7 @@ function askInit(){
     catch{out.textContent='The supporting data could not load. Try again later. No answer was invented.'}
     finally{busy=false;update()}
   };
+  addEventListener('focus',()=>{if(!panel.hidden)update()});addEventListener('storage',e=>{if(e.key===ASK_USAGE_KEY&&!panel.hidden)update()});
   update();trigger.hidden=false;
 }
 
