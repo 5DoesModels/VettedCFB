@@ -1,0 +1,73 @@
+// Isolated desktop/mobile browser smoke test. Requires Playwright and Chromium.
+// No requests reach production, no data is written to the repository.
+// Run: node tests/browser-smoke.cjs [static site directory]
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const site=path.resolve(process.argv[2]||path.join(__dirname,'..','site'));
+const fixture=JSON.parse(fs.readFileSync(path.join(site,'roster27.json'),'utf8'));
+const server=http.createServer((req,res)=>{
+ try{
+  const u=new URL(req.url,'http://127.0.0.1');
+  if(u.pathname.startsWith('/api/')){res.writeHead(200,{'content-type':'application/json'});return res.end('{"ok":true}')}
+  const target=path.resolve(site,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));
+  if(!target.startsWith(site+path.sep)||!fs.statSync(target).isFile())throw Error('not found');
+  const ext=path.extname(target);res.setHeader('content-type',({'.html':'text/html; charset=utf-8','.json':'application/json','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'})[ext]||'application/octet-stream');
+  fs.createReadStream(target).pipe(res);
+ }catch{res.writeHead(404);res.end('Not part of static fixture')}
+});
+(async()=>{
+ let browser;
+ try{
+  await new Promise((r,j)=>{server.once('error',j);server.listen(0,'127.0.0.1',r)});
+  const url='http://127.0.0.1:'+server.address().port+'/';
+  browser=await chromium.launch({headless:true});
+  const errors=[];
+  async function newPage(viewport){
+   const context=await browser.newContext({viewport,reducedMotion:'reduce'});
+   await context.route('**/*',route=>route.request().url().startsWith(url)?route.continue():route.abort());
+   const page=await context.newPage();
+   page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(String(e)));
+   await page.addInitScript(()=>{localStorage.setItem('vc_asked','1')});
+   return {context,page};
+  }
+  const desktop=await newPage({width:1280,height:900}),p=desktop.page;
+  const visit=async(page,hash,selector)=>{await page.goto(url+hash);await page.locator(selector).first().waitFor({state:'visible'})};
+  const content=()=>p.locator('main').innerText();
+  await visit(p,'#home','#home-team');
+  await p.locator('#home-team').fill('UL Lafayette');await p.locator('#home-team-form button[type=submit]').click();
+  await p.waitForURL('**/#p/Louisiana');await p.locator('main h1').filter({hasText:'Louisiana'}).waitFor();
+  await visit(p,'#home','#home-team');await p.locator('#home-team').fill('zzzzzz');await p.locator('#home-team-form button[type=submit]').click();assert.match(await p.locator('#home-team-status').innerText(),/No match/);
+  console.log('PASS desktop homepage alias lookup and no-match state');
+  await visit(p,'#roster','#r27sort');assert.equal(await p.locator('main table tr').count(),Object.keys(fixture.teams).length+1);
+  await p.locator('#r27sort').selectOption('avg');await p.locator('#r27sort').selectOption('coverage');await p.locator('#r27q').fill('LSU');assert.equal(await p.locator('main table tr').count(),2);
+  await p.locator('#r27c').selectOption('Big Ten');assert.equal(await p.locator('main table tr').count(),1);
+  await p.locator('#r27c').selectOption('SEC');assert.equal(await p.locator('main table tr').count(),2);
+  await p.getByRole('link',{name:'LSU',exact:true}).last().click();await p.waitForURL('**/#r/LSU');await p.locator('main h1').filter({hasText:'LSU'}).waitFor();assert.match(await content(),/Rating coverage/);
+  await visit(p,'#r/Air%20Force','main h1');await p.getByText('Historical development grade unavailable',{exact:false}).first().waitFor();
+  console.log('PASS roster sort/filter, links and unavailable historical grade');
+  await visit(p,'#playoff','.pcard2');
+  const cards=p.locator('.pcard2');assert.equal(await cards.count(),12);assert.match(await content(),/Recruiting record unmatched/);assert.match(await content(),/1,113 of 1,368/);
+  const links=cards.getByRole('link',{name:/View .* report card/});assert.equal(await links.count(),12);
+  await p.locator('#pocovhelp').click();assert.ok(await p.locator('#playoff-method').evaluate(e=>e.open));
+  const href=await links.first().getAttribute('href');await links.first().click();await p.waitForURL('**/'+href);await p.locator('main h1').waitFor();
+  await p.goBack();await p.locator('.pcard2').first().waitFor();console.log('PASS playoff coverage, notes, report action and back navigation');
+  await p.locator('#avtoggle').click();await p.locator('#avpanel').waitFor();assert.equal(await p.locator('#avquestion').evaluate(e=>e===document.activeElement),true);
+  await p.locator('#avquestion').fill('Who wins the 2026 playoff?');await p.locator('#avsubmit').click();assert.match(await p.locator('#avanswer').innerText(),/not current/);assert.match(await p.locator('#avusage').innerText(),/10 of 10/);
+  await p.locator('[data-av-example]').nth(1).click();await p.locator('#avsubmit').click();await p.locator('#avanswer').getByText('Florida State ranks higher', {exact:false}).waitFor();assert.match(await p.locator('#avusage').innerText(),/9 of 10/);
+  await p.locator('#avanswer a[href="#find/WR/3"]').click();await p.waitForURL('**/#find/WR/3');await p.locator('#fp').waitFor();assert.equal(await p.locator('#fp').inputValue(),'WR');assert.equal(await p.locator('#fs').inputValue(),'3');assert.equal(await p.locator('#avpanel').isVisible(),false);
+  await p.locator('#avtoggle').click();await p.locator('#avquestion').press('Escape');assert.equal(await p.locator('#avpanel').isVisible(),false);
+  await p.evaluate(()=>localStorage.setItem('vetted-ask-v1',JSON.stringify({day:new Date().toISOString().slice(0,10),used:9})));
+  await p.locator('#avtoggle').click();await p.locator('#avquestion').fill('Compare Ohio State and LSU');await p.locator('#avsubmit').click();await p.locator('#avanswer').getByText('Ohio State has the higher', {exact:false}).waitFor();assert.equal(await p.locator('#avsubmit').isDisabled(),true);assert.match(await p.locator('#avusage').innerText(),/0 of 10/);
+  console.log('PASS Ask Vetted end-to-end examples, unsupported prompt, filtered Finder, keyboard and quota');
+  const mobile=await newPage({width:390,height:844}),m=mobile.page;
+  await visit(m,'#home','#home-team');assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile homepage overflow');
+  await m.locator('#avtoggle').click();await m.locator('#avpanel').waitFor();const box=await m.locator('#avpanel').boundingBox();assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=392&&box.y+box.height<=846,'assistant panel outside viewport');
+  await m.locator('#avquestion').fill('Compare Ohio State and LSU');await m.locator('#avsubmit').click();await m.locator('#avanswer').getByText('Ohio State has the higher',{exact:false}).waitFor();assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile answer overflow');
+  await m.locator('#avclose').click();await visit(m,'#roster','#r27sort');assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile roster overflow');
+  const before=await m.locator('html').getAttribute('data-vt');await m.locator('#thm').click();assert.notEqual(await m.locator('html').getAttribute('data-vt'),before);
+  await visit(m,'#playoff','.pcard2');assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile playoff overflow');
+  console.log('PASS mobile home, assistant bounds and answer, roster, theme, playoff');
+  assert.deepEqual(errors,[],'uncaught browser errors');console.log('PASS no uncaught browser errors');
+  await desktop.context.close();await mobile.context.close();
+ }finally{if(browser)await browser.close();server.close()}
+})().catch(e=>{console.error(e);process.exitCode=1;server.close()});
