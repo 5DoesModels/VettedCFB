@@ -1,0 +1,31 @@
+name: Vetted launch checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'tests/**'
+      - '.github/workflows/launch-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vetted-launch-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Data and source-level regression checks
+        run: node tests/launch-regression.cjs
+      - name: Install pinned browser test dependency
+        run: npm install --no-save --package-lock=false playwright@1.62.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Desktop and mobile smoke tests (isolated static site)
+        run: node tests/browser-smoke.cjs
