@@ -10,6 +10,25 @@ const HTML=read('index.html');
 for(const m of HTML.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new vm0.Script(m[1]);
 console.log('PASS inline JavaScript syntax');
 
+// Public changelog is chronological, grouped by release, and safe to render.
+(()=>{
+ const ctx=vm0.createContext({esc:x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')});
+ vm0.runInContext(HTML.slice(HTML.indexOf('const NEWS='),HTML.indexOf('/* ---------- v1.56 HOW COMPLETE')),ctx);
+ const entries=JSON.parse(vm0.runInContext('JSON.stringify(NEWS)',ctx));
+ assert0.ok(entries.length>=6);
+ const dates=entries.map(r=>r.iso);
+ assert0.deepEqual(dates,[...new Set(dates)].sort().reverse());
+ assert0.ok(entries.every(r=>r.title&&r.changes.length&&r.changes.every(([kind,note])=>['Added','Improved','Fixed','Data','Updated','Changed'].includes(kind)&&note.length<=140)));
+ const result=vm0.runInContext('newsListHTML()',ctx);
+ assert0.equal((result.match(/<time datetime=/g)||[]).length,entries.length);
+ assert0.ok(result.includes('Ask Vetted preview')&&result.includes('Historical data update'));
+ assert0.doesNotMatch(result,/765 draft picks|development 45%/);
+ assert0.match(HTML,/NEWS\[0\]\.date/);
+ assert0.match(HTML,/NEWS\[0\]\.title/);
+ console.log('PASS release changelog order, grouping, categories and summary rendering');
+})();
+
+
 // reliable-layout-polish-test
 (()=>{
 const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
