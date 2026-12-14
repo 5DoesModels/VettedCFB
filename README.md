@@ -1,10 +1,10 @@
 # Vetted CFB
 
-**Who really develops college football players?** Vetted CFB compares every FBS signee's NFL Draft outcome with what players of similar recruiting ratings and positions typically achieve, then grades programs and head coaches on the gap.
+**Who really develops college football players?** Vetted CFB compares NFL Draft outcomes of available FBS recruiting records with what players of similar recruiting ratings and positions typically achieve, then grades programs and head coaches on the gap.
 
 - **Website (preview, hidden from search engines):** https://vettedcfb.5models.workers.dev
 - **Data range:** recruiting classes 2002–2026 (graded 2002–2023), NFL Drafts 2003–2026, transfer portal 2021–2026
-- **Methodology:** version 1 (last-school credit), data refreshed Nov. 19, 2026. Full explanation on the site's Methods page.
+- **Methodology:** version 1.2 (last-school credit; per-player program grades). Recruiting and draft linkage last rebuilt Dec. 11, 2026; season results through Nov. 29; 2027 commitment snapshot Nov. 30. Source refresh dates differ from release dates. See the site's Methods and Data Coverage pages.
 
 ## What the numbers measure
 
@@ -20,7 +20,7 @@ Vetted CFB compares players' NFL Draft outcomes with expectations based on their
   - `pull_*.py` – data pulls (need a CFBD API key in `~/cfbd_key.txt` or `CFBD_KEY`; keys are never committed)
   - `setaside.json` – players left out of grading (careers cut short); `flips_2027.json` – manual 2027 commitment fixes
 
-Raw data files and API keys are not committed.
+Raw data files and API keys are not committed. The 2027 roster center covers 138 programs; 127 currently have historical development report cards. Missing ratings and missing development grades are not treated as zero.
 
 ## Data sources
 
