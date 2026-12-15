@@ -1,0 +1,242 @@
+{
+  "asof": "2026-12-14",
+  "hires": [
+    {
+      "school": "Colorado State",
+      "coach": "Brent Vigen",
+      "departing": "Jim Mora",
+      "date": "2026-12-13",
+      "move": "FCS HC → FBS",
+      "source": "https://csurams.com/news/2026/12/13/rams-turn-to-vigen-to-lead-football-program",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "Western Michigan",
+      "coach": "Brian Kelly",
+      "departing": "Lance Taylor",
+      "date": "2026-12-12",
+      "move": "Return to FBS HC after break; prior Power HC",
+      "source": "https://wmubroncos.com/news/2026/12/12/brian-kelly-named-western-michigan-head-football-coach.aspx",
+      "prior": "LSU",
+      "analog": "LSU",
+      "group": "return"
+    },
+    {
+      "school": "Michigan",
+      "coach": "Jake Dickert",
+      "departing": "Kyle Whittingham",
+      "date": "2026-12-11",
+      "move": "Power → Power",
+      "source": "https://mgoblue.com/news/2026/12/11/a-new-chapter-in-michigan-football-jake-dickert-named-j-ira-and-nicki-harris-family-head-football-coach",
+      "prior": "Wake Forest",
+      "analog": "Washington State",
+      "group": "lateral"
+    },
+    {
+      "school": "New Mexico",
+      "coach": "Sonny Cumbie",
+      "departing": "Jason Eck",
+      "date": "2026-12-11",
+      "move": "Non-Power → non-Power",
+      "source": "https://golobos.com/news/2026/12/11/louisiana-techs-sonny-cumbie-named-unms-35th-lobo-football-head-coach",
+      "prior": "Louisiana Tech",
+      "analog": "Louisiana Tech",
+      "group": "lateral"
+    },
+    {
+      "school": "Florida Atlantic",
+      "coach": "Shannon Dawson",
+      "departing": "Zach Kittley",
+      "date": "2026-12-10",
+      "move": "OC → first permanent FBS HC",
+      "source": "https://fausports.com/news/2026/12/10/shannon-dawson-named-hagerty-family-head-football-coach",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "Sam Houston",
+      "coach": "Matt Powledge",
+      "departing": "Phil Longo",
+      "date": "2026-12-10",
+      "move": "DC → first permanent FBS HC",
+      "source": "https://gobearkats.com/news/2026/12/10/sam-houston-state-university-names-matt-powledge-head-football-coach",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "Eastern Michigan",
+      "coach": "Donté Williams",
+      "departing": "Chris Creighton",
+      "date": "2026-12-08",
+      "move": "Associate HC/DB → permanent HC; prior interim USC",
+      "source": "https://emueagles.com/news/2026/12/8/dont-williams-named-eastern-michigan-head-football-coach",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "UTEP",
+      "coach": "Bobby Petrino",
+      "departing": "Scotty Walden",
+      "date": "2026-12-08",
+      "move": "OC → returning experienced HC",
+      "source": "https://utepminers.com/news/2026/12/8/utep-names-bobby-petrino-head-football-coach.aspx",
+      "prior": null,
+      "analog": null,
+      "group": "return"
+    },
+    {
+      "school": "UTSA",
+      "coach": "Zach Kittley",
+      "departing": "Jeff Traylor",
+      "date": "2026-12-06",
+      "move": "Non-Power → non-Power",
+      "source": "https://goutsa.com/news/2026/12/06/utsa-athletics-hires-zach-kittley-to-lead-football-program",
+      "prior": null,
+      "analog": null,
+      "group": "lateral"
+    },
+    {
+      "school": "Cincinnati",
+      "coach": "Jay Hill",
+      "departing": "Scott Satterfield",
+      "date": "2026-12-03",
+      "move": "DC → FBS HC, prior Weber State FCS HC",
+      "source": "https://gobearcats.com/news/2026/12/03/cincinnati-names-jay-hill-as-head-football-coach",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "Arkansas State",
+      "coach": "Colby Carthel",
+      "departing": "Butch Jones",
+      "date": "2026-12-03",
+      "move": "FCS HC → FBS",
+      "source": "https://astateredwolves.com/news/2026/12/3/a-state-names-carthel-head-football-coach?platform=mobile",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "Maryland",
+      "coach": "Lance Taylor",
+      "departing": "Mike Locksley",
+      "date": "2026-12-02",
+      "move": "Non-Power → Power",
+      "source": "https://umterps.com/news/2026/12/2/maryland-names-lance-taylor-head-football-coach",
+      "prior": "Western Michigan",
+      "analog": "Western Michigan",
+      "group": "up"
+    },
+    {
+      "school": "New Mexico State",
+      "coach": "Philip Vigil",
+      "departing": "Tony Sanchez",
+      "date": "2026-12-02",
+      "move": "Division II HC → FBS",
+      "source": "https://nmstatesports.com/story.aspx?file_date=12%2F2%2F2026&filename=nm-state-names-philip-vigil-head-football-coach",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "TCU",
+      "coach": "Jason Eck",
+      "departing": "Sonny Dykes",
+      "date": "2026-12-01",
+      "move": "Non-Power → Power",
+      "source": "https://gofrogs.com/news/2026/12/1/jason-eck-named-tcus-head-football-coach",
+      "prior": null,
+      "analog": null,
+      "group": "up"
+    },
+    {
+      "school": "Cal",
+      "coach": "Ron Rivera",
+      "departing": "Tosh Lupoi",
+      "date": "2026-11-30",
+      "move": "In-house GM → college HC; former NFL HC",
+      "source": "https://calbears.com/news/2026/11/30/cal-announces-football-leadership-changes",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "Northern Illinois",
+      "coach": "Pete Rossomando",
+      "departing": "Rob Harley (interim)",
+      "date": "2026-11-30",
+      "move": "FCS HC → FBS; prior interim FBS HC",
+      "source": "https://niuhuskies.com/story.aspx?file_date=11%2F30%2F2026&filename=pete-rossomando-named-niu-football-head-coach",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "Akron",
+      "coach": "Tim Tyrrell",
+      "departing": "Joe Moorhead",
+      "date": "2026-11-30",
+      "move": "High school HC → FBS",
+      "source": "https://gozips.com/news/2026/11/30/championship-program-builder-tim-tyrrell-named-akron-football-head-coach",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "Baylor",
+      "coach": "Jeff Traylor",
+      "departing": "Dave Aranda",
+      "date": "2026-11-29",
+      "move": "Non-Power → Power",
+      "source": "https://baylorbears.com/news/2026/11/29/jeff-traylor-named-baylor-football-head-coach",
+      "prior": "UTSA",
+      "analog": "UTSA",
+      "group": "up"
+    },
+    {
+      "school": "Florida State",
+      "coach": "Glenn Schumann",
+      "departing": "Mike Norvell",
+      "date": "2026-11-23",
+      "move": "DC → first FBS HC",
+      "source": "https://seminoles.com/news/2026/11/23/football-glenn-schumann-named-florida-state-head-coach",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    },
+    {
+      "school": "NC State",
+      "coach": "Philip Rivers",
+      "departing": "Dave Doeren",
+      "date": "2026-11-13",
+      "move": "High school HC → FBS",
+      "source": "https://gopack.com/news/2026/11/13/rivers-named-head-coach-for-nc-state-football",
+      "prior": null,
+      "analog": null,
+      "group": "other"
+    }
+  ],
+  "open": [
+    {
+      "school": "Wake Forest",
+      "interim": "Justin Kramer",
+      "source": "https://godeacs.com/news/2026/12/14/general-from-the-quad"
+    },
+    {
+      "school": "Louisiana Tech",
+      "interim": "Dan Sharp",
+      "source": "https://latechsports.com/news/2026/12/13/ryan-ivey-letter-head-football-search"
+    },
+    {
+      "school": "ULM",
+      "interim": null,
+      "source": "https://ulmwarhawks.com/news/2026/12/7/ulm-football-announces-program-update.aspx"
+    }
+  ]
+}
