@@ -12,6 +12,12 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "vettedcfb", "database_id": "ca2ab27e-3537-4bb4-9d2c-870789e983db" }
   ],
+  // Isolate preview writes from production contact messages and role counts.
+  "previews": {
+    "d1_databases": [
+      { "binding": "DB", "database_name": "vettedcfb-preview", "database_id": "41007674-87f3-4e96-b914-d9ee7ffb3bbc" }
+    ]
+  },
   // INBOX_KEY is a secret set in the Cloudflare dashboard (Settings → Variables and Secrets). Never put it in this file.
   "keep_vars": true
 }
