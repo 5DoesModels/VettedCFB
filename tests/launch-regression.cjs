@@ -1,0 +1,273 @@
+// Vetted CFB launch regression suite. Node 20+ only; no external service calls.
+// Run from any directory: node tests/launch-regression.cjs [static site directory]
+// The historical and 2027 counts are Dec. 14, 2026 snapshot assertions. If the
+// source data legitimately changes, review and update these dated expectations.
+// No production data, generated JSON, or model inputs are written by these tests.
+const fs0=require('node:fs'),path0=require('node:path'),assert0=require('node:assert/strict'),vm0=require('node:vm');
+const SITE=path0.resolve(process.argv[2]||path0.join(__dirname,'..','site'));
+const read=name=>fs0.readFileSync(path0.join(SITE,name),'utf8');
+const HTML=read('index.html');
+for(const m of HTML.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new vm0.Script(m[1]);
+console.log('PASS inline JavaScript syntax');
+
+// Public changelog is chronological, grouped by release, and safe to render.
+(()=>{
+ const ctx=vm0.createContext({esc:x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')});
+ vm0.runInContext(HTML.slice(HTML.indexOf('const NEWS='),HTML.indexOf('/* ---------- v1.56 HOW COMPLETE')),ctx);
+ const entries=JSON.parse(vm0.runInContext('JSON.stringify(NEWS)',ctx));
+ assert0.ok(entries.length>=6);
+ const dates=entries.map(r=>r.iso);
+ assert0.deepEqual(dates,[...new Set(dates)].sort().reverse());
+ assert0.ok(entries.every(r=>r.title&&r.changes.length&&r.changes.every(([kind,note])=>['Added','Improved','Fixed','Data','Updated','Changed'].includes(kind)&&note.length<=140)));
+ const result=vm0.runInContext('newsListHTML()',ctx);
+ assert0.equal((result.match(/<time datetime=/g)||[]).length,entries.length);
+ assert0.ok(result.includes('Ask Vetted preview')&&result.includes('Historical data update'));
+ assert0.doesNotMatch(result,/765 draft picks|development 45%/);
+ assert0.match(HTML,/NEWS\[0\]\.date/);
+ assert0.match(HTML,/NEWS\[0\]\.title/);
+ console.log('PASS release changelog order, grouping, categories and summary rendering');
+})();
+
+
+// reliable-layout-polish-test
+(()=>{
+const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
+const s=HTML,D=JSON.parse(read('data.json'));
+const esc=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const ward=Object.values(D.tags).find(t=>t.n==='Cam Ward'&&t.dy===2025),hunt=Object.values(D.tags).find(t=>t.n==='Margus Hunt');
+const context=vm.createContext({auxReady:true,countObserver:null,playerOpenSerial:0,D,esc,AZ:(a,b)=>a.localeCompare(b),yy:y=>'’'+String(y).slice(2),location:{hash:'#pl/Cam%20Ward|2020|QB'},IDX:null,POS:{QB:'QB'},enc:encodeURIComponent,console});
+const run=x=>vm.runInContext(x,context);
+run(s.slice(s.indexOf('const pathTxt='),s.indexOf('function tag(t){')));
+run(s.slice(s.indexOf('function creditNote(t)'),s.indexOf('/* ---------- PLAYERS ---------- */')));
+run(s.slice(s.indexOf('function schoolLink(name)'),s.indexOf('function shareBar()')));
+run(s.slice(s.indexOf('const searchNorm='),s.indexOf('function closeSearch()')));
+context.ward=ward;context.hunt=hunt;
+assert.equal(run('cardPath(ward)'),'Incarnate Word → Washington State ’22 → Miami');
+assert.match(run('pathHTML(ward)'),/2020<\/b><span>Started at Incarnate Word/);
+assert.match(run('pathHTML(ward)'),/Drafted #1 from <a href="#p\/Miami">Miami/);
+assert.doesNotMatch(run('creditNote(ward)'),/started at Miami/);
+assert.match(run('creditNote(ward)'),/started at Incarnate Word/);
+assert.match(run('pathHTML(hunt)'),/2006<\/b><span>Signed with <a href="#p\/SMU">SMU/);
+assert.match(run('cardPath({n:"Example",sg:"A",dt:"A",dy:2020,mv:[[2019,"B"]]})'),/order uncertain/);
+assert.equal(run('searchNorm("Ja’Marr Chase")'),'jamarr chase');
+assert.equal(run('searchNorm("San José State")'),'san jose state');
+assert.equal(run('rankedSearch(D.progs,"ul lafayette",p=>p.name,p=>TEAM_ALIASES[p.name]||[])[0].name'),'Louisiana');
+assert.equal(run('rankedSearch(D.progs,"bama",p=>p.name,p=>TEAM_ALIASES[p.name]||[])[0].name'),'Alabama');
+assert.equal(run('rankedSearch(D.progs,"miami ohio",p=>p.name,p=>TEAM_ALIASES[p.name]||[])[0].name'),'Miami (OH)');
+context.IDX={p:[],s:['Miami'],g:['QB']};assert.equal(run('searchSchoolPath(["Cam Ward",2020,0,0,0,1])'),'Incarnate Word → Washington State → Miami');
+console.log('PASS: real Ward/Hunt record checks, conservative uncertain path, search normalization and aliases');
+const empty={innerHTML:''};context.document={getElementById:()=>empty};context.target=empty;context.tag=t=>esc(t.n);context.plLink=()=>'';context.getFin=()=>Promise.resolve([]);
+run(s.slice(s.indexOf('function matchingTag('),s.indexOf('function creditNote(')));
+run('showPlayer("Cam Ward",2020,"QB",target)');assert.match(empty.innerHTML,/Incarnate Word/);
+let resolver;context.getFin=()=>new Promise(r=>resolver=r);context.location.hash='#pl/Example|2007|QB';
+run('showPlayer("Example",2007,"QB",target)');context.location.hash='#home';empty.innerHTML='HOME';resolver([]);
+setImmediate(()=>{assert.equal(empty.innerHTML,'HOME');console.log('PASS: stale asynchronous profile result cannot overwrite a new route')});
+
+})();
+
+// reliable-layout-test
+(()=>{
+const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
+const s=HTML,D=JSON.parse(read('data.json'));
+const esc=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const app={innerHTML:'',querySelectorAll:()=>[]},fields={};let calls=[];
+const doc={getElementById:id=>fields[id]??(fields[id]={innerHTML:'',value:'',insertAdjacentHTML(){}})};
+const context=vm.createContext({auxReady:true,countObserver:null,playerOpenSerial:0,D,esc,app,document:doc,AZ:(a,b)=>a.localeCompare(b),yy:y=>'’'+String(y).slice(2),enc:encodeURIComponent,location:{hash:'#home'},window:{scrollTo(){}},stopTour(){},setNav:r=>calls.push(['primary',r]),subnav:r=>calls.push(['subnav',r]),profPage(){},rosterTeam(){},home(){},ALIAS:{},routes:{rankings(){calls.push(['rankings'])},crank(){calls.push(['coach rankings'])},players(){}},rkMode:'programs',coView:'dev',rkAll:true,console,IDX:null,POS:{QB:'QB'},ST:{},STAROPT:()=>'<option>Any</option>',yrHTML:()=>'',wireYr(){},notes:()=>'',matchMedia:()=>({matches:false}),loadIdx:()=>Promise.resolve(),stars:n=>'★'.repeat(n),tagMini:()=>'',f0:x=>String(x),GLN:{QB:'QB'},getFin:()=>Promise.resolve([]),setTimeout,clearTimeout});
+const run=x=>vm.runInContext(x,context);
+run(s.slice(s.indexOf('const pathTxt='),s.indexOf('function tag(t){')));
+run(s.slice(s.indexOf('function schoolLink('),s.indexOf('function shareBar()')));
+run(s.slice(s.indexOf('const searchNorm='),s.indexOf('function closeSearch()')));
+run(s.slice(s.indexOf('function hubLookup('),s.indexOf('function hubTop(')));
+const ward=Object.values(D.tags).find(t=>t.n==='Cam Ward'&&t.dy===2025);
+const hunt=Object.values(D.tags).find(t=>t.n==='Margus Hunt');
+context.ward=ward;context.hunt=hunt;
+let html=run('pathHTML(ward)');
+assert.match(html,/Started at Incarnate Word/);assert.match(html,/href="#p\/Washington%20State">Washington State/);
+assert.match(html,/Drafted #1 from <a href="#p\/Miami">Miami/);
+assert.doesNotMatch(html,/#p\/Incarnate/);
+assert.match(run('pathHTML(hunt)'),/Signed with <a href="#p\/SMU">SMU/);
+assert.equal(run('ratioRead(1.73)'),'73% more draft value than expected');assert.equal(run('ratioRead(.8)'),'20% less draft value than expected');
+assert.equal(run('ratioRead(1)'),'About the expected draft value');
+console.log('PASS real player histories and reverse profile links; plain-language ratio');
+run('wireHubLookup("hp",D.progs,"p")');
+fields.hp.value='UL Lafayette';fields['hp-form'].onsubmit({preventDefault(){}});assert.equal(context.location.hash,'#p/Louisiana');
+fields.hp.value='Texas';fields['hp-form'].onsubmit({preventDefault(){}});assert.equal(context.location.hash,'#p/Texas');
+fields.hp.value='zzzz';fields['hp-form'].onsubmit({preventDefault(){}});assert.match(fields['hp-status'].innerHTML,/No match/);
+fields.hp.value='Miami';fields['hp-form'].onsubmit({preventDefault(){}});assert.equal(context.location.hash,'#p/Miami');
+fields.hp.value='State';fields['hp-form'].onsubmit({preventDefault(){}});assert.match(fields['hp-status'].innerHTML,/Choose a match/);
+console.log('PASS actual program lookup, exact-before-partial, alias and ambiguous/error states');
+const route=s.split('\n').find(l=>l.startsWith('function go(){'));
+run(route);context.players=(n,y)=>calls.push(['players',n,y]);
+context.location.hash='#players/school/Texas%20A%26M';run('go()');assert.deepEqual(calls.slice(-3),[['primary','players'],['players','Texas A&M',null],['subnav','players']]);
+context.location.hash='#players/school/Texas%20A%26M/class/2020';run('go()');assert.deepEqual(calls.slice(-3),[['primary','players'],['players','Texas A&M',2020],['subnav','players']]);
+for(const [r,mode,section] of [['programs','programs','rankings'],['coaches','coaches','crank'],['lean','coaches','crank'],['rising','rising','crank'],['conf','conf','rankings']]){context.location.hash='#rankings/'+r;run('go()');assert.equal(context.rkMode,mode);assert.equal(calls.at(-1)[1],section)}
+console.log('PASS direct school route and correct section highlighting for ranking subroutes');
+const playerBlock=s.slice(s.indexOf("let plSort='dev'"),s.indexOf('/* ----------',s.indexOf('function drawPlayers(){')));
+run(playerBlock);run('let pY=[2002,2026]');
+context.IDX={s:['LSU','Alabama','Texas A&M'],g:['QB'],p:[['Player One',2020,0,0,1,20,3,'',1,1,50,0],['Player Two',2020,0,1,0,30,3,'',1,1,40,0],['Player Three',2020,0,2,2,50,3,'',0,2,30,0]]};
+fields.po={innerHTML:'',querySelectorAll:()=>[]};fields.pq={value:''};
+run('players("LSU")');
+setImmediate(()=>{assert.match(app.innerHTML,/Back to LSU report card/);assert.match(fields.pf.innerHTML,/<option value="0" selected>LSU/);assert.match(fields.po.innerHTML,/2<\/b> players · LSU/);assert.match(fields.po.innerHTML,/Player One/);assert.match(fields.po.innerHTML,/Player Two/);assert.doesNotMatch(fields.po.innerHTML,/Player Three/);run('resetPlayerFilters()');assert.equal(run('plSch'), '');assert.equal(run('plQ'),'');assert.deepEqual(Array.from(run('pY')),[2002,2026]);console.log('PASS school-filter player lookup using illustrative index rows, includes signing and final schools, and reset');run('players("LSU",2020)');setImmediate(()=>{assert.match(fields.po.innerHTML,/1<\/b> player · Signed with LSU · class of 2020/);assert.match(fields.po.innerHTML,/Player One/);assert.doesNotMatch(fields.po.innerHTML,/Player Two/);console.log('PASS exact signing-class scope with example transfers')});});
+
+})();
+
+// reliable-logic-test
+(()=>{
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const source=HTML;
+const data=JSON.parse(read('data.json')),roster=JSON.parse(read('roster27.json')),coverage=JSON.parse(read('coverage.json'));
+const app={innerHTML:''},fields={};
+const context=vm.createContext({auxReady:true,countObserver:null,playerOpenSerial:0,D:data,app,Date,console,document:{getElementById:id=>fields[id]??(fields[id]={})},location:{hash:'#roster'},esc:s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),enc:encodeURIComponent,AZ:(a,b)=>String(a).localeCompare(String(b),'en',{sensitivity:'base'}),PLUR:{QB:'quarterbacks'},stars:n=>'★'.repeat(n),shareBar:()=>'',cellsHTML:a=>a.map(r=>r.join(': ')).join(' | '),window:{scrollTo:()=>{}},stopTour:()=>{},setNav:()=>{},subnav:()=>{},profPage:()=>{},rkMode:'programs',coView:'dev',rkAll:true,ALIAS:{},routes:{rankings(){context.ran=true}},home:()=>{},rosterData:roster});
+const block=source.slice(source.indexOf('let R27=null'),source.indexOf('/* ---------- v1.50 HUBS'));
+vm.runInContext(block+'\nR27=rosterData;',context);
+const run=x=>vm.runInContext(x,context), render=()=>{run('roster()');return app.innerHTML};
+assert.equal(Object.keys(roster.teams).length,138);assert.equal(data.progs.length,127);assert.equal(Object.keys(roster.teams).filter(n=>!data.progs.some(p=>p.name===n)).length,11);
+for(const [name,t] of Object.entries(roster.teams)){assert.equal(t.n,t.c.length,name);assert.equal(t.s4+t.s5,t.c.filter(r=>r[2]>=4).length,name);}
+console.log('PASS 138 real roster records and 127 graded-program records; all commitment counts reconcile');
+let h=render();assert.equal((h.match(/<tr>/g)||[]).length,139);assert.match(h,/Nov 30, 2026|Nov\. 30, 2026/);assert.match(h,/Historical snapshot/);assert.match(h,/Showing 138 of 138/);
+assert.equal(run('r27Quality(R27.teams.LSU).rated'),18);assert.equal(run('r27Quality(R27.teams["Air Force"]).rated'),1);assert.equal(run('r27Quality(R27.teams.Akron).coverage'),null);assert.equal(run('r27Quality(R27.teams.Akron).blue'),null);assert.equal(run('r27Pct(null)'),'—');
+for(const key of ['rank','avg','blue','size','coverage']){run("r27Sort='"+key+"'");h=render();const orders=run('Object.keys(R27.teams).sort((a,b)=>r27Compare(R27.teams[a],R27.teams[b]))');assert.equal(orders.length,138);for(let i=1;i<orders.length;i++)assert.ok(run('r27Compare(R27.teams['+JSON.stringify(orders[i-1])+'],R27.teams['+JSON.stringify(orders[i])+'])')<=0);if(['avg','blue','coverage'].includes(key))assert.ok(orders.indexOf('Akron')>=130);assert.ok(h.includes('value="'+key+'" selected'));}
+run('r27Q="LSU";r27C="SEC"');h=render();assert.match(h,/Showing 1 of 138/);assert.match(h,/18 \/ 18/);run('r27C="Big Ten"');assert.match(render(),/Showing 0 of 138/);
+run('rosterTeam("LSU")');assert.match(app.innerHTML,/href="#p\/LSU"/);assert.match(app.innerHTML,/Rating coverage: 100%/);
+run('rosterTeam("Air Force")');assert.match(app.innerHTML,/Historical development grade unavailable/);assert.doesNotMatch(app.innerHTML,/href="#p\/Air/);assert.match(app.innerHTML,/1 \/ 38/);
+run('rosterTeam("Akron")');assert.match(app.innerHTML,/0 \/ 0/);assert.match(app.innerHTML,/Rating coverage: —/);
+console.log('PASS roster rendering, all 5 sort modes, filters, grade availability, missing and zero counts');
+const routeLine=source.split('\n').find(l=>l.startsWith('function go(){'));
+context.document.getElementById('teambar');vm.runInContext(routeLine,context);
+for(const [hash,mode,view] of [['programs','programs','dev'],['coaches','coaches','dev'],['lean','coaches','lean'],['conf','conf','dev'],['position','position','dev'],['rising','rising','dev']]){context.location.hash='#rankings/'+hash;run('go()');assert.equal(context.rkMode,mode);assert.equal(context.coView,view);assert.equal(context.ran,true);}
+vm.runInContext(source.split('\n').find(l=>l.startsWith('const rHref=')),context);assert.equal(run('rHref("rankings","coaches")'),'#rankings/coaches');assert.equal(run('rHref("roster","")'),'#roster');
+assert.ok(source.includes('href="#p/${enc(p.name)}">${gp(p.g)}'));assert.ok(source.includes('href="#c/${enc(c.name)}">${gp(c.g.all[0])}'));
+console.log('PASS 6 deep-link routing modes and direct report anchors');
+assert.equal(coverage.drafts.reduce((s,r)=>s+r[1],0),4729);assert.equal(coverage.drafts.reduce((s,r)=>s+r[2],0),4697);
+assert.ok(source.includes('N/A · not graded'));assert.ok(source.includes('unmatched and out-of-scope picks'));assert.ok(source.includes('not a verified census'));
+for(const [anchor,hash] of [["const GCUT=", "f3fca5bff38af0f933f9681cb4342c894d37efc1a921c7f08b4301d618783a4e"], ["const gpP=", "b281b6574dec793ed3054f3ccce5bff38298d4a21da98cda328fd297d0bf9033"], ["const NGC=", "c86683fdd0aba38f7d35b3241a2c5b1874309607a4704ab3d529635f1c6565ed"]]){const line=source.split('\n').find(l=>l.includes(anchor));assert.ok(line,anchor);assert.equal(require('node:crypto').createHash('sha256').update(line).digest('hex'),hash,anchor);}
+console.log('PASS coverage counts and unchanged grade thresholds/player score cap/coach count logic');
+
+})();
+
+// reliability-test
+(()=>{
+const assert=require('node:assert/strict'), vm=require('node:vm'), fs=require('node:fs');
+const s=HTML, flush=()=>new Promise(setImmediate);
+let requests=[], timers=[], page={section:{}}, nodes={fo:{innerHTML:''}};
+const app={querySelector(sel){if(sel==='.page')return page;if(sel==='.page section')return page.section;return null},firstElementChild:null,set innerHTML(v){page={section:{querySelector(){return this.button??(this.button={})}}}},prepend(){}};
+const ctx=vm.createContext({app,document:{getElementById:id=>nodes[id]},location:{hash:'#finder'},esc:x=>x,fetch:(path,{signal})=>new Promise((resolve,reject)=>{requests.push({path,resolve,reject,signal});signal.addEventListener('abort',()=>reject(Error('aborted')))}),AbortController,setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length-1},clearTimeout:i=>timers[i].cleared=true,console,POS:{QB:'QB',RB:'RB'},fP:'QB',drawFinder:()=>draws.push(ctx.fP)});
+let draws=[];
+const run=x=>vm.runInContext(x,ctx),respond=(path,j,ok=true)=>{let q=requests.find(x=>x.path===path&&!x.done);assert.ok(q,path);q.done=true;q.resolve({ok,json:()=>Promise.resolve(j)})};
+run(s.slice(s.indexOf('const pendingJSON'),s.indexOf('const PLUR')));
+run('const FIN={};');
+run(s.slice(s.indexOf('function loadFin(){'),s.indexOf('const outcome=')));
+(async()=>{
+ let a=run("readJSON('data.json')"),b=run("readJSON('data.json')");assert.equal(a,b);assert.equal(requests.length,1);
+ const d=JSON.parse(read('data.json'));respond('data.json',d);assert.equal(await a,d);assert.equal(await b,d);assert(timers[0].cleared);
+ assert(run('validJSON("data.json",{})')===false);
+ ctx.roster=JSON.parse(read('roster27.json'));ctx.coverage=JSON.parse(read('coverage.json'));assert(run('validJSON("roster27.json",roster)'));assert(run('validJSON("coverage.json",coverage)'));
+ let bad=run("readJSON('search.json')");respond('search.json',{},true);await assert.rejects(bad,/Unexpected/);
+ bad=run("readJSON('search.json')");respond('search.json',{},false);await assert.rejects(bad,/unavailable/);
+ let good=run("readJSON('search.json')");respond('search.json',{p:[],s:[],g:[]});await good;
+ let timeout=run("readJSON('map.json')");assert.equal(timers.at(-1).ms,45000);timers.at(-1).fn();await assert.rejects(timeout,/aborted/);assert(timers.at(-1).cleared);
+ console.log('PASS shared loader: same in-flight promise, HTTP/shape rejection, fresh retry, actual core/roster/coverage schemas, timeout/cleanup');
+ ctx.rendered=0;ctx.assigned=0;run("loadPageData('studies.json',()=>assigned++,()=>rendered++,'Research')");ctx.location.hash='#home';page={section:{}};respond('studies.json',{best:[],worst:[]});await flush();assert.equal(ctx.assigned,1);assert.equal(ctx.rendered,0);
+ ctx.location.hash='#studies';run("loadPageData('studies.json',()=>assigned++,()=>rendered++,'Research')");respond('studies.json',{},false);await flush();assert.equal(typeof page.section.button.onclick,'function');page.section.button.onclick();respond('studies.json',{best:[],worst:[]});await flush();assert.equal(ctx.rendered,1);
+ console.log('PASS late research response cannot overwrite another route; failed research request retries actual data');
+ ctx.location.hash='#finder';run('loadFin()');ctx.fP='RB';run('loadFin()');respond('f/QB.json',[]);await flush();assert.deepEqual(draws,[]);respond('f/RB.json',[]);await flush();assert.deepEqual(draws,['RB']);
+ ctx.fP='ATH';run('loadFin()');nodes.fo={innerHTML:''};ctx.location.hash='#home';respond('f/ATH.json',[]);await flush();assert.deepEqual(draws,['RB']);
+ console.log('PASS position filter race, navigation race and cached result handling');
+})().catch(e=>{console.error(e);process.exitCode=1});
+
+})();
+
+// new-test
+(()=>{
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const s=HTML,D=JSON.parse(read('data.json')),P=JSON.parse(read('playoff.json')),WR=JSON.parse(read('f/WR.json'));
+let stored={};const context=vm.createContext({D,PLUR:{WR:'wide receivers',QB:'quarterbacks'},POS:{WR:'Wide receiver',QB:'Quarterback'},LS2:{get:k=>stored[k],set:(k,v)=>stored[k]=v},Date,Number,console,esc:x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),enc:encodeURIComponent,location:{hash:'#home'},document:{getElementById:()=>({})},app:{},P,WR});
+const run=q=>vm.runInContext(q,context);
+run(s.slice(s.indexOf('const searchNorm='),s.indexOf('function closeSearch()')));
+run(s.slice(s.indexOf('const EXP_MIN='),s.indexOf('const CL=')));
+run(s.slice(s.indexOf('const SMIN='),s.indexOf('function drawFinder(){')));
+run(s.slice(s.indexOf('/* Ask Vetted:'),s.indexOf('function askInit()')));
+run(s.slice(s.indexOf('function playoffCoverage'),s.indexOf('const PREC=')));
+const j=x=>JSON.parse(JSON.stringify(run(x)));
+assert.deepEqual(j("askParse('Who develops wide receivers better, Ohio State or LSU?',D.progs)"),{teams:['Ohio State','LSU'],pos:'WR',star:''});
+assert.deepEqual(j("askParse('Florida or Florida State for a three-star wide receiver?',D.progs)"),{teams:['Florida','Florida State'],pos:'WR',star:'3'});
+assert.deepEqual(j("askParse('Florida State or Florida for a 3 star WR?',D.progs)"),{teams:['Florida State','Florida'],pos:'WR',star:'3'});
+assert.deepEqual(j("askParse('Compare Bama and LSU',D.progs)"),{teams:['Alabama','LSU'],pos:'',star:''});
+assert.match(run("askParse('who wins the 2026 playoff?',D.progs).error"),/not current/);
+assert.ok(run("askParse('Florida State vs an unknown program, 3-star QB',D.progs).error"));
+assert.ok(run("askParse('Florida or Florida State for a three-star recruit',D.progs).error"));
+assert.ok(run("askParse('Who is transferring from LSU?',D.progs).error"));
+assert.match(run("askOverall(askParse('Compare Ohio State and LSU',D.progs))"),/Ohio State has the higher/);
+const cases=[['Ohio State','LSU',''],['Florida','Florida State','3']];
+for(const [a,b,star] of cases){
+ const groups=j(`finderGroups(WR,{star:${JSON.stringify(star)}}).progs`);
+ for(const school of [a,b]){
+  const records=WR.filter(r=>r[6]===school&&r[7]===school&&r[1]>=2002&&r[1]<=2023&&(!star||r[2]===+star));
+  const graded=records.filter(r=>r[9]!=null&&!(r[15]&&!r[10]));
+  const g=groups.find(p=>p.k===school);
+  assert.equal(g.n,records.length);assert.equal(g.ge,graded.length);assert.equal(g.d,records.filter(r=>r[11]).length);
+  assert.ok(Math.abs(g.v-graded.reduce((s,r)=>s+r[8]-r[9],0))<1e-8);
+  console.log(school,star||'all stars','listed',g.n,'graded',g.ge,'drafted',g.d,'gap',g.v.toFixed(2),'per graded',(g.v/g.ge).toFixed(2));
+ }
+ const html=run(`askPosition({teams:[${JSON.stringify(a)},${JSON.stringify(b)}],pos:'WR',star:${JSON.stringify(star)}},WR)`);
+ assert.match(html,new RegExp('#find/WR/'+(star||'any')));
+}
+for(let i=0;i<10;i++)assert.equal(run("askConsume(new Date('2026-12-14T10:00:00Z'))"),true);
+assert.equal(run("askConsume(new Date('2026-12-14T11:00:00Z'))"),false);
+assert.equal(run("askUsage(new Date('2026-12-15T00:00:00Z')).used"),0);
+assert.equal(run("askConsume(new Date('2026-12-15T00:00:00Z'))"),true);
+console.log('PASS exact prompt parsing, overlap aliases, unsupported handling, actual filtered WR/overall metrics, 10/day UTC reset');
+const cv=j('playoffFieldCoverage(P.field)');assert.deepEqual([cv.n,cv.matched,cv.missing,cv.regular,cv.regularMissing],[1368,1113,255,499,37]);
+assert.equal(P.field.length,12);for(const p of P.field){assert.equal(p.n,p.home+p.transfer+p.juco+p.none);assert.equal(p.c.n,p.c.home+p.c.transfer+p.c.juco+p.c.none);assert.ok(D.progs.some(x=>x.name===p.t));assert.ok(Math.abs(100*p.transfer/(p.n-p.none)-p.tr)<0.051);}
+console.log('PASS all 12 field roster/contributor group counts, actual transfer denominator, every report exists, total coverage');
+context.app={innerHTML:''};const elements={poy:{value:'2025'},poth:{innerHTML:''},pocovhelp:{},'playoff-method':{open:false,scrollIntoView(){},querySelector(){return {focus(){}}}}};
+context.document={getElementById:id=>elements[id]};
+context.gp=g=>String(g);context.findCoach=n=>D.coaches.find(c=>c.name===n);context.isProv=()=>false;context.RM=true;
+run(s.slice(s.indexOf('let PO=null;'),s.indexOf('function profPage('))+'\nPO=P;drawPlayoff();');
+assert.match(context.app.innerHTML,/1,113 of 1,368 roster players matched \(81.4%\)/);
+assert.equal((context.app.innerHTML.match(/View [^<]+ report card →/g)||[]).length,12);
+assert.ok(context.app.innerHTML.includes('Recruiting record unmatched'));
+assert.ok(!context.app.innerHTML.includes('Walk-on or no recruiting record'));
+assert.match(context.app.innerHTML,/of 107 matched HS\/prep records/);
+elements.pocovhelp.onclick();assert.equal(elements['playoff-method'].open,true);
+console.log('PASS full playoff render with actual data, all 12 report buttons and working coverage-notes control');
+
+// Actual full WR dataset verifies top result, no fabricated links for ungraded programs.
+const top=j("finderGroups(WR,{star:''}).progs").filter(p=>p.ge>=5&&!p.low).sort((a,b)=>b.v-a.v)[0];
+assert.ok(top);assert.ok(run("askPosition({teams:[],pos:'WR',star:''},WR)").includes(top.k+' leads eligible programs'));
+context.extra=Array.from({length:6},(_,i)=>{const r=WR.find(x=>x[9]!=null&&x[8]>x[9]).slice();r[0]='Synthetic '+i;r[6]='Air Force';r[7]='Air Force';r[1]=2020;r[15]=0;return r});
+const extraHtml=run("askPosition({teams:[],pos:'WR',star:''},extra)");
+assert.match(extraHtml,/Air Force/);assert.match(extraHtml,/Historical report unavailable/);assert.doesNotMatch(extraHtml,/#p\/Air%20Force/);
+console.log('PASS full position leaderboard and safe missing-report links');
+
+})();
+
+// A mocked interaction check executes the actual assistant controller, DOM handlers,
+// and Finder route, not just the pure answer calculator.
+(async()=>{
+ const vm=require('node:vm'),assert=require('node:assert/strict');
+ const D=JSON.parse(read('data.json')),WR=JSON.parse(read('f/WR.json')),s=HTML;
+ const handlers={},elements={},stored={};
+ const el=id=>elements[id]??(elements[id]={hidden:id==='avpanel'||id==='avtoggle',value:'',innerHTML:'',textContent:'',attrs:{},listeners:{},setAttribute(k,v){this.attrs[k]=v},focus(){this.focused=true},addEventListener(k,f){this.listeners[k]=f}});
+ const ctx=vm.createContext({D,PLUR:{WR:'wide receivers'},POS:{WR:'Wide receiver'},LS2:{get:k=>stored[k],set:(k,v)=>stored[k]=v},Date,Number,console,esc:x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'),enc:encodeURIComponent,location:{hash:'#home'},document:{getElementById:el},addEventListener(k,f){handlers[k]=f},getFin:async()=>WR,app:{innerHTML:''}});
+ const run=x=>vm.runInContext(x,ctx);
+ run(s.slice(s.indexOf('const searchNorm='),s.indexOf('function closeSearch()')));
+ run(s.slice(s.indexOf('const EXP_MIN='),s.indexOf('const CL=')));
+ run(s.slice(s.indexOf('const SMIN='),s.indexOf('function drawFinder(){')));
+ run(s.slice(s.indexOf('/* Ask Vetted:'),s.indexOf('askInit();\naddEventListener')));
+ run('askInit()');assert.equal(el('avtoggle').hidden,false);assert.equal(el('avpanel').hidden,true);
+ el('avtoggle').onclick();assert.equal(el('avpanel').hidden,false);assert.equal(el('avquestion').focused,true);
+ const submit=()=>el('avform').onsubmit({preventDefault(){}});
+ el('avquestion').value='who wins the 2026 playoff?';await submit();assert.match(el('avanswer').textContent,/not current/);assert.match(el('avusage').textContent,/10 of 10/);
+ el('avquestion').value='Florida or Florida State for a three-star wide receiver?';await submit();assert.match(el('avanswer').innerHTML,/Florida State ranks higher/);assert.match(el('avusage').textContent,/9 of 10/);
+ ctx.getFin=async()=>{throw Error('fixture unavailable')};await submit();assert.match(el('avanswer').textContent,/could not load/);assert.equal(el('avsubmit').disabled,false);assert.match(el('avusage').textContent,/8 of 10/);
+ for(let i=0;i<8;i++)await submit();assert.equal(el('avsubmit').disabled,true);assert.match(el('avusage').textContent,/0 of 10/);await submit();assert.match(el('avusage').textContent,/0 of 10/);
+ el('avpanel').listeners.keydown({key:'Escape',preventDefault(){}});assert.equal(el('avpanel').hidden,true);assert.equal(el('avtoggle').focused,true);
+ assert.equal(typeof handlers.storage,'function');
+ console.log('PASS assistant controller: opt-in, focus, unsupported prompt, real answer, failed request, quota and Escape');
+ Object.assign(ctx,{auxReady:true,countObserver:null,playerOpenSerial:0,window:{scrollTo(){}},stopTour(){},setNav(){},subnav(){},ALIAS:{},routes:{find(){ctx.findRendered=true}},home(){},rkMode:'programs',fType:'tr',fP:'QB',fS:'0',fSt:'LA',fFCS:true,fRk:'coach',fAll:true,fY:[2015,2018]});
+ run(s.split('\n').find(l=>l.startsWith('function go(){')));
+ ctx.location.hash='#find/WR/3';run('go()');assert.equal(ctx.findRendered,true);assert.equal(ctx.fP,'WR');assert.equal(ctx.fS,'3');assert.equal(ctx.fType,'hs');assert.equal(ctx.fSt,'');assert.deepEqual(Array.from(ctx.fY),[2002,2023]);
+ ctx.location.hash='#find/WR/any';run('go()');assert.equal(ctx.fS,'');
+ console.log('PASS Ask Vetted filtered Finder deep links and reset of prior filter state');
+})().catch(e=>{console.error(e);process.exitCode=1});
