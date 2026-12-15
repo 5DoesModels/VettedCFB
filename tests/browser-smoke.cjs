@@ -91,8 +91,8 @@ const server=http.createServer((req,res)=>{
   await p.locator('#hirehistory').getByText('8 higher, 2 unchanged, 9 lower',{exact:false}).waitFor();
   await p.locator('#hiregroup').selectOption('up');assert.equal(await p.locator('.hirecard').count(),3);
   await p.locator('#hireq').fill('Baylor');assert.equal(await p.locator('.hirecard').count(),1);
-  assert.match(await p.locator('.hirecard').innerText(),/D\+ · 31.9\/100/);
-  await p.locator('.hirecard summary').click();assert.match(await p.locator('.hirecard details').innerText(),/Closest graded stints to UTSA/);
+  assert.match(await p.locator('.hirecard').innerText(),/84.7% distribution overlap/);assert.match(await p.locator('.hirecard').innerText(),/63–28/);assert.match(await p.locator('.hirecard').innerText(),/Sonny Dykes/);assert.doesNotMatch(await p.locator('.hirecard').innerText(),/D\+ · 31.9\/100/);
+  await p.locator('.hirecard summary').click();assert.match(await p.locator('.hirecard details').innerText(),/Closest graded stints to UTSA/);assert.match(await p.locator('.hirecard details').innerText(),/D\+ · 31.9\/100/);
   await p.locator('#hireq').fill('');await p.locator('#hiregroup').selectOption('all');
   console.log('PASS new hire navigation, confirmed and open counts, historical cohort, search, filters and comparable evidence');
   await visit(p,'#playoff','.pcard2');
