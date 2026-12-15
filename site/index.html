@@ -2902,6 +2902,7 @@ function foRate(n,d,c){
  return d<5||d/c<.85?esc(ratio)+' <small>limited coverage/sample</small>':'<b>'+((100*n/d).toFixed(1))+'%</b><small>'+esc(ratio)+'</small>';
 }
 function foRender(data,spec){
+ const num=n=>Number(n).toLocaleString('en-US');
  if(spec.a===spec.b)return '<p class="empty">Choose two different schools to compare.</p>';
  const groups=[foGet(data,spec.a,spec),foGet(data,spec.b,spec)],schools=[spec.a,spec.b];
  const value=(g,fn)=>g.cohort?fn(g):'—',r=(label,fn)=>'<tr><th scope="row">'+esc(label)+'</th>'+groups.map(g=>'<td>'+value(g,fn)+'</td>').join('')+'</tr>';
