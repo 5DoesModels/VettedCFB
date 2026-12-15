@@ -138,7 +138,7 @@ for(const [hash,mode,view] of [['programs','programs','dev'],['coaches','coaches
 vm.runInContext(source.split('\n').find(l=>l.startsWith('const rHref=')),context);assert.equal(run('rHref("rankings","coaches")'),'#rankings/coaches');assert.equal(run('rHref("roster","")'),'#roster');
 assert.ok(source.includes('href="#p/${enc(p.name)}">${gp(p.g)}'));assert.ok(source.includes('href="#c/${enc(c.name)}">${gp(c.g.all[0])}'));
 console.log('PASS 6 deep-link routing modes and direct report anchors');
-assert.equal(coverage.drafts.reduce((s,r)=>s+r[1],0),4729);assert.equal(coverage.drafts.reduce((s,r)=>s+r[2],0),4697);
+assert.equal(coverage.drafts.reduce((s,r)=>s+r[1],0),4729);assert.equal(coverage.drafts.reduce((s,r)=>s+r[2],0),4721);
 assert.ok(source.includes('N/A · not graded'));assert.ok(source.includes('unmatched and out-of-scope picks'));assert.ok(source.includes('not a verified census'));
 for(const [anchor,hash] of [["const GCUT=", "f3fca5bff38af0f933f9681cb4342c894d37efc1a921c7f08b4301d618783a4e"], ["const gpP=", "b281b6574dec793ed3054f3ccce5bff38298d4a21da98cda328fd297d0bf9033"], ["const NGC=", "c86683fdd0aba38f7d35b3241a2c5b1874309607a4704ab3d529635f1c6565ed"]]){const line=source.split('\n').find(l=>l.includes(anchor));assert.ok(line,anchor);assert.equal(require('node:crypto').createHash('sha256').update(line).digest('hex'),hash,anchor);}
 console.log('PASS coverage counts and unchanged grade thresholds/player score cap/coach count logic');
@@ -305,13 +305,13 @@ console.log('PASS full position leaderboard and safe missing-report links');
  assert0.ok([...H.hires,...H.open].every(h=>h.source.startsWith('https://')));
  assert0.equal(H.hires.filter(h=>h.group==='up').length,3);
  assert0.equal(run("H.hires.filter(h=>findCoach(h.coach)?.g?.all).length"),6);
- assert0.deepEqual([hist.n,hist.gradeN,hist.up,hist.same,hist.down,hist.median],[28,19,8,2,9,0]);
+ assert0.deepEqual([hist.n,hist.gradeN,hist.up,hist.same,hist.down,hist.median],[28,19,8,1,10,-1]);
  assert0.equal((hist.before*100).toFixed(2),'47.28');assert0.deepEqual(hist.years.map(x=>(100*x).toFixed(2)),['44.05','51.86','55.64']);
- assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Jeff Traylor'))"),/D\+ · 31.9\/100/);
+ assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Jeff Traylor'))"),/D\+ · 32\/100/);
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Jason Eck'))"),/Insufficient data/);
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Jake Dickert'))"),/Washington State \(earlier job\)/);
  assert0.equal(run("H.hires.filter(h=>hireCoach(h).includes('Insufficient data')).length"),14);
- assert0.match(run("hireHistoryHTML(hireHistory(R.moves))"),/8 higher, 2 unchanged, 9 lower/);
+ assert0.match(run("hireHistoryHTML(hireHistory(R.moves))"),/8 higher, 1 unchanged, 10 lower/);
  const tr=H.hires.find(h=>h.coach==='Jeff Traylor').evidence,ec=H.hires.find(h=>h.coach==='Jason Eck').evidence;
  assert0.deepEqual(tr.destination,[[2025,5,7],[2026,6,6]]);
  assert0.equal(tr.footprint.origin_n,80);assert0.equal(tr.footprint.origin_home,68);assert0.equal(tr.footprint.dest_n,93);assert0.equal(tr.footprint.dest_home,70);assert0.equal(tr.footprint.overlap,84.7);

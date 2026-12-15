@@ -247,7 +247,7 @@
           {
             "key": "impact",
             "label": "Winning above talent",
-            "value": 1.8,
+            "value": 1.9,
             "unit": "points",
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
@@ -357,7 +357,7 @@
           "before": 0.514,
           "rank": 104,
           "prior": 93,
-          "lift": -11
+          "lift": -11.0
         }
       },
       "fitGrade": {
@@ -1305,7 +1305,7 @@
           "before": 0.306,
           "rank": 124,
           "prior": 143,
-          "lift": 19
+          "lift": 19.0
         },
         "comparables": {
           "same_state": false,

@@ -88,11 +88,11 @@ const server=http.createServer((req,res)=>{
   console.log('PASS comparison navigation, published grades, position/star filtering, swap, duplicate guard, encoded shareable links and report links');
   await visit(p,'#coaches','main h1');await p.getByRole('link',{name:'New hire report cards →',exact:true}).click();await p.locator('.hirecard').first().waitFor();
   assert.equal(await p.locator('.hirecard').count(),20);assert.equal(await p.locator('.hireopen>div').count(),3);
-  await p.locator('#hirehistory').getByText('8 higher, 2 unchanged, 9 lower',{exact:false}).waitFor();
+  await p.locator('#hirehistory').getByText('8 higher, 1 unchanged, 10 lower',{exact:false}).waitFor();
   await p.locator('#hiregroup').selectOption('up');assert.equal(await p.locator('.hirecard').count(),3);
   await p.locator('#hireq').fill('Baylor');assert.equal(await p.locator('.hirecard').count(),1);
-  assert.match(await p.locator('.hirecard').innerText(),/84.7% distribution overlap/);assert.match(await p.locator('.hirecard').innerText(),/63–28/);assert.match(await p.locator('.hirecard').innerText(),/Sonny Dykes/);assert.doesNotMatch(await p.locator('.hirecard').innerText(),/D\+ · 31.9\/100/);
-  await p.locator('.hirecard summary').click();assert.match(await p.locator('.hirecard details').innerText(),/Closest graded stints to UTSA/);assert.match(await p.locator('.hirecard details').innerText(),/D\+ · 31.9\/100/);
+  assert.match(await p.locator('.hirecard').innerText(),/84.7% distribution overlap/);assert.match(await p.locator('.hirecard').innerText(),/63–28/);assert.match(await p.locator('.hirecard').innerText(),/Sonny Dykes/);assert.doesNotMatch(await p.locator('.hirecard').innerText(),/D\+ · 32\/100/);
+  await p.locator('.hirecard summary').click();assert.match(await p.locator('.hirecard details').innerText(),/Closest graded stints to UTSA/);assert.match(await p.locator('.hirecard details').innerText(),/D\+ · 32\/100/);
   await p.locator('#hireq').fill('Jason Eck');const eck=p.locator('.hirecard').filter({hasText:'TCU ·'});await eck.waitFor();
   assert.match(await eck.locator('.hiregrade').innerText(),/A\+/);assert.match(await eck.locator('.hiregrade').innerText(),/75% evidence coverage/);
   assert.match(await eck.locator('.hirebreak').innerText(),/Individual recruiting geography/);
