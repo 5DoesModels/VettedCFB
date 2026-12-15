@@ -93,7 +93,14 @@ const server=http.createServer((req,res)=>{
   await p.locator('#hireq').fill('Baylor');assert.equal(await p.locator('.hirecard').count(),1);
   assert.match(await p.locator('.hirecard').innerText(),/84.7% distribution overlap/);assert.match(await p.locator('.hirecard').innerText(),/63–28/);assert.match(await p.locator('.hirecard').innerText(),/Sonny Dykes/);assert.doesNotMatch(await p.locator('.hirecard').innerText(),/D\+ · 31.9\/100/);
   await p.locator('.hirecard summary').click();assert.match(await p.locator('.hirecard details').innerText(),/Closest graded stints to UTSA/);assert.match(await p.locator('.hirecard details').innerText(),/D\+ · 31.9\/100/);
+  await p.locator('#hireq').fill('Jason Eck');const eck=p.locator('.hirecard').filter({hasText:'TCU ·'});await eck.waitFor();
+  assert.match(await eck.locator('.hiregrade').innerText(),/A\+/);assert.match(await eck.locator('.hiregrade').innerText(),/75% evidence coverage/);
+  assert.match(await eck.locator('.hirebreak').innerText(),/Individual recruiting geography/);
   await p.locator('#hireq').fill('');await p.locator('#hiregroup').selectOption('all');
+  assert.equal(await p.locator('.hiregrade[aria-label]').count(),8);assert.equal(await p.locator('.hiregrade-unassigned').count(),12);
+  await p.locator('#hireq').fill('Schumann');assert.match(await p.locator('.hiregrade').innerText(),/Not graded/);
+  await p.locator('#hireq').fill('');
+  await p.locator('.hiremethod summary').click();assert.match(await p.locator('.hiremethod').innerText(),/15% prior win rate/);
   console.log('PASS new hire navigation, confirmed and open counts, historical cohort, search, filters and comparable evidence');
   await visit(p,'#playoff','.pcard2');
   await p.locator('#avtoggle').click();await p.locator('#avpanel').waitFor();assert.equal(await p.locator('#avquestion').evaluate(e=>e===document.activeElement),true);
@@ -122,7 +129,7 @@ const server=http.createServer((req,res)=>{
   console.log('PASS mobile changelog bounds and sticky close');
 
   await visit(m,'#hires','.hirecard');assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile hire cards overflow');
-  await m.locator('#hiregroup').selectOption('up');assert.equal(await m.locator('.hirecard').count(),3);
+  await m.locator('#hiregroup').selectOption('up');assert.equal(await m.locator('.hirecard').count(),3);assert.equal(await m.locator('.hiregrade[aria-label]').count(),3);
   await m.locator('.hirecard summary').first().click();assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile hire evidence overflow');
   await visit(m,'#compare/LSU/Ohio%20State/WR/any','.pc-compare-table');
   assert.equal(await m.locator('#pc-pos').inputValue(),'WR');
