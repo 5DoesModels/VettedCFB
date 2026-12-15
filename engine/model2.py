@@ -77,7 +77,7 @@ if _os1.environ.get('A1','1')!='0':
 # A: draft picks matched to a recruit at the same school listed under another form of the name (Jim Marten = James Marten).
 # C: recruits with no school whose exact, unique name matches a draft pick 2-6 years later: the draft record gives the school.
 NVX=collections.Counter()
-_nv=set(x for x in _os1.environ.get('NV','').split(',') if x)
+_nv=set(x for x in _os1.environ.get('NV','A').split(',') if x)  # A on since Dec. 15 (JC: "make visible ... both")
 if _nv:
     if 'X' in _nv:
         if not A1: 
@@ -114,6 +114,7 @@ if _nv:
         if u['cat']=='C':
             if r['committedTo'] and r['committedTo']!=u['college']: NVX['C: roster school differs from draft school (skipped)']+=1; continue
             if not r['committedTo']: r['committedTo']=u['college']; r['a1']=3
+        if u['cat']=='A' and u['pick'].strip().lower()!=r['name'].strip().lower(): r['name']=f"{r['name']} ({u['pick']})"; NVX['A: shown with both names']+=1
         NVX[u['cat']+(': school filled (pick already linked)' if k in L else ': linked')]+=1; L[k]=r['i']; _used.add(r['i'])
     drafted={v:D[k] for k,v in L.items()}
     print('NV',dict(NVX))
