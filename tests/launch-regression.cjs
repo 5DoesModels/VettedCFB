@@ -186,6 +186,7 @@ const run=q=>vm.runInContext(q,context);
 run(s.slice(s.indexOf('const searchNorm='),s.indexOf('function closeSearch()')));
 run(s.slice(s.indexOf('const EXP_MIN='),s.indexOf('const CL=')));
 run(s.slice(s.indexOf('const SMIN='),s.indexOf('function drawFinder(){')));
+run(s.slice(s.indexOf('/* ---------- SIDE-BY-SIDE PROGRAM COMPARISONS ---------- */'),s.indexOf('const routes=')));
 run(s.slice(s.indexOf('/* Ask Vetted:'),s.indexOf('function askInit()')));
 run(s.slice(s.indexOf('function playoffCoverage'),s.indexOf('const PREC=')));
 const j=x=>JSON.parse(JSON.stringify(run(x)));
@@ -212,6 +213,22 @@ for(const [a,b,star] of cases){
  const html=run(`askPosition({teams:[${JSON.stringify(a)},${JSON.stringify(b)}],pos:'WR',star:${JSON.stringify(star)}},WR)`);
  assert.match(html,new RegExp('#find/WR/'+(star||'any')));
 }
+// Program comparison shares the same underlying cohorts, not a second grading formula.
+context.rankG=(rank,n)=>'rank '+rank+'/'+n;context.gp=x=>x||'';
+assert.deepEqual(j("pcCompareSpec('compare')"),{a:'LSU',b:'Ohio State',pos:'',star:'',invalid:false});
+assert.equal(run("pcCompareHref('Texas A&M','Miami (OH)','WR','3')"),'#compare/Texas%20A%26M/Miami%20(OH)/WR/3');
+assert.equal(run("pcCompareSpec(pcCompareHref('Texas A&M','Miami (OH)','WR','3').slice(1)).a"),'Texas A&M');
+assert.equal(run("pcCompareSpec('compare/%ZZ/LSU/unknown/7').invalid"),true);
+assert.match(run("pcCompareResult(pcCompareSpec('compare'))"),/Ohio State has the higher overall historical development score/);
+assert.match(run("pcCompareResult({a:'LSU',b:'LSU',pos:'WR',star:'3'})"),/Choose two different/);
+const cspec={a:'Florida',b:'Florida State',pos:'WR',star:'3'};context.cspec=cspec;
+const comp=j('pcCompareCohort(cspec,WR)'), direct=j("finderGroups(WR,{star:'3'}).progs");
+for(const x of comp){const d=direct.find(p=>p.k===x.k);assert.equal(x.n,d.n);assert.equal(x.ge,d.ge);assert.equal(x.d,d.d);assert.equal(x.v,d.v);assert.equal(x.first,d.rows.filter(r=>r[11]&&+r[12]===1).length);}
+assert.match(run('pcCompareResult(cspec,WR)'),/Florida State leads in total/);
+assert.match(run('pcCompareResult(cspec,[])'),/Not enough eligible data/);
+assert.match(run('pcCompareResult(cspec,[])'),/No matching records/);
+assert.match(run("askPosition({teams:['Florida','Florida State'],pos:'WR',star:'3'},WR)"),/#compare\/Florida\/Florida%20State\/WR\/3/);
+console.log('PASS program comparison routes, exact Finder cohorts, published grades, duplicates and missing data, Ask deep links');
 for(let i=0;i<10;i++)assert.equal(run("askConsume(new Date('2026-12-14T10:00:00Z'))"),true);
 assert.equal(run("askConsume(new Date('2026-12-14T11:00:00Z'))"),false);
 assert.equal(run("askUsage(new Date('2026-12-15T00:00:00Z')).used"),0);
@@ -254,6 +271,7 @@ console.log('PASS full position leaderboard and safe missing-report links');
  run(s.slice(s.indexOf('const searchNorm='),s.indexOf('function closeSearch()')));
  run(s.slice(s.indexOf('const EXP_MIN='),s.indexOf('const CL=')));
  run(s.slice(s.indexOf('const SMIN='),s.indexOf('function drawFinder(){')));
+ run(s.slice(s.indexOf('/* ---------- SIDE-BY-SIDE PROGRAM COMPARISONS ---------- */'),s.indexOf('const routes=')));
  run(s.slice(s.indexOf('/* Ask Vetted:'),s.indexOf('askInit();\naddEventListener')));
  run('askInit()');assert.equal(el('avtoggle').hidden,false);assert.equal(el('avpanel').hidden,true);
  el('avtoggle').onclick();assert.equal(el('avpanel').hidden,false);assert.equal(el('avquestion').focused,true);
