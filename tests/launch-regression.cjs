@@ -360,3 +360,5 @@ console.log('PASS full position leaderboard and safe missing-report links');
  console.log('PASS evidence-first raw records, geography denominators, same-state vs cross-state analogs, coordinator evidence and Cal alias');
  console.log('PASS 20 verified hires, 3 open jobs, 6 grades, 14 ungraded, 28 complete historical moves, 19 grade pairs, comparable stint evidence');
 })();
+
+require('./freshman-regression.cjs');
