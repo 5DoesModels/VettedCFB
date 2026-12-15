@@ -86,11 +86,24 @@ const server=http.createServer((req,res)=>{
   await p.getByRole('link',{name:'Compare program',exact:true}).click();await p.locator('.pc-compare-table').waitFor();
   assert.equal(await p.locator('#pc-a').inputValue(),'Texas A&M');
   console.log('PASS comparison navigation, published grades, position/star filtering, swap, duplicate guard, encoded shareable links and report links');
+  await visit(p,'#coaches','main h1');await p.getByRole('link',{name:'New hire report cards →',exact:true}).click();await p.locator('.hirecard').first().waitFor();
+  assert.equal(await p.locator('.hirecard').count(),20);assert.equal(await p.locator('.hireopen>div').count(),3);
+  await p.locator('#hirehistory').getByText('8 higher, 2 unchanged, 9 lower',{exact:false}).waitFor();
+  await p.locator('#hiregroup').selectOption('up');assert.equal(await p.locator('.hirecard').count(),3);
+  await p.locator('#hireq').fill('Baylor');assert.equal(await p.locator('.hirecard').count(),1);
+  assert.match(await p.locator('.hirecard').innerText(),/D\+ · 31.9\/100/);
+  await p.locator('.hirecard summary').click();assert.match(await p.locator('.hirecard details').innerText(),/Closest graded stints to UTSA/);
+  await p.locator('#hireq').fill('');await p.locator('#hiregroup').selectOption('all');
+  console.log('PASS new hire navigation, confirmed and open counts, historical cohort, search, filters and comparable evidence');
   await visit(p,'#playoff','.pcard2');
   await p.locator('#avtoggle').click();await p.locator('#avpanel').waitFor();assert.equal(await p.locator('#avquestion').evaluate(e=>e===document.activeElement),true);
   assert.ok((await p.locator('#avpanel').boundingBox()).width>=600,'larger desktop Ask Vetted panel');assert.ok((await p.locator('#avtoggle').boundingBox()).height>=56,'larger Ask button');
   await p.locator('#avquestion').fill('Who wins the 2026 playoff?');await p.locator('#avsubmit').click();assert.match(await p.locator('#avanswer').innerText(),/not current/);assert.match(await p.locator('#avusage').innerText(),/10 of 10/);
-  await p.locator('[data-av-example]').nth(1).click();await p.locator('#avsubmit').click();await p.locator('#avanswer').getByText('Florida State ranks higher', {exact:false}).waitFor();assert.match(await p.locator('#avusage').innerText(),/9 of 10/);assert.equal(await p.locator('#avanswer a[href="#compare/Florida/Florida%20State/WR/3"]').count(),1);
+  assert.equal(await p.locator('#avanswer a[href="#playoff"]').count(),1);
+  await p.locator('#avquestion').fill('How does a college football player’s hometown and high school program influence their development and chances of reaching the NFL?');await p.locator('#avsubmit').click();
+  assert.match(await p.locator('#avanswer').innerText(),/1.07×/);assert.match(await p.locator('#avanswer').innerText(),/1.03×/);assert.equal(await p.locator('#avanswer a[href="#stayhome"]').count(),1);assert.match(await p.locator('#avusage').innerText(),/9 of 10/);
+  await p.locator('#avquestion').fill('What percent of three-star recruits get drafted?');await p.locator('#avsubmit').click();assert.match(await p.locator('#avanswer').innerText(),/7.9%/);assert.match(await p.locator('#avusage').innerText(),/8 of 10/);
+  await p.locator('[data-av-example]').nth(1).click();await p.locator('#avsubmit').click();await p.locator('#avanswer').getByText('Florida State ranks higher', {exact:false}).waitFor();assert.match(await p.locator('#avusage').innerText(),/7 of 10/);assert.equal(await p.locator('#avanswer a[href="#compare/Florida/Florida%20State/WR/3"]').count(),1);
   await p.locator('#avanswer a[href="#find/WR/3"]').click();await p.waitForURL('**/#find/WR/3');await p.locator('#fp').waitFor();assert.equal(await p.locator('#fp').inputValue(),'WR');assert.equal(await p.locator('#fs').inputValue(),'3');assert.equal(await p.locator('#avpanel').isVisible(),false);
   await p.locator('#avtoggle').click();await p.locator('#avquestion').press('Escape');assert.equal(await p.locator('#avpanel').isVisible(),false);
   await p.evaluate(()=>localStorage.setItem('vetted-ask-v1',JSON.stringify({day:new Date().toISOString().slice(0,10),used:9})));
@@ -108,6 +121,9 @@ const server=http.createServer((req,res)=>{
   await mobileClose.click();assert.equal(await mobileNews.isVisible(),false);
   console.log('PASS mobile changelog bounds and sticky close');
 
+  await visit(m,'#hires','.hirecard');assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile hire cards overflow');
+  await m.locator('#hiregroup').selectOption('up');assert.equal(await m.locator('.hirecard').count(),3);
+  await m.locator('.hirecard summary').first().click();assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile hire evidence overflow');
   await visit(m,'#compare/LSU/Ohio%20State/WR/any','.pc-compare-table');
   assert.equal(await m.locator('#pc-pos').inputValue(),'WR');
   assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile comparison page overflow');
