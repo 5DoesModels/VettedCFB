@@ -2590,45 +2590,34 @@ function fivestars(){stLoad(()=>{const F=STD.five,T=STD.fivetot;const PN={QB:'Qu
 // PUBLIC CHANGELOG: newest first; group each release's changes into short, verified notes.
 // Keep detailed data provenance in coverage/methods, not in this list.
 const NEWS=[
- {date:'Dec. 15, 2026',iso:'2026-12-15',title:'Launch prep',changes:[
-  ['Data','Draft picks listed under a nickname are now matched to their recruiting records and shown with both names.'],
-  ['Improved','Link previews when you share Vetted, and a more compact Ask Vetted button on phones.'],
-  ['Fixed','Duplicate breadcrumb on Compare programs.']]},
- {date:'Dec. 14, 2026',iso:'2026-12-14',title:'Site polish & comparisons',changes:[
-  ['Added','Ask Vetted preview and quick team lookup.'],
-  ['Added','Side-by-side program comparisons.'],
-  ['Added','New coach hire report cards.'],
-  ['Improved','Coach hire reports with historical evidence, hire-fit grades and grade filters.'],
-  ['Improved','Ask Vetted research answers and page guidance.'],
-  ['Improved','Ask Vetted layout and readability.'],
-  ['Improved','Site navigation, team and player links, and roster filtering.'],
-  ['Improved','Playoff team navigation and roster coverage labels.'],
-  ['Fixed','Search, loading, display and navigation bugs.'],
-  ['Data','Clarified historical data dates and recruiting coverage.']
+ {date:'Dec. 14, 2026',iso:'2026-12-14',title:'Compare programs, Ask Vetted & new coach hires',changes:[
+  ['New','Compare programs: put any two schools side by side, overall or by position and star rating.'],
+  ['New','Ask Vetted: ask a question in plain English and get an answer from Vetted\'s data.'],
+  ['New','New hire report cards: every confirmed 2026–27 head coaching hire, with hire-fit grades.'],
+  ['New','Start with your favorite team, right on the home page.']
  ]},
- {date:'Dec. 11, 2026',iso:'2026-12-11',title:'Historical data update',changes:[
-  ['Data','Updated historical recruiting and NFL Draft records.'],
-  ['Fixed','Missing and incorrectly matched player records.'],
-  ['Updated','Grades, rankings and player lookup with corrected records.']
+ {date:'Dec. 11, 2026',iso:'2026-12-11',title:'Hundreds of missing draft picks added',changes:[
+  ['Research','765 drafted players missing from the recruiting data (walk-ons, prep, JUCO, small schools) are now found and counted.']
  ]},
- {date:'Dec. 10, 2026',iso:'2026-12-10',title:'Homepage & research improvements',changes:[
-  ['Added','Playoff breakdown and What\'s Hot.'],
-  ['Improved','Homepage, table sorting and research filters.'],
-  ['Data','Improved roster matching and data coverage reporting.'],
-  ['Changed','Light mode is now the default.']
+ {date:'Dec. 10, 2026',iso:'2026-12-10',title:'Playoff breakdown & What\'s hot',changes:[
+  ['Research','Playoff breakdown: how all 12 playoff rosters were built, compared with every field since 2014.'],
+  ['New','What\'s hot on the home page.'],
+  ['New','Sort any table by clicking a column header.'],
+  ['New','Find your team on the More team than talent chart, and filter Position switches by any position pair.']
  ]},
- {date:'Dec. 9, 2026',iso:'2026-12-09',title:'Design & grading update',changes:[
-  ['Added','New development, position-switch and recruiting studies.'],
-  ['Improved','Section tabs, report cards, charts and coach comparisons.'],
-  ['Updated','Coach grading methodology and provisional grades.']
+ {date:'Dec. 9, 2026',iso:'2026-12-09',title:'New look',changes:[
+  ['Design','A new site design: section tabs, menus that show every page, and redesigned report cards.'],
+  ['Research','Winning above talent: which coaches won more than their rosters\' talent predicted.'],
+  ['New','Provisional grades for newer head coaches.']
  ]},
- {date:'Dec. 3, 2026',iso:'2026-12-03',title:'Recruiting & transfer research',changes:[
-  ['Added','Data Coverage and transfer-to-draft research.'],
-  ['Improved','Recruiting Finder filters and Group of Five comparisons.']
+ {date:'Dec. 3, 2026',iso:'2026-12-03',title:'Data coverage & transfers',changes:[
+  ['Research','How complete is our data? Every gap in our records, shown openly.'],
+  ['Research','Transfer to draft: how portal transfers turned into draft picks.'],
+  ['New','Group of Five filter in Find a Program.']
  ]},
- {date:'Dec. 2, 2026',iso:'2026-12-02',title:'Navigation & roster center',changes:[
-  ['Added','2027 Roster Center and research library.'],
-  ['Improved','Site menus and shareable page links.']
+ {date:'Dec. 2, 2026',iso:'2026-12-02',title:'Roster Center & Research library',changes:[
+  ['New','2027 Roster Center.'],
+  ['New','Research library: every Vetted study in one place.']
  ]}
 ];
 const newsListHTML=()=>`<ol class="newsl">${NEWS.map(r=>`<li><time datetime="${esc(r.iso)}">${esc(r.date)}</time><div><h3>${esc(r.title)}</h3><ul class="news-changes">${r.changes.map(([kind,note])=>`<li><b>${esc(kind)}:</b> ${esc(note)}</li>`).join('')}</ul></div></li>`).join('')}</ol>`;

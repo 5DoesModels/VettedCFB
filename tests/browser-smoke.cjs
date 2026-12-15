@@ -41,8 +41,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(await newsDialog.evaluate(e=>e.scrollTop),0);
   const dates=await newsDialog.locator('.newsl>li>time').evaluateAll(es=>es.map(e=>e.dateTime));
   assert.ok(dates.length>=6);assert.deepEqual(dates,[...new Set(dates)].sort().reverse());
-  assert.match(await newsDialog.locator('.newsl>li').nth(1).innerText(),/Added: Ask Vetted preview/);
-  assert.match(await newsDialog.locator('.newsl>li').nth(1).innerText(),/Fixed: Search, loading/);
+  assert.match(await newsDialog.locator('.newsl>li').first().innerText(),/New: Compare programs/);
+  assert.match(await newsDialog.locator('.newsl>li').first().innerText(),/New: Ask Vetted/);
   assert.equal(await newsDialog.getByRole('button',{name:'Close',exact:true}).count(),1);
   await newsDialog.locator('#news-title').press('Tab');assert.equal(await newsDialog.getByRole('button',{name:'Close'}).evaluate(e=>document.activeElement===e),true);
   await newsDialog.getByRole('button',{name:'Close'}).press('Escape');assert.equal(await newsDialog.isVisible(),false);
