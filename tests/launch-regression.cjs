@@ -323,6 +323,28 @@ console.log('PASS full position leaderboard and safe missing-report links');
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Jason Eck'))"),/30.6% → 76.0%/);
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Glenn Schumann'))"),/37 NFL draft picks/);
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Cal'||h.school==='Cal'))"),/#p\/California/);
+ const fit=H.hires.filter(h=>h.fitGrade.status==='graded'),ungraded=H.hires.filter(h=>h.fitGrade.status==='ungraded');
+ assert0.equal(fit.length,8);assert0.equal(ungraded.length,12);
+ assert0.deepEqual(fit.map(h=>[h.coach,h.fitGrade.grade,h.fitGrade.coverage]),[['Brian Kelly','B',75],['Jake Dickert','B-',75],['Sonny Cumbie','C-',100],['Bobby Petrino','B',75],['Zach Kittley','B',75],['Lance Taylor','C',100],['Jason Eck','A+',75],['Jeff Traylor','A-',100]]);
+ const weights=H.fitMethod.weights;
+ for(const h of fit){
+   const g=h.fitGrade;
+   assert0.ok(g.games>=24&&g.parts.length>=3&&g.coverage>=75);
+   assert0.equal(g.parts.reduce((a,p)=>a+p.weight,0),g.coverage);
+   assert0.ok(g.parts.every(p=>weights[p.key]===p.weight&&p.score>=40&&p.score<=100&&(!p.n||p.n>=20)));
+   assert0.equal(Math.round(10*g.parts.reduce((a,p)=>a+p.score*p.weight,0)/g.coverage)/10,g.score);
+   assert0.equal(g.parts.some(p=>p.key==='geography'),h.evidence.footprint.kind==='coach');
+   assert0.ok(g.parts.every(p=>p.key==='geography'||Number.isFinite(p.percentile)));
+ }
+ const eck=fit.find(h=>h.coach==='Jason Eck').fitGrade;
+ assert0.ok(eck.missing.includes('geography')&&eck.parts.some(p=>p.key==='impact'&&Math.abs(p.value-45.4)<.1));
+ assert0.ok(eck.parts.some(p=>p.key==='recruiting'&&p.value===19));
+ assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Jason Eck'))"),/Provisional hire-fit grade A\+/);
+ assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Jason Eck'))"),/Not scored:<\/b> Individual recruiting geography/);
+ assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Glenn Schumann'))"),/Not graded/);
+ assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Glenn Schumann'))"),/Why no grade/);
+ assert0.ok(ungraded.every(h=>h.fitGrade.reason&&!h.fitGrade.grade));
+ console.log('PASS eight qualified hire-fit grades, 12 ungraded, weight math, source evidence, missing geography and separate career grade');
  console.log('PASS evidence-first raw records, geography denominators, same-state vs cross-state analogs, coordinator evidence and Cal alias');
  console.log('PASS 20 verified hires, 3 open jobs, 6 grades, 14 ungraded, 28 complete historical moves, 19 grade pairs, comparable stint evidence');
 })();
