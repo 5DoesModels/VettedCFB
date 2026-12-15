@@ -119,7 +119,9 @@ const server=http.createServer((req,res)=>{
   await p.locator('#fo-a').selectOption('Ohio State');await p.waitForURL('**/#freshmen/Ohio%20State/LSU/all/all/all');await p.locator('#fo-result[aria-busy="false"]').waitFor();
   assert.match(await p.locator('#fo-result').innerText(),/No audited data for selected period/);
   await p.locator('#fo-star').selectOption('3');await p.waitForURL('**/#freshmen/Ohio%20State/LSU/all/3/all');await p.locator('#fo-result[aria-busy="false"]').waitFor();
-  assert.match(await p.locator('#fo-result').innerText(),/No audited data matches/);
+  assert.match(await p.locator('#fo-result').innerText(),/No audited data for selected period/);
+  await visit(p,'#freshmen/LSU/Louisiana/all/3/2025','#fo-a');await p.locator('#fo-result[aria-busy="false"]').waitFor();
+  assert.match(await p.locator('#fo-result').innerText(),/44.4%/);assert.match(await p.locator('#fo-result').innerText(),/0 \/ 1/);
   console.log('PASS freshman opportunity school choices, pilot rates, swap, unavailable school and star filter');
   await visit(p,'#playoff','.pcard2');
   await p.locator('#avtoggle').click();await p.locator('#avpanel').waitFor();assert.equal(await p.locator('#avquestion').evaluate(e=>e===document.activeElement),true);
