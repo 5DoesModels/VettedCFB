@@ -49,6 +49,10 @@
           "facts": "74–13 as FCS head coach; 2025 FCS national title; four conference titles.",
           "source": "https://csurams.com/news/2026/12/13/rams-turn-to-vigen-to-lead-football-program"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -113,6 +117,53 @@
           "origin_home": 38,
           "overlap": 47.8
         }
+      },
+      "fitGrade": {
+        "status": "graded",
+        "grade": "B",
+        "score": 78.6,
+        "coverage": 75,
+        "scope": "Recorded FBS career",
+        "games": 276,
+        "parts": [
+          {
+            "key": "impact",
+            "label": "Winning above talent",
+            "value": 3.1,
+            "unit": "points",
+            "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
+            "benchmark": "Historical Power-peer FBS coaching careers through 2025",
+            "n": 172,
+            "percentile": 65.1,
+            "score": 79.07,
+            "weight": 35
+          },
+          {
+            "key": "geography",
+            "label": "Recruiting-state fit",
+            "value": 47.8,
+            "unit": "%",
+            "detail": "477 tracked coach signees vs 89 destination signees; descriptive distribution overlap.",
+            "benchmark": "Overlap mapped from 0–100% to 40–100 rubric points (not a percentile)",
+            "score": 68.68,
+            "weight": 25
+          },
+          {
+            "key": "winning",
+            "label": "FBS career win rate",
+            "value": 72.5,
+            "unit": "%",
+            "detail": "Career recorded FBS games through 2025, not an isolated current stint.",
+            "benchmark": "Historical Power-peer FBS coaching careers through 2025",
+            "n": 172,
+            "percentile": 90.1,
+            "score": 94.07,
+            "weight": 15
+          }
+        ],
+        "missing": [
+          "recruiting"
+        ]
       }
     },
     {
@@ -184,6 +235,53 @@
             1
           ]
         }
+      },
+      "fitGrade": {
+        "status": "graded",
+        "grade": "B-",
+        "score": 71.0,
+        "coverage": 75,
+        "scope": "Recorded FBS career",
+        "games": 56,
+        "parts": [
+          {
+            "key": "impact",
+            "label": "Winning above talent",
+            "value": 1.8,
+            "unit": "points",
+            "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
+            "benchmark": "Historical Power-peer FBS coaching careers through 2025",
+            "n": 172,
+            "percentile": 54.7,
+            "score": 72.79,
+            "weight": 35
+          },
+          {
+            "key": "geography",
+            "label": "Recruiting-state fit",
+            "value": 47.2,
+            "unit": "%",
+            "detail": "126 tracked coach signees vs 128 destination signees; descriptive distribution overlap.",
+            "benchmark": "Overlap mapped from 0–100% to 40–100 rubric points (not a percentile)",
+            "score": 68.32,
+            "weight": 25
+          },
+          {
+            "key": "winning",
+            "label": "FBS career win rate",
+            "value": 57.1,
+            "unit": "%",
+            "detail": "Career recorded FBS games through 2025, not an isolated current stint.",
+            "benchmark": "Historical Power-peer FBS coaching careers through 2025",
+            "n": 172,
+            "percentile": 52.0,
+            "score": 71.22,
+            "weight": 15
+          }
+        ],
+        "missing": [
+          "recruiting"
+        ]
       }
     },
     {
@@ -261,6 +359,63 @@
           "prior": 93,
           "lift": -11
         }
+      },
+      "fitGrade": {
+        "status": "graded",
+        "grade": "C-",
+        "score": 58.5,
+        "coverage": 100,
+        "scope": "Prior non-Power job",
+        "games": 62,
+        "parts": [
+          {
+            "key": "impact",
+            "label": "Program improvement",
+            "value": -6.2,
+            "unit": "pp",
+            "detail": "Tenure win rate minus the preceding three-season school win rate.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 50,
+            "percentile": 34.0,
+            "score": 60.4,
+            "weight": 35
+          },
+          {
+            "key": "recruiting",
+            "label": "Recruiting improvement",
+            "value": -11,
+            "unit": "ranks",
+            "detail": "Prior average national class rank minus rank under the coach; positive is better.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 47,
+            "percentile": 23.4,
+            "score": 54.04,
+            "weight": 25
+          },
+          {
+            "key": "geography",
+            "label": "Recruiting-state fit",
+            "value": 25.3,
+            "unit": "%",
+            "detail": "67 tracked coach signees vs 84 destination signees; descriptive distribution overlap.",
+            "benchmark": "Overlap mapped from 0–100% to 40–100 rubric points (not a percentile)",
+            "score": 55.18,
+            "weight": 25
+          },
+          {
+            "key": "winning",
+            "label": "Prior job win rate",
+            "value": 45.2,
+            "unit": "%",
+            "detail": "All recorded games in the prior FBS job; includes the Nov. 29 snapshot.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 51,
+            "percentile": 45.1,
+            "score": 67.06,
+            "weight": 15
+          }
+        ],
+        "missing": []
       }
     },
     {
@@ -330,6 +485,10 @@
           "facts": "2024 Miami offense: 43.9 points and 537.2 yards per game, both No. 1 nationally; Cam Ward went No. 1 in the 2025 NFL Draft.",
           "source": "https://fausports.com/news/2026/12/10/shannon-dawson-named-hagerty-family-head-football-coach"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -399,6 +558,10 @@
           "facts": "2026 North Texas went 8–5 and reached the American title game; former Sam Houston player and captain.",
           "source": "https://gobearkats.com/news/2026/12/10/sam-houston-state-university-names-matt-powledge-head-football-coach"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -468,6 +631,10 @@
           "facts": "Official bio credits 30 NFL draft picks, including five first-rounders, across his coaching career; 2021 USC interim head coach.",
           "source": "https://emueagles.com/news/2026/12/8/dont-williams-named-eastern-michigan-head-football-coach"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -532,6 +699,53 @@
           "origin_home": 22,
           "overlap": 19.5
         }
+      },
+      "fitGrade": {
+        "status": "graded",
+        "grade": "B",
+        "score": 75.7,
+        "coverage": 75,
+        "scope": "Recorded FBS career",
+        "games": 182,
+        "parts": [
+          {
+            "key": "impact",
+            "label": "Winning above talent",
+            "value": 4.9,
+            "unit": "points",
+            "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
+            "benchmark": "Historical Power-peer FBS coaching careers through 2025",
+            "n": 172,
+            "percentile": 81.4,
+            "score": 88.84,
+            "weight": 35
+          },
+          {
+            "key": "geography",
+            "label": "Recruiting-state fit",
+            "value": 19.5,
+            "unit": "%",
+            "detail": "259 tracked coach signees vs 101 destination signees; descriptive distribution overlap.",
+            "benchmark": "Overlap mapped from 0–100% to 40–100 rubric points (not a percentile)",
+            "score": 51.7,
+            "weight": 25
+          },
+          {
+            "key": "winning",
+            "label": "FBS career win rate",
+            "value": 65.4,
+            "unit": "%",
+            "detail": "Career recorded FBS games through 2025, not an isolated current stint.",
+            "benchmark": "Historical Power-peer FBS coaching careers through 2025",
+            "n": 172,
+            "percentile": 75.3,
+            "score": 85.17,
+            "weight": 15
+          }
+        ],
+        "missing": [
+          "recruiting"
+        ]
       }
     },
     {
@@ -609,6 +823,55 @@
           "prior": 95,
           "lift": -1.333
         }
+      },
+      "fitGrade": {
+        "status": "graded",
+        "grade": "B",
+        "score": 78.8,
+        "coverage": 75,
+        "scope": "Prior non-Power job",
+        "games": 24,
+        "parts": [
+          {
+            "key": "impact",
+            "label": "Program improvement",
+            "value": 17.6,
+            "unit": "pp",
+            "detail": "Tenure win rate minus the preceding three-season school win rate.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 50,
+            "percentile": 78.0,
+            "score": 86.8,
+            "weight": 35
+          },
+          {
+            "key": "recruiting",
+            "label": "Recruiting improvement",
+            "value": -1,
+            "unit": "ranks",
+            "detail": "Prior average national class rank minus rank under the coach; positive is better.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 47,
+            "percentile": 50.0,
+            "score": 70.0,
+            "weight": 25
+          },
+          {
+            "key": "winning",
+            "label": "Prior job win rate",
+            "value": 50.0,
+            "unit": "%",
+            "detail": "All recorded games in the prior FBS job; includes the Nov. 29 snapshot.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 51,
+            "percentile": 57.8,
+            "score": 74.71,
+            "weight": 15
+          }
+        ],
+        "missing": [
+          "geography"
+        ]
       }
     },
     {
@@ -678,6 +941,10 @@
           "facts": "68–39 at Weber State (FCS, 2014–22); Michigan 2026 regular-season defense allowed 295.4 yards and 19.8 points per game.",
           "source": "https://gobearcats.com/staff/jay-hill"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -728,6 +995,10 @@
           "facts": "114–57 across 14 seasons at FCS and Division II; 2017 Division II national championship at East Texas A&M.",
           "source": "https://astateredwolves.com/news/2026/12/3/a-state-names-carthel-head-football-coach?platform=mobile"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -848,6 +1119,63 @@
             }
           ]
         }
+      },
+      "fitGrade": {
+        "status": "graded",
+        "grade": "C",
+        "score": 63.8,
+        "coverage": 100,
+        "scope": "Prior non-Power job",
+        "games": 51,
+        "parts": [
+          {
+            "key": "impact",
+            "label": "Program improvement",
+            "value": 0.1,
+            "unit": "pp",
+            "detail": "Tenure win rate minus the preceding three-season school win rate.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 50,
+            "percentile": 48.0,
+            "score": 68.8,
+            "weight": 35
+          },
+          {
+            "key": "recruiting",
+            "label": "Recruiting improvement",
+            "value": -9,
+            "unit": "ranks",
+            "detail": "Prior average national class rank minus rank under the coach; positive is better.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 47,
+            "percentile": 28.7,
+            "score": 57.23,
+            "weight": 25
+          },
+          {
+            "key": "geography",
+            "label": "Recruiting-state fit",
+            "value": 21.7,
+            "unit": "%",
+            "detail": "58 tracked coach signees vs 110 destination signees; descriptive distribution overlap.",
+            "benchmark": "Overlap mapped from 0–100% to 40–100 rubric points (not a percentile)",
+            "score": 53.02,
+            "weight": 25
+          },
+          {
+            "key": "winning",
+            "label": "Prior job win rate",
+            "value": 54.9,
+            "unit": "%",
+            "detail": "All recorded games in the prior FBS job; includes the Nov. 29 snapshot.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 51,
+            "percentile": 68.6,
+            "score": 81.18,
+            "weight": 15
+          }
+        ],
+        "missing": []
       }
     },
     {
@@ -898,6 +1226,10 @@
           "facts": "48–22 across two Division II jobs; 34–2 in RMAC play at CSU Pueblo; previously coached at Western New Mexico.",
           "source": "https://nmstatesports.com/story.aspx?file_date=12%2F2%2F2026&filename=nm-state-names-philip-vigil-head-football-coach"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -1018,6 +1350,55 @@
             }
           ]
         }
+      },
+      "fitGrade": {
+        "status": "graded",
+        "grade": "A+",
+        "score": 96.2,
+        "coverage": 75,
+        "scope": "Prior non-Power job",
+        "games": 25,
+        "parts": [
+          {
+            "key": "impact",
+            "label": "Program improvement",
+            "value": 45.4,
+            "unit": "pp",
+            "detail": "Tenure win rate minus the preceding three-season school win rate.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 50,
+            "percentile": 98.0,
+            "score": 98.8,
+            "weight": 35
+          },
+          {
+            "key": "recruiting",
+            "label": "Recruiting improvement",
+            "value": 19,
+            "unit": "ranks",
+            "detail": "Prior average national class rank minus rank under the coach; positive is better.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 47,
+            "percentile": 85.1,
+            "score": 91.06,
+            "weight": 25
+          },
+          {
+            "key": "winning",
+            "label": "Prior job win rate",
+            "value": 76.0,
+            "unit": "%",
+            "detail": "All recorded games in the prior FBS job; includes the Nov. 29 snapshot.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 51,
+            "percentile": 98.0,
+            "score": 98.82,
+            "weight": 15
+          }
+        ],
+        "missing": [
+          "geography"
+        ]
       }
     },
     {
@@ -1068,6 +1449,10 @@
           "facts": "13 seasons as NFL head coach (Carolina and Washington); twice NFL Coach of the Year; Cal general manager since March 2025.",
           "source": "https://calbears.com/news/2026/11/30/cal-announces-football-leadership-changes"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -1118,6 +1503,10 @@
           "facts": "Four seasons at Lamar, with a higher win total each year; 10 wins and the 2026 Southland championship.",
           "source": "https://niuhuskies.com/sports/football/roster/coaches/pete-rossomando/2700"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -1168,6 +1557,10 @@
           "facts": "Northeast Ohio high school coaching roots; previously 39–18 at Chaminade-Madonna in Florida.",
           "source": "https://gozips.com/news/2026/11/30/championship-program-builder-tim-tyrrell-named-akron-football-head-coach"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -1276,6 +1669,63 @@
             }
           ]
         }
+      },
+      "fitGrade": {
+        "status": "graded",
+        "grade": "A-",
+        "score": 86.8,
+        "coverage": 100,
+        "scope": "Prior non-Power job",
+        "games": 91,
+        "parts": [
+          {
+            "key": "impact",
+            "label": "Program improvement",
+            "value": 32.1,
+            "unit": "pp",
+            "detail": "Tenure win rate minus the preceding three-season school win rate.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 50,
+            "percentile": 94.0,
+            "score": 96.4,
+            "weight": 35
+          },
+          {
+            "key": "recruiting",
+            "label": "Recruiting improvement",
+            "value": -5,
+            "unit": "ranks",
+            "detail": "Prior average national class rank minus rank under the coach; positive is better.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 47,
+            "percentile": 40.4,
+            "score": 64.26,
+            "weight": 25
+          },
+          {
+            "key": "geography",
+            "label": "Recruiting-state fit",
+            "value": 84.7,
+            "unit": "%",
+            "detail": "80 tracked coach signees vs 93 destination signees; descriptive distribution overlap.",
+            "benchmark": "Overlap mapped from 0–100% to 40–100 rubric points (not a percentile)",
+            "score": 90.82,
+            "weight": 25
+          },
+          {
+            "key": "winning",
+            "label": "Prior job win rate",
+            "value": 69.2,
+            "unit": "%",
+            "detail": "All recorded games in the prior FBS job; includes the Nov. 29 snapshot.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 51,
+            "percentile": 92.2,
+            "score": 95.29,
+            "weight": 15
+          }
+        ],
+        "missing": []
       }
     },
     {
@@ -1345,6 +1795,10 @@
           "facts": "Official hiring announcement credits 37 NFL draft picks (12 first-rounders) across his assistant coaching career; six national titles as a staff member.",
           "source": "https://seminoles.com/news/2026/11/23/football-glenn-schumann-named-florida-state-head-coach"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     },
     {
@@ -1395,6 +1849,10 @@
           "facts": "48–20 from 2021–26; four playoff appearances in six seasons; 17 seasons as an NFL player.",
           "source": "https://gopack.com/news/2026/11/13/rivers-named-head-coach-for-nc-state-football"
         }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
       }
     }
   ],
@@ -1420,5 +1878,19 @@
     "records": "site/portalwin.json, site/season.json",
     "G5": "site/rising.json",
     "recruiting": "site/an2.json"
+  },
+  "fitMethod": {
+    "version": 1,
+    "asof": "2026-11-29",
+    "weights": {
+      "impact": 35,
+      "recruiting": 25,
+      "geography": 25,
+      "winning": 15
+    },
+    "minimum_games": 24,
+    "min_reference": 20,
+    "minimum_coverage": 75,
+    "reference": "rising.json and data.json; see hire_fit_grades.py. Descriptive rubric, not backtested forecasts."
   }
 }
