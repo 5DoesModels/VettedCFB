@@ -10,7 +10,46 @@
       "source": "https://csurams.com/news/2026/12/13/rams-turn-to-vigen-to-lead-football-program",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "Colorado State",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            2,
+            10
+          ],
+          [
+            2026,
+            3,
+            9
+          ]
+        ],
+        "footprint": {
+          "state": "CO",
+          "dest_n": 102,
+          "dest_top": [
+            [
+              "CA",
+              36
+            ],
+            [
+              "TX",
+              15
+            ],
+            [
+              "CO",
+              9
+            ]
+          ],
+          "dest_home": 9
+        },
+        "experience": {
+          "role": "Montana State head coach (FCS)",
+          "facts": "74–13 as FCS head coach; 2025 FCS national title; four conference titles.",
+          "source": "https://csurams.com/news/2026/12/13/rams-turn-to-vigen-to-lead-football-program"
+        }
+      }
     },
     {
       "school": "Western Michigan",
@@ -21,7 +60,60 @@
       "source": "https://wmubroncos.com/news/2026/12/12/brian-kelly-named-western-michigan-head-football-coach.aspx",
       "prior": "LSU",
       "analog": "LSU",
-      "group": "return"
+      "group": "return",
+      "schoolKey": "Western Michigan",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            10,
+            4
+          ],
+          [
+            2026,
+            8,
+            4
+          ]
+        ],
+        "footprint": {
+          "state": "MI",
+          "dest_n": 89,
+          "dest_top": [
+            [
+              "MI",
+              26
+            ],
+            [
+              "IN",
+              16
+            ],
+            [
+              "IL",
+              15
+            ]
+          ],
+          "dest_home": 26,
+          "kind": "coach",
+          "label": "Brian Kelly",
+          "origin_n": 477,
+          "origin_top": [
+            [
+              "FL",
+              55
+            ],
+            [
+              "LA",
+              54
+            ],
+            [
+              "OH",
+              54
+            ]
+          ],
+          "origin_home": 38,
+          "overlap": 47.8
+        }
+      }
     },
     {
       "school": "Michigan",
@@ -32,7 +124,67 @@
       "source": "https://mgoblue.com/news/2026/12/11/a-new-chapter-in-michigan-football-jake-dickert-named-j-ira-and-nicki-harris-family-head-football-coach",
       "prior": "Wake Forest",
       "analog": "Washington State",
-      "group": "lateral"
+      "group": "lateral",
+      "schoolKey": "Michigan",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            9,
+            4
+          ],
+          [
+            2026,
+            6,
+            6
+          ]
+        ],
+        "footprint": {
+          "state": "MI",
+          "dest_n": 128,
+          "dest_top": [
+            [
+              "MI",
+              19
+            ],
+            [
+              "OH",
+              12
+            ],
+            [
+              "TX",
+              11
+            ]
+          ],
+          "dest_home": 19,
+          "kind": "coach",
+          "label": "Jake Dickert",
+          "origin_n": 126,
+          "origin_top": [
+            [
+              "WA",
+              26
+            ],
+            [
+              "CA",
+              22
+            ],
+            [
+              "TX",
+              9
+            ]
+          ],
+          "origin_home": 1,
+          "overlap": 47.2
+        },
+        "season": {
+          "s": "Wake Forest",
+          "r": [
+            11,
+            1
+          ]
+        }
+      }
     },
     {
       "school": "New Mexico",
@@ -43,7 +195,73 @@
       "source": "https://golobos.com/news/2026/12/11/louisiana-techs-sonny-cumbie-named-unms-35th-lobo-football-head-coach",
       "prior": "Louisiana Tech",
       "analog": "Louisiana Tech",
-      "group": "lateral"
+      "group": "lateral",
+      "schoolKey": "New Mexico",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            9,
+            4
+          ],
+          [
+            2026,
+            10,
+            2
+          ]
+        ],
+        "footprint": {
+          "state": "NM",
+          "dest_n": 84,
+          "dest_top": [
+            [
+              "CA",
+              18
+            ],
+            [
+              "TX",
+              18
+            ],
+            [
+              "NM",
+              14
+            ]
+          ],
+          "dest_home": 14,
+          "kind": "coach",
+          "label": "Sonny Cumbie",
+          "origin_n": 67,
+          "origin_top": [
+            [
+              "LA",
+              33
+            ],
+            [
+              "TX",
+              27
+            ],
+            [
+              "MS",
+              4
+            ]
+          ],
+          "origin_home": 0,
+          "overlap": 25.3
+        },
+        "recent": {
+          "school": "Louisiana Tech",
+          "w": 28,
+          "l": 34,
+          "rw": 22,
+          "rl": 16,
+          "wp": 0.579,
+          "turn": -0.063,
+          "before": 0.514,
+          "rank": 104,
+          "prior": 93,
+          "lift": -11
+        }
+      }
     },
     {
       "school": "Florida Atlantic",
@@ -54,7 +272,65 @@
       "source": "https://fausports.com/news/2026/12/10/shannon-dawson-named-hagerty-family-head-football-coach",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "Florida Atlantic",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            4,
+            8
+          ],
+          [
+            2026,
+            8,
+            4
+          ]
+        ],
+        "footprint": {
+          "state": "FL",
+          "dest_n": 76,
+          "dest_top": [
+            [
+              "FL",
+              62
+            ],
+            [
+              "GA",
+              7
+            ],
+            [
+              "OH",
+              2
+            ]
+          ],
+          "dest_home": 62,
+          "kind": "school",
+          "label": "Miami",
+          "origin_n": 118,
+          "origin_top": [
+            [
+              "FL",
+              65
+            ],
+            [
+              "GA",
+              11
+            ],
+            [
+              "AL",
+              5
+            ]
+          ],
+          "origin_home": 65,
+          "overlap": 68.2
+        },
+        "experience": {
+          "role": "Miami offensive coordinator",
+          "facts": "2024 Miami offense: 43.9 points and 537.2 yards per game, both No. 1 nationally; Cam Ward went No. 1 in the 2025 NFL Draft.",
+          "source": "https://fausports.com/news/2026/12/10/shannon-dawson-named-hagerty-family-head-football-coach"
+        }
+      }
     },
     {
       "school": "Sam Houston",
@@ -65,7 +341,65 @@
       "source": "https://gobearkats.com/news/2026/12/10/sam-houston-state-university-names-matt-powledge-head-football-coach",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "Sam Houston",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            2,
+            10
+          ],
+          [
+            2026,
+            1,
+            11
+          ]
+        ],
+        "footprint": {
+          "state": "TX",
+          "dest_n": 70,
+          "dest_top": [
+            [
+              "TX",
+              62
+            ],
+            [
+              "GA",
+              2
+            ],
+            [
+              "OK",
+              2
+            ]
+          ],
+          "dest_home": 62,
+          "kind": "school",
+          "label": "North Texas",
+          "origin_n": 75,
+          "origin_top": [
+            [
+              "TX",
+              67
+            ],
+            [
+              "OK",
+              3
+            ],
+            [
+              "AL",
+              1
+            ]
+          ],
+          "origin_home": 67,
+          "overlap": 92.8
+        },
+        "experience": {
+          "role": "North Texas defensive coordinator",
+          "facts": "2026 North Texas went 8–5 and reached the American title game; former Sam Houston player and captain.",
+          "source": "https://gobearkats.com/news/2026/12/10/sam-houston-state-university-names-matt-powledge-head-football-coach"
+        }
+      }
     },
     {
       "school": "Eastern Michigan",
@@ -76,7 +410,65 @@
       "source": "https://emueagles.com/news/2026/12/8/dont-williams-named-eastern-michigan-head-football-coach",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "Eastern Michigan",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            4,
+            8
+          ],
+          [
+            2026,
+            5,
+            7
+          ]
+        ],
+        "footprint": {
+          "state": "MI",
+          "dest_n": 94,
+          "dest_top": [
+            [
+              "MI",
+              20
+            ],
+            [
+              "FL",
+              14
+            ],
+            [
+              "GA",
+              12
+            ]
+          ],
+          "dest_home": 20,
+          "kind": "school",
+          "label": "Georgia",
+          "origin_n": 151,
+          "origin_top": [
+            [
+              "GA",
+              73
+            ],
+            [
+              "FL",
+              23
+            ],
+            [
+              "NC",
+              8
+            ]
+          ],
+          "origin_home": 1,
+          "overlap": 37.7
+        },
+        "experience": {
+          "role": "Georgia associate head coach / defensive backs",
+          "facts": "Official bio credits 30 NFL draft picks, including five first-rounders, across his coaching career; 2021 USC interim head coach.",
+          "source": "https://emueagles.com/news/2026/12/8/dont-williams-named-eastern-michigan-head-football-coach"
+        }
+      }
     },
     {
       "school": "UTEP",
@@ -87,7 +479,60 @@
       "source": "https://utepminers.com/news/2026/12/8/utep-names-bobby-petrino-head-football-coach.aspx",
       "prior": null,
       "analog": null,
-      "group": "return"
+      "group": "return",
+      "schoolKey": "UTEP",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            2,
+            10
+          ],
+          [
+            2026,
+            1,
+            11
+          ]
+        ],
+        "footprint": {
+          "state": "TX",
+          "dest_n": 101,
+          "dest_top": [
+            [
+              "TX",
+              82
+            ],
+            [
+              "AZ",
+              4
+            ],
+            [
+              "CA",
+              4
+            ]
+          ],
+          "dest_home": 82,
+          "kind": "coach",
+          "label": "Bobby Petrino",
+          "origin_n": 259,
+          "origin_top": [
+            [
+              "FL",
+              46
+            ],
+            [
+              "KY",
+              37
+            ],
+            [
+              "GA",
+              34
+            ]
+          ],
+          "origin_home": 22,
+          "overlap": 19.5
+        }
+      }
     },
     {
       "school": "UTSA",
@@ -96,9 +541,75 @@
       "date": "2026-12-06",
       "move": "Non-Power → non-Power",
       "source": "https://goutsa.com/news/2026/12/06/utsa-athletics-hires-zach-kittley-to-lead-football-program",
-      "prior": null,
+      "prior": "Florida Atlantic",
       "analog": null,
-      "group": "lateral"
+      "group": "lateral",
+      "schoolKey": "UTSA",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            7,
+            6
+          ],
+          [
+            2026,
+            10,
+            2
+          ]
+        ],
+        "footprint": {
+          "state": "TX",
+          "dest_n": 66,
+          "dest_top": [
+            [
+              "TX",
+              54
+            ],
+            [
+              "FL",
+              5
+            ],
+            [
+              "LA",
+              2
+            ]
+          ],
+          "dest_home": 54,
+          "kind": "school",
+          "label": "Florida Atlantic",
+          "origin_n": 76,
+          "origin_top": [
+            [
+              "FL",
+              62
+            ],
+            [
+              "GA",
+              7
+            ],
+            [
+              "OH",
+              2
+            ]
+          ],
+          "origin_home": 2,
+          "overlap": 10.2
+        },
+        "recent": {
+          "school": "Florida Atlantic",
+          "w": 12,
+          "l": 12,
+          "rw": 12,
+          "rl": 12,
+          "wp": 0.5,
+          "turn": 0.176,
+          "before": 0.324,
+          "rank": 96,
+          "prior": 95,
+          "lift": -1.333
+        }
+      }
     },
     {
       "school": "Cincinnati",
@@ -109,7 +620,65 @@
       "source": "https://gobearcats.com/news/2026/12/03/cincinnati-names-jay-hill-as-head-football-coach",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "Cincinnati",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            7,
+            6
+          ],
+          [
+            2026,
+            6,
+            6
+          ]
+        ],
+        "footprint": {
+          "state": "OH",
+          "dest_n": 100,
+          "dest_top": [
+            [
+              "OH",
+              35
+            ],
+            [
+              "GA",
+              18
+            ],
+            [
+              "AL",
+              7
+            ]
+          ],
+          "dest_home": 35,
+          "kind": "school",
+          "label": "Michigan",
+          "origin_n": 128,
+          "origin_top": [
+            [
+              "MI",
+              19
+            ],
+            [
+              "OH",
+              12
+            ],
+            [
+              "TX",
+              11
+            ]
+          ],
+          "origin_home": 12,
+          "overlap": 47.2
+        },
+        "experience": {
+          "role": "Michigan defensive coordinator; former Weber State head coach",
+          "facts": "68–39 at Weber State (FCS, 2014–22); Michigan 2026 regular-season defense allowed 295.4 yards and 19.8 points per game.",
+          "source": "https://gobearcats.com/staff/jay-hill"
+        }
+      }
     },
     {
       "school": "Arkansas State",
@@ -120,7 +689,46 @@
       "source": "https://astateredwolves.com/news/2026/12/3/a-state-names-carthel-head-football-coach?platform=mobile",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "Arkansas State",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            7,
+            6
+          ],
+          [
+            2026,
+            5,
+            7
+          ]
+        ],
+        "footprint": {
+          "state": "AR",
+          "dest_n": 113,
+          "dest_top": [
+            [
+              "TX",
+              20
+            ],
+            [
+              "FL",
+              18
+            ],
+            [
+              "TN",
+              14
+            ]
+          ],
+          "dest_home": 10
+        },
+        "experience": {
+          "role": "Stephen F. Austin head coach (FCS)",
+          "facts": "114–57 across 14 seasons at FCS and Division II; 2017 Division II national championship at East Texas A&M.",
+          "source": "https://astateredwolves.com/news/2026/12/3/a-state-names-carthel-head-football-coach?platform=mobile"
+        }
+      }
     },
     {
       "school": "Maryland",
@@ -131,7 +739,116 @@
       "source": "https://umterps.com/news/2026/12/2/maryland-names-lance-taylor-head-football-coach",
       "prior": "Western Michigan",
       "analog": "Western Michigan",
-      "group": "up"
+      "group": "up",
+      "schoolKey": "Maryland",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            4,
+            8
+          ],
+          [
+            2026,
+            4,
+            8
+          ]
+        ],
+        "footprint": {
+          "state": "MD",
+          "dest_n": 110,
+          "dest_top": [
+            [
+              "MD",
+              48
+            ],
+            [
+              "FL",
+              15
+            ],
+            [
+              "VA",
+              12
+            ]
+          ],
+          "dest_home": 48,
+          "kind": "coach",
+          "label": "Lance Taylor",
+          "origin_n": 58,
+          "origin_top": [
+            [
+              "MI",
+              17
+            ],
+            [
+              "IN",
+              10
+            ],
+            [
+              "FL",
+              8
+            ]
+          ],
+          "origin_home": 0,
+          "overlap": 21.7
+        },
+        "recent": {
+          "school": "Western Michigan",
+          "w": 28,
+          "l": 23,
+          "rw": 24,
+          "rl": 15,
+          "wp": 0.615,
+          "turn": 0.001,
+          "before": 0.548,
+          "rank": 105,
+          "prior": 96,
+          "lift": -9.2
+        },
+        "comparables": {
+          "same_state": false,
+          "pool": 26,
+          "baseline": 33.3,
+          "matches": [
+            {
+              "coach": "Jeff Brohm",
+              "old": "Western Kentucky",
+              "new": "Purdue",
+              "year": 2017,
+              "before": 33.3,
+              "results": [
+                53.8,
+                46.2,
+                33.3
+              ]
+            },
+            {
+              "coach": "Bronco Mendenhall",
+              "old": "BYU",
+              "new": "Virginia",
+              "year": 2016,
+              "before": 37.5,
+              "results": [
+                16.7,
+                46.2,
+                61.5
+              ]
+            },
+            {
+              "coach": "Dino Babers",
+              "old": "Bowling Green",
+              "new": "Syracuse",
+              "year": 2016,
+              "before": 29.2,
+              "results": [
+                33.3,
+                33.3,
+                76.9
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "school": "New Mexico State",
@@ -142,7 +859,46 @@
       "source": "https://nmstatesports.com/story.aspx?file_date=12%2F2%2F2026&filename=nm-state-names-philip-vigil-head-football-coach",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "New Mexico State",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            4,
+            8
+          ],
+          [
+            2026,
+            3,
+            9
+          ]
+        ],
+        "footprint": {
+          "state": "NM",
+          "dest_n": 69,
+          "dest_top": [
+            [
+              "TX",
+              21
+            ],
+            [
+              "CA",
+              14
+            ],
+            [
+              "AZ",
+              6
+            ]
+          ],
+          "dest_home": 2
+        },
+        "experience": {
+          "role": "CSU Pueblo head coach (Division II)",
+          "facts": "48–22 across two Division II jobs; 34–2 in RMAC play at CSU Pueblo; previously coached at Western New Mexico.",
+          "source": "https://nmstatesports.com/story.aspx?file_date=12%2F2%2F2026&filename=nm-state-names-philip-vigil-head-football-coach"
+        }
+      }
     },
     {
       "school": "TCU",
@@ -151,9 +907,118 @@
       "date": "2026-12-01",
       "move": "Non-Power → Power",
       "source": "https://gofrogs.com/news/2026/12/1/jason-eck-named-tcus-head-football-coach",
-      "prior": null,
+      "prior": "New Mexico",
       "analog": null,
-      "group": "up"
+      "group": "up",
+      "schoolKey": "TCU",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            9,
+            4
+          ],
+          [
+            2026,
+            5,
+            7
+          ]
+        ],
+        "footprint": {
+          "state": "TX",
+          "dest_n": 104,
+          "dest_top": [
+            [
+              "TX",
+              90
+            ],
+            [
+              "LA",
+              6
+            ],
+            [
+              "CA",
+              3
+            ]
+          ],
+          "dest_home": 90,
+          "kind": "school",
+          "label": "New Mexico",
+          "origin_n": 84,
+          "origin_top": [
+            [
+              "CA",
+              18
+            ],
+            [
+              "TX",
+              18
+            ],
+            [
+              "NM",
+              14
+            ]
+          ],
+          "origin_home": 18,
+          "overlap": 26.5
+        },
+        "recent": {
+          "school": "New Mexico",
+          "w": 19,
+          "l": 6,
+          "rw": 19,
+          "rl": 6,
+          "wp": 0.76,
+          "turn": 0.454,
+          "before": 0.306,
+          "rank": 124,
+          "prior": 143,
+          "lift": 19
+        },
+        "comparables": {
+          "same_state": false,
+          "pool": 26,
+          "baseline": 55.4,
+          "matches": [
+            {
+              "coach": "Eli Drinkwitz",
+              "old": "App State",
+              "new": "Missouri",
+              "year": 2020,
+              "before": 55.8,
+              "results": [
+                50.0,
+                46.2,
+                46.2
+              ]
+            },
+            {
+              "coach": "Billy Napier",
+              "old": "Louisiana",
+              "new": "Florida",
+              "year": 2022,
+              "before": 56.1,
+              "results": [
+                46.2,
+                41.7,
+                61.5
+              ]
+            },
+            {
+              "coach": "Justin Fuente",
+              "old": "Memphis",
+              "new": "Virginia Tech",
+              "year": 2016,
+              "before": 53.8,
+              "results": [
+                71.4,
+                69.2,
+                46.2
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "school": "Cal",
@@ -164,7 +1029,46 @@
       "source": "https://calbears.com/news/2026/11/30/cal-announces-football-leadership-changes",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "California",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            7,
+            6
+          ],
+          [
+            2026,
+            4,
+            8
+          ]
+        ],
+        "footprint": {
+          "state": "CA",
+          "dest_n": 88,
+          "dest_top": [
+            [
+              "CA",
+              47
+            ],
+            [
+              "TX",
+              12
+            ],
+            [
+              "HI",
+              6
+            ]
+          ],
+          "dest_home": 47
+        },
+        "experience": {
+          "role": "Cal general manager; former NFL head coach",
+          "facts": "13 seasons as NFL head coach (Carolina and Washington); twice NFL Coach of the Year; Cal general manager since March 2025.",
+          "source": "https://calbears.com/news/2026/11/30/cal-announces-football-leadership-changes"
+        }
+      }
     },
     {
       "school": "Northern Illinois",
@@ -175,7 +1079,46 @@
       "source": "https://niuhuskies.com/story.aspx?file_date=11%2F30%2F2026&filename=pete-rossomando-named-niu-football-head-coach",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "Northern Illinois",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            3,
+            9
+          ],
+          [
+            2026,
+            1,
+            11
+          ]
+        ],
+        "footprint": {
+          "state": "IL",
+          "dest_n": 131,
+          "dest_top": [
+            [
+              "IL",
+              37
+            ],
+            [
+              "GA",
+              16
+            ],
+            [
+              "IN",
+              13
+            ]
+          ],
+          "dest_home": 37
+        },
+        "experience": {
+          "role": "Lamar head coach (FCS)",
+          "facts": "Four seasons at Lamar, with a higher win total each year; 10 wins and the 2026 Southland championship.",
+          "source": "https://niuhuskies.com/sports/football/roster/coaches/pete-rossomando/2700"
+        }
+      }
     },
     {
       "school": "Akron",
@@ -186,7 +1129,46 @@
       "source": "https://gozips.com/news/2026/11/30/championship-program-builder-tim-tyrrell-named-akron-football-head-coach",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "Akron",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            5,
+            7
+          ],
+          [
+            2026,
+            2,
+            10
+          ]
+        ],
+        "footprint": {
+          "state": "OH",
+          "dest_n": 64,
+          "dest_top": [
+            [
+              "OH",
+              19
+            ],
+            [
+              "FL",
+              10
+            ],
+            [
+              "PA",
+              5
+            ]
+          ],
+          "dest_home": 19
+        },
+        "experience": {
+          "role": "Archbishop Hoban high school head coach",
+          "facts": "Northeast Ohio high school coaching roots; previously 39–18 at Chaminade-Madonna in Florida.",
+          "source": "https://gozips.com/news/2026/11/30/championship-program-builder-tim-tyrrell-named-akron-football-head-coach"
+        }
+      }
     },
     {
       "school": "Baylor",
@@ -197,7 +1179,104 @@
       "source": "https://baylorbears.com/news/2026/11/29/jeff-traylor-named-baylor-football-head-coach",
       "prior": "UTSA",
       "analog": "UTSA",
-      "group": "up"
+      "group": "up",
+      "schoolKey": "Baylor",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            5,
+            7
+          ],
+          [
+            2026,
+            6,
+            6
+          ]
+        ],
+        "footprint": {
+          "state": "TX",
+          "dest_n": 93,
+          "dest_top": [
+            [
+              "TX",
+              70
+            ],
+            [
+              "MS",
+              4
+            ],
+            [
+              "CA",
+              3
+            ]
+          ],
+          "dest_home": 70,
+          "kind": "coach",
+          "label": "Jeff Traylor",
+          "origin_n": 80,
+          "origin_top": [
+            [
+              "TX",
+              68
+            ],
+            [
+              "FL",
+              5
+            ],
+            [
+              "LA",
+              2
+            ]
+          ],
+          "origin_home": 68,
+          "overlap": 84.7
+        },
+        "recent": {
+          "school": "UTSA",
+          "w": 63,
+          "l": 28,
+          "rw": 24,
+          "rl": 14,
+          "wp": 0.632,
+          "turn": 0.321,
+          "before": 0.371,
+          "rank": 90,
+          "prior": 85,
+          "lift": -5.167
+        },
+        "comparables": {
+          "same_state": true,
+          "pool": 2,
+          "baseline": 45.8,
+          "matches": [
+            {
+              "coach": "Sonny Dykes",
+              "old": "SMU",
+              "new": "TCU",
+              "year": 2022,
+              "before": 48.8,
+              "results": [
+                86.7,
+                41.7,
+                69.2
+              ]
+            },
+            {
+              "coach": "Tom Herman",
+              "old": "Houston",
+              "new": "Texas",
+              "year": 2017,
+              "before": 41.7,
+              "results": [
+                53.8,
+                71.4,
+                61.5
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "school": "Florida State",
@@ -208,7 +1287,65 @@
       "source": "https://seminoles.com/news/2026/11/23/football-glenn-schumann-named-florida-state-head-coach",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "Florida State",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            5,
+            7
+          ],
+          [
+            2026,
+            5,
+            7
+          ]
+        ],
+        "footprint": {
+          "state": "FL",
+          "dest_n": 113,
+          "dest_top": [
+            [
+              "FL",
+              64
+            ],
+            [
+              "GA",
+              24
+            ],
+            [
+              "SC",
+              4
+            ]
+          ],
+          "dest_home": 64,
+          "kind": "school",
+          "label": "Georgia",
+          "origin_n": 151,
+          "origin_top": [
+            [
+              "GA",
+              73
+            ],
+            [
+              "FL",
+              23
+            ],
+            [
+              "NC",
+              8
+            ]
+          ],
+          "origin_home": 23,
+          "overlap": 49.3
+        },
+        "experience": {
+          "role": "Georgia defensive coordinator",
+          "facts": "Official hiring announcement credits 37 NFL draft picks (12 first-rounders) across his assistant coaching career; six national titles as a staff member.",
+          "source": "https://seminoles.com/news/2026/11/23/football-glenn-schumann-named-florida-state-head-coach"
+        }
+      }
     },
     {
       "school": "NC State",
@@ -219,7 +1356,46 @@
       "source": "https://gopack.com/news/2026/11/13/rivers-named-head-coach-for-nc-state-football",
       "prior": null,
       "analog": null,
-      "group": "other"
+      "group": "other",
+      "schoolKey": "NC State",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            8,
+            5
+          ],
+          [
+            2026,
+            5,
+            7
+          ]
+        ],
+        "footprint": {
+          "state": "NC",
+          "dest_n": 99,
+          "dest_top": [
+            [
+              "NC",
+              34
+            ],
+            [
+              "FL",
+              17
+            ],
+            [
+              "GA",
+              15
+            ]
+          ],
+          "dest_home": 34
+        },
+        "experience": {
+          "role": "St. Michael Catholic High School head coach",
+          "facts": "48–20 from 2021–26; four playoff appearances in six seasons; 17 seasons as an NFL player.",
+          "source": "https://gopack.com/news/2026/11/13/rivers-named-head-coach-for-nc-state-football"
+        }
+      }
     }
   ],
   "open": [
@@ -238,5 +1414,11 @@
       "interim": null,
       "source": "https://ulmwarhawks.com/news/2026/12/7/ulm-football-announces-program-update.aspx"
     }
-  ]
+  ],
+  "evidence_asof": "2026-11-29",
+  "evidence_sources": {
+    "records": "site/portalwin.json, site/season.json",
+    "G5": "site/rising.json",
+    "recruiting": "site/an2.json"
+  }
 }
