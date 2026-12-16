@@ -1,6 +1,11 @@
 # Vetted CFB model v2: classes 2008-2026, expected-to-date for young classes, transfer portal links.
 import json, collections, re, unicodedata
-R=json.load(open('data/recruits.json')); D=json.load(open('data/draft.json')); L={int(k):v for k,v in json.load(open('data/links.json')).items()}
+R=json.load(open('data/recruits.json')); D=json.load(open('data/draft.json')); 
+# hand-checked draft-source fixes (nflverse / Pro Football Reference): college he was actually drafted from
+for _d in D:
+    if (_d['year'],_d['overall'])==(2013,186) and _d['name']=='Justin Brown': _d['collegeTeam']='Oklahoma'
+    if (_d['year'],_d['overall'])==(2007,91) and _d['name']=='Mario Henderson': _d['position']='Offensive Tackle'
+L={int(k):v for k,v in json.load(open('data/links.json')).items()}
 PO=json.load(open('data/portal.json')); LAST=max(d['year'] for d in D)  # last draft in the data (2026)
 for i,r in enumerate(R): r['i']=i
 POS={'PRO':'QB','DUAL':'QB','QB':'QB','RB':'RB','APB':'RB','FB':'RB','WR':'WR','TE':'TE','OT':'OL','OG':'OL','OC':'OL','IOL':'OL','DT':'DL','DL':'DL','SDE':'EDGE','WDE':'EDGE','EDGE':'EDGE',
@@ -245,6 +250,15 @@ if _os1.environ.get('WALKON','0')!='0':
     drafted={v:D[k] for k,v in L.items()}
     print('WALKON',dict(WO)); json.dump(WOX,open('data/walkon_picks.json','w'))
 pool=[r for r in R if 2002<=r['year']<=LAST and r['committedTo'] and r['recruitType'] in ('HighSchool','JUCO','PrepSchool') and (r['name'],r['year'],r['committedTo']) not in SA]
+# hand-verified recruit positions where the recruiting feed is wrong (final launch audit Dec. 16, 2026; each with a source in
+# data/pos_overrides.json, e.g. A'Shawn Robinson 2013: 5-star DT, feed says OT)
+import os as _os2
+if _os2.path.exists('data/pos_overrides.json'):
+    _PO={(o['name'],o['cls'],o['school']):o['pos'] for o in json.load(open('data/pos_overrides.json'))}; _pon=0
+    for r in pool:
+        k=(r['name'],r['year'],r['committedTo'])
+        if k in _PO and r['position']!=_PO[k]: r['position']=_PO[k]; _pon+=1
+    print('position overrides',_pon,'of',len(_PO))
 print('set aside',sum(1 for r in R if (r['name'],r['year'],r['committedTo']) in SA))
 # v1.73 (launch bug audit Dec. 16): one player, two recruit records. Collapse twins before scoring so a school is never
 # charged a "bust" for the same man it got a draft pick from (Leonard Floyd HS 2012 + Prep 2013; Owa/Owamagbe Odighizuwa).
@@ -447,7 +461,7 @@ if _os.environ.get('ROSTERMOVES','1')!='0':
         r['mv']=out
     print('roster moves',dict(RMV),'players changed',len(RMX))
     json.dump(RMX,open('data/roster_moves_changed.json','w'))
-json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|({'wo':r['wo']} if r.get('wo') else {})|({'lk':1} if r.get('lk') else {})|{'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open(_osT.environ.get('POOLOUT','data/pool2.json'),'w'))
+json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|({'wo':r['wo']} if r.get('wo') else {})|({'lk':1} if r.get('lk') else {})|{'dpos':r['d'].get('position') if r['d'] else None,'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open(_osT.environ.get('POOLOUT','data/pool2.json'),'w'))
 print('pool',len(pool),'by class',sorted(collections.Counter(r['year'] for r in pool).items())[:3],'...')
 for y in (2002,2005,2008,2018,2020,2021,2022,2023,2024,2025,2026):
     g=[r for r in pool if r['year']==y]; print(y,len(g),'drafted',sum(1 for r in g if r['d']),'pts',sum(r['pts'] for r in g),'exp-to-date',round(sum(r['exp'] for r in g)))

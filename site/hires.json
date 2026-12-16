@@ -121,7 +121,7 @@
       "fitGrade": {
         "status": "graded",
         "grade": "B",
-        "score": 78.1,
+        "score": 78.0,
         "coverage": 75,
         "scope": "Recorded FBS career",
         "games": 276,
@@ -134,8 +134,8 @@
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
             "n": 170,
-            "percentile": 63.5,
-            "score": 78.12,
+            "percentile": 62.9,
+            "score": 77.76,
             "weight": 35
           },
           {

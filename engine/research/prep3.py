@@ -89,12 +89,23 @@ COV={y:min(1.0,round(_cnt[y]/len(FBS)/24,2)) for y in _cnt}   # share of a typic
 def wn(rs,f=lambda r:True): return round(sum(r.get('_w',1) for r in rs if f(r)),1)
 def agg(rs):
     return [round(wn(rs)),round(wn(rs,lambda r:r['draftYear'])),round(wn(rs,lambda r:r['tier'] in('First round','Top 10 pick'))),round(sum(r['pts'] for r in rs),1),round(sum(r['exp'] for r in rs),1)]
+def _stars(rs):
+    # star-level counts are shares of players (transfers split by playing time); round them so they add up to the
+    # program's rounded total (final launch audit Dec. 16: LSU showed 406 by stars vs 405 overall)
+    out={s:agg([r for r in rs if (r['stars'] or 0)==s]) for s in (0,2,3,4,5)}
+    fs=[lambda r:True,lambda r:r['draftYear'],lambda r:r['tier'] in('First round','Top 10 pick')]
+    for j,f in enumerate(fs):
+        raw={s:sum(r.get('_w',1) for r in rs if (r['stars'] or 0)==s and f(r)) for s in out}
+        tot=round(round(sum(raw.values()),1)); base={s:int(v) for s,v in raw.items()}
+        for s in sorted(raw,key=lambda s:-(raw[s]-int(raw[s])))[:max(0,tot-sum(base.values()))]: base[s]+=1
+        for s in out: out[s][j]=base[s]
+    return out
 def path(r):
     return [[m[0],m[1]] for m in r['mv']]
 def tag(r):
     r=r.get('_o',r); sh=shares(r)
     return dict(sh=[[k,round(100*w)] for k,w in sh.items()] if sh else None,n=r['name'],y=r['year'],s=r['stars'] or 0,rt=round(r['rating'] or 0,4),g=r['pg'],h=(r['city'] or '')+(', ' if r['city'] else '')+(r['stateProvince'] or ''),
-      sg=r['committedTo'],dt=r['draftTeam'],dy=r['draftYear'],o=r['overall'],t=r['tier'],pts=r['pts'],e=None if r['exp'] is None else round(r['exp'],1),pae=None if r['pae'] is None else round(r['pae'],1),jc=r['recruitType']!='HighSchool',mv=path(r))
+      sg=r['committedTo'],dt=r['draftTeam'],dy=r['draftYear'],o=r['overall'],t=r['tier'],pts=r['pts'],e=None if r['exp'] is None else round(r['exp'],1),pae=None if r['pae'] is None else round(r['pae'],1),jc=r['recruitType']!='HighSchool',mv=path(r),np=r.get('dpos'))
 tags={}
 def addtag(r): tags[r['i']]=tag(r); return r['i']
 G=['QB','RB','WR','TE','OL','DL','EDGE','LB','DB']
@@ -119,7 +130,7 @@ for k,rs in byp.items():
     best=[addtag(r) for r in sorted(dr,key=lambda r:-r['pae'])[:8]]
     miss=[addtag(r) for r in sorted([r for r in full if not r['draftYear']],key=lambda r:r['pae'])[:4]]
     portalDrafted=[addtag(r) for r in sorted([r for r in dr if r['mv'] and r['mv'][-1][1]==k],key=lambda r:-r['pts'])[:6]]
-    progs.append(dict(name=k,cur=CUR.get(k),a=agg(rs),full=agg(full),ip=agg(ip),stars={s:agg([r for r in rs if (r['stars'] or 0)==s]) for s in (0,2,3,4,5)},
+    progs.append(dict(name=k,cur=CUR.get(k),a=agg(rs),full=agg(full),ip=agg(ip),stars=_stars(rs),
       pos={g:agg([r for r in rs if r['pg']==g]) for g in G},coaches=cos,best=best,miss=miss,pin=pstats(pin[k]),pout=pstats(pout[k]),pdr=portalDrafted,
       pdrn=sum(1 for r in dr if r['mv'] and r['mv'][-1][1]==k)))
 NCL=len(range(2002,2024))
@@ -176,6 +187,7 @@ for c in coaches:
     car=sorted([s for s in CAREER.get(c['name'],[]) if (s['games'] or 0)>=1],key=lambda s:s['year'])
     _cr=[s for s in car if HC.get((s['school'],s['year']))==c['name']] or car   # v1.47 B5: skip interim-only seasons (Bob Stoops, 2021 bowl)
     c['last']=[_cr[-1]['school'],_cr[-1]['year']] if _cr else None
+    c['lastint']=[car[-1]['school'],car[-1]['year']] if car and _cr and car[-1]['year']>_cr[-1]['year'] else None   # later interim-only stint (Robb Akey, Oregon State 2025)
     r=[s for s in car if 2023<=s['year']<=2025]
     c['rf']=[sum(s['wins'] for s in r),sum(s['losses'] for s in r),[[s['year'],s['wins'],s['losses'],s['school']] for s in r]] if r else None
 # leaderboards: program x position x stars (graded classes)
