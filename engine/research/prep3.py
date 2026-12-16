@@ -609,7 +609,7 @@ for c in coaches:
 # v1.37 (JC, Nov. 22): grade at each school (program cards). Same blend as the overall grade (development 40, winning 25,
 # recruiting 15, recruits above the school's norm 10; developing transfers isn't split by school), using only his seasons
 # at that school, compared with every head coach stint since 2002. His career grade is unchanged.
-STW={'dev':.45,'win':.25,'rec':.05,'lift':.15}; STINT=[]
+STW={'dev':.45,'win':.25,'rec':.075,'lift':.15}; STINT=[]   # v3 Dec. 16: recruiting 7.5%, same as the overall grade
 for c in coaches:
     for s_ in c['st']:
         sch=s_[0]; a=next((x for x in c['sch'] if x[0]==sch),None)
@@ -624,7 +624,7 @@ for x in STINT:
     for k,w in STW.items():
         p=pctile(_sv[k],x[k])
         if p is not None: parts[k]=[letter(p),round(p),round(x[k],3)]; ps+=p*w; ws+=w
-    x['c'].setdefault('stg',{})[x['sch']]=[letter(ps/ws),round(ps/ws),parts] if ws>=.45 else [None,None,parts]
+    x['c'].setdefault('stg',{})[x['sch']]=[letter(ps/ws),round(ps/ws),parts] if ws>=.45 and 'dev' in parts else [None,None,parts]   # a school grade needs his development there (as before Dec. 16)
 print('STINT grades',len(STINT),sum(1 for x in STINT if x['c']['stg'][x['sch']][0]))
 # programs: development grade from per-year score
 for p in progs: p['dpe']=round(dpe(p['name'],byp[p['name']]),2); p['fy']=sorted(FY.get(p['name'],()))
