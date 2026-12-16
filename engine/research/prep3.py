@@ -35,11 +35,21 @@ def last(r):
 def cred(r):
     if '_cs' in r: return r['_cs']
     return r['draftTeam'] if r['draftYear'] else last(r)
+def _tenure_end(r,s):
+    # last season a player spent at school s (from his moves); 9999 if he finished there
+    per=[]; sch=r['committedTo']; st=r['year']
+    for y,k in sorted(m for m in r['mv'] if m[1]):
+        per.append((sch,y-1)); sch=k
+    per.append((sch,9999))
+    ends=[e for k,e in per if k==s]
+    return max(ends) if ends else 9999
 def coach(r):
     s=cred(r); y=r['year']+2
     arr=[m[0] for m in r['mv'] if m[1]==s]
     if arr: y=max(y,arr[-1])
-    y=min(y,2026)
+    # v1.70 (JC, Dec. 16, Jordyn Tyson): with shared credit, a school's share goes to the head coach who had him there,
+    # never to one hired after he left (Tyson left Colorado after 2022, so Colorado's share is Karl Dorrell's, not Deion Sanders').
+    y=min(y,2026,_tenure_end(r,s))
     return HC.get((s,y)) or HC.get((s,y-1))
 SA_SCH={'Army','Navy','Air Force'}   # service academies: military commitment, so draft results don't measure development
 SC=[r for r in P if r['exp'] is not None and not (not r['draftYear'] and any(m[1] and m[0]>=2025 for m in r['mv'])) and cred(r) not in SA_SCH]
