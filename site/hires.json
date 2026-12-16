@@ -121,7 +121,7 @@
       "fitGrade": {
         "status": "graded",
         "grade": "B",
-        "score": 78.4,
+        "score": 78.2,
         "coverage": 75,
         "scope": "Recorded FBS career",
         "games": 276,
@@ -134,8 +134,8 @@
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
             "n": 170,
-            "percentile": 64.4,
-            "score": 78.65,
+            "percentile": 63.8,
+            "score": 78.29,
             "weight": 35
           },
           {
@@ -239,7 +239,7 @@
       "fitGrade": {
         "status": "graded",
         "grade": "B-",
-        "score": 70.6,
+        "score": 71.3,
         "coverage": 75,
         "scope": "Recorded FBS career",
         "games": 56,
@@ -247,13 +247,13 @@
           {
             "key": "impact",
             "label": "Winning above talent",
-            "value": 1.9,
+            "value": 2.1,
             "unit": "points",
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
             "n": 170,
-            "percentile": 53.5,
-            "score": 72.12,
+            "percentile": 55.9,
+            "score": 73.53,
             "weight": 35
           },
           {
@@ -663,11 +663,11 @@
         ],
         "footprint": {
           "state": "TX",
-          "dest_n": 101,
+          "dest_n": 100,
           "dest_top": [
             [
               "TX",
-              82
+              81
             ],
             [
               "AZ",
@@ -678,7 +678,7 @@
               4
             ]
           ],
-          "dest_home": 82,
+          "dest_home": 81,
           "kind": "coach",
           "label": "Bobby Petrino",
           "origin_n": 259,
@@ -711,7 +711,7 @@
           {
             "key": "impact",
             "label": "Winning above talent",
-            "value": 4.9,
+            "value": 4.8,
             "unit": "points",
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
@@ -725,7 +725,7 @@
             "label": "Recruiting-state fit",
             "value": 19.5,
             "unit": "%",
-            "detail": "259 tracked coach signees vs 101 destination signees; descriptive distribution overlap.",
+            "detail": "259 tracked coach signees vs 100 destination signees; descriptive distribution overlap.",
             "benchmark": "Overlap mapped from 0–100% to 40–100 rubric points (not a percentile)",
             "score": 51.7,
             "weight": 25

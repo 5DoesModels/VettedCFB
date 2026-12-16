@@ -157,6 +157,7 @@ if _os1.environ.get('LOOKUP','1')!='0':
     for r in R: _byny[(r['name'],r['year'])].append(r)
     _MID={5:.99,4:.93,3:.845,2:.75}
     _TYPE={'JUCO':'JUCO','PrepSchool':'PrepSchool'}
+    _LKS={}
     for x in json.load(open('data/lookup_merged.json')):
         if x['grp'] not in ('Confirmed','Single source') or not x['school'] or not isinstance(x['cls'],int): LK['held: '+x['grp']]+=1; continue
         k=_DI2.get((x['dy'],x['pick']))
@@ -182,6 +183,7 @@ if _os1.environ.get('LOOKUP','1')!='0':
                     c=[r for r in _byny.get((cn,cyy),[]) if (not r['committedTo'] or r.get('a1')) and r['i'] not in _used2]
                     if len(c)==1: cand=c[0]
         sch=x['school'] if x['school'] in _FBS and x['route'] not in ('JUCO','FCS/D2 transfer','Other') else d['collegeTeam']
+        _LKS[k]=x['school'] if x['school'] and x['school']!=d['collegeTeam'] and not (x['school'] in _FBS and x['route'] not in ('JUCO','FCS/D2 transfer','Other')) else None
         if cand is not None:
             cand['committedTo']=cand['committedTo'] or sch; cand['lk']=1; L[k]=cand['i']; _used2.add(cand['i']); LK['linked to existing record']+=1; continue
         st=x['stars'] if isinstance(x['stars'],int) and 0<=x['stars']<=5 else None
@@ -244,6 +246,70 @@ if _os1.environ.get('WALKON','0')!='0':
     print('WALKON',dict(WO)); json.dump(WOX,open('data/walkon_picks.json','w'))
 pool=[r for r in R if 2002<=r['year']<=LAST and r['committedTo'] and r['recruitType'] in ('HighSchool','JUCO','PrepSchool') and (r['name'],r['year'],r['committedTo']) not in SA]
 print('set aside',sum(1 for r in R if (r['name'],r['year'],r['committedTo']) in SA))
+# v1.73 (launch bug audit Dec. 16): one player, two recruit records. Collapse twins before scoring so a school is never
+# charged a "bust" for the same man it got a draft pick from (Leonard Floyd HS 2012 + Prep 2013; Owa/Owamagbe Odighizuwa).
+# Same last name, compatible first name (exact, nickname or initials), classes within 4 years, compatible position, and the
+# same athlete ID or a shared school plus the same home state/city or the draft school. Undrafted twin of a drafted record is
+# dropped; two undrafted exact twins (same class, school, route) keep the better-rated one. Set DEDUPE=0 to turn off.
+import unicodedata as _ud2
+def _tk(s):
+    s=_ud2.normalize('NFKD',s or '').encode('ascii','ignore').decode().lower(); s=re.sub(r"[.'`]",'',s).replace('-',' ')
+    return [t for t in re.split(r'[^a-z]+',s) if t and t not in ('jr','sr','ii','iii','iv','v')]
+_NKL=['michael mike mikey','christopher chris','matthew matt','william will bill billy willie','robert rob bob bobby robbie','anthony tony',
+ 'joshua josh','nicholas nick','daniel dan danny','james jim jimmy jamie','joseph joe joey','thomas tom tommy','benjamin ben benny',
+ 'samuel sam sammy','alexander alex','andrew andy drew','zachary zach zack zac','jacob jake','kenneth ken kenny','ronald ron ronnie',
+ 'steven steve stephen stevie','gregory greg','jonathan jon johnny john johnathan jonathon','david dave','patrick pat','richard rich rick ricky',
+ 'edward ed eddie','cameron cam','timothy tim','jeffrey jeff jeffery','charles charlie chuck','lawrence larry','raymond ray','donald don',
+ 'douglas doug','phillip phil philip','nathaniel nate nathan','kristopher kris','theodore ted','vincent vince','reginald reggie','marcus marc',
+ 'victor vic','walter walt','christian chris','cedric ced','shaquelle shaq','owamagbe owa','dezmen dez','jaylon jay','dandre dre','demarcus marcus']
+_NK=collections.defaultdict(set)
+for _l in _NKL:
+    _w=_l.split()
+    for _a in _w: _NK[_a]|=set(_w)
+def _fcompat(a,b):
+    a=_tk(a); b=_tk(b)
+    if not a or not b or a[-1]!=b[-1]: return False
+    x,y=a[0],b[0]
+    if x==y or x.startswith(y) or y.startswith(x) or y in _NK.get(x,()): return True
+    if (len(x)<=2 or len(y)<=2) and x[0]==y[0]: return True   # initials: A.J. / Alonzo
+    return False
+DUP=collections.Counter(); DUPX=[]
+if _os1.environ.get('DEDUPE','1')!='0':
+    _NEAR={frozenset(p) for p in (('DE','LB'),('DE','DL'),('DL','DT'),('DT','DE'),('OT','OL'),('OG','OL'),('OC','OL'),('CB','S'),('S','LB'),('WR','TE'),('RB','FB'),('WR','RB'),('QB','ATH'))}
+    def _pc(a,b):
+        pa,pb=a.get('position'),b.get('position')
+        return not pa or not pb or pa==pb or 'ATH' in (pa,pb) or frozenset((POS.get(pa,pa),POS.get(pb,pb))) in _NEAR or POS.get(pa)==POS.get(pb)
+    def _dv(r):
+        d=drafted.get(r['i']); return d if d and r['year']+1<=d['year']<=r['year']+8 else None
+    _bl=collections.defaultdict(list)
+    for r in pool:
+        t=_tk(r['name'])
+        if t: _bl[t[-1]].append(r)
+    _drop=set()
+    for _ln,_L in _bl.items():
+        if len(_L)<2: continue
+        _L=sorted(_L,key=lambda r:r['year'])
+        for ai,a in enumerate(_L):
+            for b in _L[ai+1:]:
+                if b['year']-a['year']>4: break
+                if a['i'] in _drop or b['i'] in _drop or not _fcompat(a['name'],b['name']) or not _pc(a,b): continue
+                da,db=_dv(a),_dv(b)
+                if da and db: continue                       # two different picks: two different men
+                sa={a['committedTo']}|({da['collegeTeam']} if da else set()); sb={b['committedTo']}|({db['collegeTeam']} if db else set())
+                sameid=a.get('athleteId') and str(a.get('athleteId'))==str(b.get('athleteId'))
+                home=(a.get('city') and a.get('city')==b.get('city')) or (a.get('stateProvince') and a.get('stateProvince')==b.get('stateProvince'))
+                dsch=(da and b['committedTo']==da['collegeTeam']) or (db and a['committedTo']==db['collegeTeam'])
+                if not (sameid or (sa&sb and (home or dsch))): continue
+                if da or db:
+                    x=b if da else a; kind='undrafted twin of a drafted record'
+                elif a['year']==b['year'] and a['committedTo']==b['committedTo'] and a['recruitType']==b['recruitType'] and (home or sameid):
+                    x=min((a,b),key=lambda r:((r['stars'] or 0),(r.get('rating') or 0))); kind='exact twin, both undrafted'
+                else: continue
+                _drop.add(x['i']); DUP[kind]+=1; k2=a if x is b else b
+                DUPX.append([x['name'],x['year'],x['recruitType'],x['committedTo'],'kept',k2['name'],k2['year'],k2['recruitType'],k2['committedTo'],(da or db or {}).get('overall')])
+    pool=[r for r in pool if r['i'] not in _drop]
+    json.dump(DUPX,open('data/dedupe.json','w'))
+print('DEDUPE',dict(DUP))
 for r in pool:
     r['pg']=POS.get(r['position'],'ATH'); d=drafted.get(r['i'])
     if d and not (r['year']+1<=d['year']<=r['year']+8): d=None
@@ -350,6 +416,16 @@ if _os.environ.get('ROSTERMOVES','1')!='0':
         dt=r['d']['collegeTeam']; mv=r['mv']; lastsch=next((m[1] for m in reversed(mv) if m[1]),r['committedTo'])
         if dt and lastsch!=dt and (mv or dt!=r['committedTo']):
             mv.append([max([r['year']]+[m[0] for m in mv]+[r['d']['year']-1]),dt]); RMV['final stop = draft school']+=1
+    # v1.73 (launch bug audit Dec. 16, Cam Ward): hand-looked-up picks who signed outside FBS were stored as signees of the
+    # school that drafted them. When the path shows his first move was to the school he really signed with, that school
+    # becomes his signing school (Cam Ward: Incarnate Word -> Washington State -> Miami, not Miami 2020).
+    _ri={r['i']:r for r in pool}
+    for k,sx in (_LKS.items() if '_LKS' in globals() else []):
+        r=_ri.get(L.get(k)) if sx else None
+        if not r or not r.get('lk') or not r['mv']: continue
+        m0=next((m for m in r['mv'] if m[1]),None)
+        if m0 and m0[1]==sx and r['committedTo']!=sx:
+            r['committedTo']=sx; r['mv']=[m for m in r['mv'] if m is not m0]; RMV['lookup signing school fixed']+=1
     print('roster moves',dict(RMV),'players changed',len(RMX))
     json.dump(RMX,open('data/roster_moves_changed.json','w'))
 json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|({'wo':r['wo']} if r.get('wo') else {})|({'lk':1} if r.get('lk') else {})|{'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open(_osT.environ.get('POOLOUT','data/pool2.json'),'w'))
