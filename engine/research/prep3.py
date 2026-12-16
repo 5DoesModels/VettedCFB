@@ -50,6 +50,9 @@ def coach(r):
     # v1.70 (JC, Dec. 16, Jordyn Tyson): with shared credit, a school's share goes to the head coach who had him there,
     # never to one hired after he left (Tyson left Colorado after 2022, so Colorado's share is Karl Dorrell's, not Deion Sanders').
     y=min(y,2026,_tenure_end(r,s))
+    # v1.71 (bug audit Dec. 16, Jason Pierre-Paul): never a season after he left for the NFL, never one before he signed.
+    if r.get('draftYear'): y=min(y,r['draftYear']-1)
+    y=max(y,r['year'])
     return HC.get((s,y)) or HC.get((s,y-1))
 SA_SCH={'Army','Navy','Air Force'}   # service academies: military commitment, so draft results don't measure development
 SC=[r for r in P if r['exp'] is not None and not (not r['draftYear'] and any(m[1] and m[0]>=2025 for m in r['mv'])) and cred(r) not in SA_SCH]
@@ -63,7 +66,12 @@ EXPERIMENTAL=_os.environ.get('CREDIT','share')!='last'
 _TSH='/home/claude/concept/tshare.json'
 SH=json.load(open(_TSH)) if EXPERIMENTAL and _os.path.exists(_TSH) else {}
 print('credit rule:','playing-time share' if SH else 'last school')
-def shares(r): return SH.get(f"{r['name']}|{r['year']}|{r['committedTo']}")
+def shares(r):
+    sh=SH.get(f"{r['name']}|{r['year']}|{r['committedTo']}")
+    # v1.71 (bug audit Dec. 16, Tyler Guyton): linemen have no usage stats, so one stray stat could give an earlier school 100%.
+    # If the school he was drafted from would get nothing, the split isn't trustworthy: keep last-school credit.
+    if sh and r.get('draftYear') and r.get('draftTeam') and sh.get(r['draftTeam'],0)<=0: return None
+    return sh
 def split(rs):
     out=[]
     for r in rs:
@@ -623,17 +631,19 @@ for p in progs: p['dpe']=round(dpe(p['name'],byp[p['name']]),2); p['fy']=sorted(
 # v1.49 (JC approved Dec. 1-2): the program grade is per player (draft points above expected per graded player in its FBS signing
 # classes), so big and small rosters compare fairly. Per FBS season stays as a sort with its own letter (gse).
 def dpp(name,rs):
-    E=FY.get(name,set()); xs=[r['pts']-r['exp'] for r in rs if r['year'] in E]
-    return (sum(xs)/len(xs) if xs else 0.0), len(xs)
+    E=FY.get(name,set()); xs=[r for r in rs if r['year'] in E]
+    # v1.71 (bug audit): with shared credit, count each player by his share (a 25% share is a quarter of a player)
+    n=sum(r.get('_w',1) for r in xs)
+    return (sum(r['pts']-r['exp'] for r in xs)/n if n else 0.0), round(n)
 for p in progs: _v,_n=dpp(p['name'],byp[p['name']]); p['dpp']=round(_v,3); p['npp']=_n
 if MUV:
     for p in progs:
         if p['name'] in MUP and p['npp']: p['mup']=MUP[p['name']][2]; p['dpp']=round(p['dpp']+MUV*MUP[p['name']][2]/p['npp'],3)
-pv=[p['dpp'] for p in progs]; pse=[p['dpe'] for p in progs]
+pv=[p['dpp'] for p in progs if p['npp']]; pse=[p['dpe'] for p in progs if p['npp']]
 for p in progs:
     _pp=pctile(pv,p['dpp']); _mx=MUP.get(p['name'])
     if MUS and _mx and _mx[0]>=50: _pm=pctile([v[1]/v[0] for v in MUP.values() if v[0]>=50],_mx[1]/_mx[0]); p['mu']=[round(_mx[1]/_mx[0],4),_mx[0],_mx[2],round(_pm)]; _pp=(1-MUS)*_pp+MUS*_pm
-    _pp=min(100,_pp+mub(p['name'],MUP)); p['g']=letter(_pp); p['gse']=letter(pctile(pse,p['dpe'])); p['g5']=letter(pctile([q['r5'] for q in progs],p['r5']))
+    _pp=min(100,_pp+mub(p['name'],MUP)); p['g']=letter(_pp) if p['npp'] else None; p['gse']=letter(pctile(pse,p['dpe'])); p['g5']=letter(pctile([q['r5'] for q in progs],p['r5']))
 # ---- player grade cutoffs (development = actual - expected draft points, all graded players)
 pv_=sorted(r['pae'] for r in SC)
 meta['pcut']=[[c_,round(pv_[min(len(pv_)-1,int(len(pv_)*c_/100))],2)] for c_,_ in CUT if c_>0]
@@ -684,7 +694,7 @@ for c in coaches:
     if v: L_,P_,rk,n=ltr_rank(_cv,v[1]/v[0]); c['dp4']=[L_,P_,v[2],v[0],round(v[1],1),rk,n]
 # peer letters
 for lv in ('P4','G5'):
-    ps_=[p for p in progs if lvl(p['name'])==lv]; vv=[p['dpp'] for p in ps_]
+    ps_=[p for p in progs if lvl(p['name'])==lv and p['npp']]; vv=[p['dpp'] for p in ps_]
     for p in ps_: L_,P_,rk,n=ltr_rank(vv,p['dpp']); p['peer']=[lv,L_,rk,n]
 def clvl(c):
     sch=c.get('now') or (c.get('last') or [None])[0]; return lvl(sch) if sch else None

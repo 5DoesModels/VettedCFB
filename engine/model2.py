@@ -5,7 +5,23 @@ PO=json.load(open('data/portal.json')); LAST=max(d['year'] for d in D)  # last d
 for i,r in enumerate(R): r['i']=i
 POS={'PRO':'QB','DUAL':'QB','QB':'QB','RB':'RB','APB':'RB','FB':'RB','WR':'WR','TE':'TE','OT':'OL','OG':'OL','OC':'OL','IOL':'OL','DT':'DL','DL':'DL','SDE':'EDGE','WDE':'EDGE','EDGE':'EDGE',
      'ILB':'LB','OLB':'LB','LB':'LB','CB':'DB','S':'DB','ATH':'ATH','K':'ST','P':'ST','LS':'ST'}
+import os as _osT, math as _mT
+_SCALE=_osT.environ.get('PTSCALE','cur')   # grade-test switch (default = official v2 scale)
+_FSP=[(1,3000),(5,2184),(10,1833),(16,1595),(32,1244),(33,1228),(50,1018),(64,892),(80,779),(100,666),(130,533),(150,461),(180,368),(200,315),(224,258),(250,202),(300,150)]
+def _fs(o):
+    for (a,va),(b,vb) in zip(_FSP,_FSP[1:]):
+        if a<=o<=b: return _mT.exp(_mT.log(va)+(_mT.log(vb)-_mT.log(va))*(o-a)/(b-a))
+    return 150
+_FS10=sum(_fs(i) for i in range(1,11))/10
 def tier(d):
+    t=_tier0(d)
+    if d is None or _SCALE=='cur': return t
+    if _SCALE=='fs': return t[0],round(100*_fs(d['overall'])/_FS10,1)
+    if _SCALE=='floor40': return t[0],round(40+0.6*t[1],1)
+    if _SCALE=='binary': return t[0],100
+    if _SCALE=='fsfloor': return t[0],round(20+0.8*100*_fs(d['overall'])/_FS10,1)
+    return t
+def _tier0(d):
     if d is None: return 'Undrafted',0
     o=d['overall']
     # Vetted draft points v2 (approved by JC Nov. 20, 2026)
@@ -276,23 +292,30 @@ if _os.environ.get('ROSTERMOVES','1')!='0':
     for f in sorted(_glob.glob('/root/cfbd_pull/ros_*.json')):
         y=int(f[-9:-5])
         for x in json.load(open(f)):
-            ROS[str(x['id'])].append((y,x['team'],nn(x.get('lastName') or '')))
+            ROS[str(x['id'])].append((y,x['team'],nn(x.get('lastName') or ''),nn(x.get('firstName') or '')))
             for q in x.get('recruitIds') or []: RID.setdefault(str(q),str(x['id']))
             RNM.setdefault(nn(f"{x.get('firstName') or ''} {x.get('lastName') or ''}"),set()).add(str(x['id']))
+    # v1.71 (bug audit Dec. 16): a roster row counts only if the FIRST name matches too (prefix or first 3 letters);
+    # last-name-only matching let a teammate's rows delete real transfers (Jameson Williams) or invent fake ones (Tyleik Williams).
+    def firstn(n):
+        w=[t for t in re.sub(r'\b(jr|sr|ii|iii|iv|v)\b\.?','',(n or '').lower()).split() if t]
+        return nn(w[0]) if w else ''
+    def fok(a,b): return not a or not b or a.startswith(b) or b.startswith(a) or a[:3]==b[:3]
     def lastn(n): 
         w=[t for t in re.sub(r'\b(jr|sr|ii|iii|iv|v)\b\.?','',(n or '').lower()).split() if t]
         return nn(w[-1]) if w else ''
     for r in pool:
         aid=str(r.get('athleteId') or '') or RID.get(str(r.get('id') or ''),'')
         ln=lastn(r['name']); dy=r['d']['year'] if r['d'] else 9999
-        if aid in ROS and not any(l and (l==ln or ln.endswith(l) or l.endswith(ln)) and r['year']<=y<dy for y,t,l in ROS[aid]): aid=''   # ID points at someone else
+        fn=firstn(r['name'])
+        if aid in ROS and not any(l and (l==ln or ln.endswith(l) or l.endswith(ln)) and fok(fn,f) and r['year']<=y<dy for y,t,l,f in ROS[aid]): aid=''   # ID points at someone else
         if (not aid or aid not in ROS) and _os.environ.get('NAMEMATCH','1')!='0':
             # v1.49 (JC Dec. 2): no ID link -> same full name, listed at his signing school within a year of signing, exactly one such roster ID
-            cand=[q for q in RNM.get(nn(r['name']),()) if min(ROS[q])[0]>=r['year']-1 and any(t==r['committedTo'] and r['year']-1<=y<=r['year']+1 for y,t,_ in ROS[q])]
+            cand=[q for q in RNM.get(nn(r['name']),()) if min(ROS[q])[0]>=r['year']-1 and any(t==r['committedTo'] and r['year']-1<=y<=r['year']+1 for y,t,_,_f in ROS[q])]
             if len(cand)==1: aid=cand[0]; RMV['name-matched roster ID']+=1
         if not aid or aid not in ROS: continue
         ln=lastn(r['name']); dy=r['d']['year'] if r['d'] else 9999
-        ss=sorted({(y,t) for y,t,l in ROS[aid] if l and (l==ln or ln.endswith(l) or l.endswith(ln)) and r['year']<=y<dy})
+        ss=sorted({(y,t) for y,t,l,f in ROS[aid] if l and (l==ln or ln.endswith(l) or l.endswith(ln)) and fok(fn,f) and r['year']<=y<dy})
         if not ss: continue
         seq=[]
         for y,t in ss:
@@ -316,14 +339,21 @@ if _os.environ.get('ROSTERMOVES','1')!='0':
         mv=cl
         if json.dumps(mv)!=before:
             RMX.append([r['name'],r['year'],r['committedTo'],json.loads(before),mv]); r['mv']=mv
+    # v1.71 (bug audit Dec. 16, Cam Ward): a drafted player's final college season was at the school he was drafted from.
+    # If his path ends somewhere else, add that last stop so credit and coach attribution see it.
+    for r in pool:
+        if not r['d']: continue
+        dt=r['d']['collegeTeam']; mv=r['mv']; lastsch=next((m[1] for m in reversed(mv) if m[1]),r['committedTo'])
+        if dt and lastsch!=dt and (mv or dt!=r['committedTo']):
+            mv.append([max([r['year']]+[m[0] for m in mv]+[r['d']['year']-1]),dt]); RMV['final stop = draft school']+=1
     print('roster moves',dict(RMV),'players changed',len(RMX))
     json.dump(RMX,open('data/roster_moves_changed.json','w'))
-json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|({'wo':r['wo']} if r.get('wo') else {})|({'lk':1} if r.get('lk') else {})|{'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open('data/pool2.json','w'))
+json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|({'wo':r['wo']} if r.get('wo') else {})|({'lk':1} if r.get('lk') else {})|{'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open(_osT.environ.get('POOLOUT','data/pool2.json'),'w'))
 print('pool',len(pool),'by class',sorted(collections.Counter(r['year'] for r in pool).items())[:3],'...')
 for y in (2002,2005,2008,2018,2020,2021,2022,2023,2024,2025,2026):
     g=[r for r in pool if r['year']==y]; print(y,len(g),'drafted',sum(1 for r in g if r['d']),'pts',sum(r['pts'] for r in g),'exp-to-date',round(sum(r['exp'] for r in g)))
 # --- v2.1: compare each class to its own peers (handles COVID-era draft timing); 2024+ too early to score
-X=json.load(open('data/pool2.json')); SC=range(2002,2024)
+X=json.load(open(_osT.environ.get('POOLOUT','data/pool2.json'))); SC=range(2002,2024)
 cls=collections.defaultdict(lambda:[0,0])
 for p in X['players']:
     if p['year'] in SC: cls[p['year']][0]+=p['pts']; cls[p['year']][1]+=p['exp']
@@ -332,4 +362,4 @@ for p in X['players']:
     if p['year'] in SC: p['exp']=p['exp']*F[p['year']]; p['pae']=p['pts']-p['exp']
     else: p['exp']=None; p['pae']=None
 X['classFactor']={y:round(f,3) for y,f in F.items()}
-json.dump(X,open('data/pool2.json','w')); print('class factors',X['classFactor'])
+json.dump(X,open(_osT.environ.get('POOLOUT','data/pool2.json'),'w')); print('class factors',X['classFactor'])
