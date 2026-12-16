@@ -6,6 +6,11 @@ site = sys.argv[1]
 D = json.load(open(os.path.join(site, 'data.json')))
 H = json.load(open(os.path.join(site, 'hires.json')))
 P = {p['name']: p for p in D['progs']}
+ALIAS = {'Cal': 'California', 'Miami (FL)': 'Miami', 'Ole Miss': 'Ole Miss', 'UConn': 'UConn', 'Southern Miss': 'Southern Miss'}
+for h in H['hires']: h['school'] = ALIAS.get(h['school'], h['school'])
+for o in H.get('open', []): o['school'] = ALIAS.get(o['school'], o['school'])
+for h in H['hires']:
+    if h['school'] not in P: print('WARNING: hire school not a program:', h['school'])
 ALLC = D['coaches'] + D.get('pcoaches', [])
 C = {}
 for c in ALLC: C.setdefault(c['name'], c)

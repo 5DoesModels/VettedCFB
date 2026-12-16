@@ -266,13 +266,18 @@ _NK=collections.defaultdict(set)
 for _l in _NKL:
     _w=_l.split()
     for _a in _w: _NK[_a]|=set(_w)
+# hand-checked spelling/nickname twins (final launch audit, Dec. 16, 2026)
+_MANDUP={frozenset(x) for x in [('Leterrius Walton','L.T. Walton'),('Javorius Allen','Buck Allen'),('Ogbonnia Okoronkwo','Obo Okoronkwo'),('Joseph Noteboom','Joe Noteboom'),('Dawuane Smoot','Dawaune Smoot'),('Khalfani Muhammad','Khalfrani Muhammad'),('Joe Tryon-Shoyinka','Joe Tryon'),('Jordan Pugh','Jordon Pugh')]}
 def _fcompat(a,b):
+    if frozenset((a,b)) in _MANDUP: return True
     a=_tk(a); b=_tk(b)
     if not a or not b or a[-1]!=b[-1]: return False
     x,y=a[0],b[0]
     if x==y or x.startswith(y) or y.startswith(x) or y in _NK.get(x,()): return True
     if (len(x)<=2 or len(y)<=2) and x[0]==y[0]: return True   # initials: A.J. / Alonzo
     return False
+for r in pool:   # wiki disambiguation left in a few names ("Montario Hardesty (player)")
+    r['name']=re.sub(r'\s*\((?:player|American football|football|gridiron football)\)$','',r['name'])
 DUP=collections.Counter(); DUPX=[]
 if _os1.environ.get('DEDUPE','1')!='0':
     _NEAR={frozenset(p) for p in (('DE','LB'),('DE','DL'),('DL','DT'),('DT','DE'),('OT','OL'),('OG','OL'),('OC','OL'),('CB','S'),('S','LB'),('WR','TE'),('RB','FB'),('WR','RB'),('QB','ATH'))}
@@ -284,7 +289,7 @@ if _os1.environ.get('DEDUPE','1')!='0':
     _bl=collections.defaultdict(list)
     for r in pool:
         t=_tk(r['name'])
-        if t: _bl[t[-1]].append(r)
+        for x in set(t[1:] or t): _bl[x].append(r)   # every surname token, so Joe Tryon / Joe Tryon-Shoyinka meet
     _drop=set()
     for _ln,_L in _bl.items():
         if len(_L)<2: continue
@@ -292,17 +297,19 @@ if _os1.environ.get('DEDUPE','1')!='0':
         for ai,a in enumerate(_L):
             for b in _L[ai+1:]:
                 if b['year']-a['year']>4: break
-                if a['i'] in _drop or b['i'] in _drop or not _fcompat(a['name'],b['name']) or not _pc(a,b): continue
+                if a['i'] in _drop or b['i'] in _drop or not _fcompat(a['name'],b['name']) or not (_pc(a,b) or frozenset((a['name'],b['name'])) in _MANDUP or (_tk(a['name'])==_tk(b['name']) and a['year']==b['year'] and a['committedTo']==b['committedTo'])): continue
                 da,db=_dv(a),_dv(b)
                 if da and db: continue                       # two different picks: two different men
                 sa={a['committedTo']}|({da['collegeTeam']} if da else set()); sb={b['committedTo']}|({db['collegeTeam']} if db else set())
                 sameid=a.get('athleteId') and str(a.get('athleteId'))==str(b.get('athleteId'))
                 home=(a.get('city') and a.get('city')==b.get('city')) or (a.get('stateProvince') and a.get('stateProvince')==b.get('stateProvince'))
                 dsch=(da and b['committedTo']==da['collegeTeam']) or (db and a['committedTo']==db['collegeTeam'])
-                if not (sameid or (sa&sb and (home or dsch))): continue
+                exact=_tk(a['name'])==_tk(b['name']) and a['year']==b['year']
+                man=frozenset((a['name'],b['name'])) in _MANDUP
+                if not (sameid or man or (sa&sb and (home or dsch or exact))): continue
                 if da or db:
                     x=b if da else a; kind='undrafted twin of a drafted record'
-                elif a['year']==b['year'] and a['committedTo']==b['committedTo'] and a['recruitType']==b['recruitType'] and (home or sameid):
+                elif a['year']==b['year'] and a['committedTo']==b['committedTo'] and ((a['recruitType']==b['recruitType'] and (home or sameid)) or exact):
                     x=min((a,b),key=lambda r:((r['stars'] or 0),(r.get('rating') or 0))); kind='exact twin, both undrafted'
                 else: continue
                 _drop.add(x['i']); DUP[kind]+=1; k2=a if x is b else b
@@ -426,6 +433,18 @@ if _os.environ.get('ROSTERMOVES','1')!='0':
         m0=next((m for m in r['mv'] if m[1]),None)
         if m0 and m0[1]==sx and r['committedTo']!=sx:
             r['committedTo']=sx; r['mv']=[m for m in r['mv'] if m is not m0]; RMV['lookup signing school fixed']+=1
+    # a portal entry with no new school, after which he played on and was drafted from the same school, was a withdrawal
+    # (Amarius Mims, Georgia 2022): drop it so his path doesn't read "entered the portal" forever.
+    for r in pool:
+        if not r.get('mv') or not r.get('d'): continue
+        out=[];cur=r['committedTo']
+        for j,m in enumerate(r['mv']):
+            if not m[1]:
+                nxt=next((x[1] for x in r['mv'][j+1:] if x[1]),r['d']['collegeTeam'])
+                if nxt==cur: RMV['portal withdrawal dropped']+=1; continue
+            else: cur=m[1]
+            out.append(m)
+        r['mv']=out
     print('roster moves',dict(RMV),'players changed',len(RMX))
     json.dump(RMX,open('data/roster_moves_changed.json','w'))
 json.dump(dict(M=M,last=LAST,players=[{k:r[k] for k in ('i','name','year','recruitType','stars','rating','position','pg','committedTo','stateProvince','city','tier','pts','exp','full','pae','k','mv','athleteId')}|({'wo':r['wo']} if r.get('wo') else {})|({'lk':1} if r.get('lk') else {})|{'draftTeam':r['d']['collegeTeam'] if r['d'] else None,'draftYear':r['d']['year'] if r['d'] else None,'overall':r['d']['overall'] if r['d'] else None,'round':r['d']['round'] if r['d'] else None} for r in pool]),open(_osT.environ.get('POOLOUT','data/pool2.json'),'w'))

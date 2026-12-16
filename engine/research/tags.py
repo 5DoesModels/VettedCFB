@@ -116,15 +116,19 @@ for p in P:
             if n['ap'] >= 1: add(key, 'ap', gk)
             if n['pb'] >= 1: add(key, 'pb', gk)
             if n['to'] - p['draftYear'] + 1 >= 5: add(key, 'vet', gk)
-_cur[0] = None; add = _real_add; _COLL = 0; _DR = {p['i']: bool(p['draftYear']) for p in P}
+_cur[0] = None; add = _real_add; _COLL = 0; _SG = {p['i']: p['committedTo'] for p in P}
 for key, recs in _PER.items():
     sets = [v[0] for v in recs.values()]
-    drafted = [v[0] for i, v in recs.items() if _DR.get(i)]
-    # one drafted man among namesakes: his badges (he is the one shown on report cards); otherwise only shared badges
-    codes = sets[0] if len(sets) == 1 else drafted[0] if len(drafted) == 1 else set.intersection(*sets)
-    if len(sets) > 1 and set.union(*sets) != codes: _COLL += 1
+    # namesakes: the name|year key keeps only badges every one of them earned (pages that don't know the school);
+    # each man also gets his own name|year|signing-school key, which the site uses wherever the school is known
+    codes = sets[0] if len(sets) == 1 else set.intersection(*sets)
     gk = next((v[1] for v in recs.values() if v[1]), None)
     for c in sorted(codes): add(key, c, gk)
+    if len(sets) > 1:
+        if set.union(*sets) != codes: _COLL += 1
+        for i, v in recs.items():
+            sk = key + '|' + _SG[i]
+            for c in sorted(v[0]): add(sk, c, v[1] or gk)
 print('badge keys shared by different men, badges trimmed:', _COLL)
 # current players (Predictions rows): history tags, transfer and JUCO tags
 G = PRED['g']
