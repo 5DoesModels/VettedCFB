@@ -6,7 +6,7 @@ for i,r in enumerate(R): r['i']=i
 POS={'PRO':'QB','DUAL':'QB','QB':'QB','RB':'RB','APB':'RB','FB':'RB','WR':'WR','TE':'TE','OT':'OL','OG':'OL','OC':'OL','IOL':'OL','DT':'DL','DL':'DL','SDE':'EDGE','WDE':'EDGE','EDGE':'EDGE',
      'ILB':'LB','OLB':'LB','LB':'LB','CB':'DB','S':'DB','ATH':'ATH','K':'ST','P':'ST','LS':'ST'}
 import os as _osT, math as _mT
-_SCALE=_osT.environ.get('PTSCALE','cur')   # grade-test switch (default = official v2 scale)
+_SCALE=_osT.environ.get('PTSCALE','av')   # v3 (JC, Dec. 16 2026): official = 'av', NFL career value by draft slot; 'cur' = old v2 scale
 _FSP=[(1,3000),(5,2184),(10,1833),(16,1595),(32,1244),(33,1228),(50,1018),(64,892),(80,779),(100,666),(130,533),(150,461),(180,368),(200,315),(224,258),(250,202),(300,150)]
 def _fs(o):
     for (a,va),(b,vb) in zip(_FSP,_FSP[1:]):
@@ -19,6 +19,10 @@ def tier(d):
     if _SCALE=='fs': return t[0],round(100*_fs(d['overall'])/_FS10,1)
     if _SCALE=='floor40': return t[0],round(40+0.6*t[1],1)
     if _SCALE=='binary': return t[0],100
+    if _SCALE=='av':   # test: average NFL career value (Pro Football Reference weighted AV) by draft slot, 2003-2016 drafts, top 10 = 100
+        o=d['overall']; r=d['round']
+        v=100 if o<=10 else 84 if o<=22 else 72 if r==1 else {2:54,3:37,4:29,5:21,6:14}.get(r,12)
+        return t[0],v
     if _SCALE=='fsfloor': return t[0],round(20+0.8*100*_fs(d['overall'])/_FS10,1)
     return t
 def _tier0(d):

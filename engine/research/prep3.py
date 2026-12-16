@@ -581,7 +581,7 @@ for e_ in MUD:
         if k_: a_=D_[k_]; a_[0]+=1; a_[1]+=e_['mu']-e_['e']; a_[2]+=e_['mu']
 def muv(c):
     a_=MUC.get(c['name']); return a_[1]/a_[0] if a_ and a_[0]>=30 else None
-CATS=([('mu','Developed for the Power 4',muv,MUS/(1-MUS))] if MUS else [])+[('dev','Development',devv,.45),('rec','Recruiting',recv,.05),('lift','Recruits above his school\'s norm',liftv,.15),('win','Winning',winv,.25),('ret','Players who left',retv,0),('port','Developing transfers',portv,.10)]
+CATS=([('mu','Developed for the Power 4',muv,MUS/(1-MUS))] if MUS else [])+[('dev','Development',devv,.45),('rec','Recruiting',recv,.075),('lift','Recruits above his school\'s norm',liftv,.15),('win','Winning',winv,.25),('ret','Players who left',retv,0),('port','Developing transfers',portv,.075)]   # v3 (JC, Dec. 16): recruiting and transfers weighted equally, 7.5% each
 if _os.environ.get('CWJ'): _cw=json.loads(_os.environ['CWJ']); CATS=[(k,l,f,_cw.get(k,w)) for k,l,f,w in CATS]   # grade-test switch
 LOWBETTER={'ret'}
 vals={k:POOL(f) for k,_,f,_ in CATS}

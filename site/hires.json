@@ -121,7 +121,7 @@
       "fitGrade": {
         "status": "graded",
         "grade": "B",
-        "score": 78.5,
+        "score": 78.4,
         "coverage": 75,
         "scope": "Recorded FBS career",
         "games": 276,
@@ -134,8 +134,8 @@
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
             "n": 170,
-            "percentile": 64.7,
-            "score": 78.82,
+            "percentile": 64.4,
+            "score": 78.65,
             "weight": 35
           },
           {
@@ -239,7 +239,7 @@
       "fitGrade": {
         "status": "graded",
         "grade": "B-",
-        "score": 70.8,
+        "score": 70.6,
         "coverage": 75,
         "scope": "Recorded FBS career",
         "games": 56,
@@ -252,8 +252,8 @@
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
             "n": 170,
-            "percentile": 54.1,
-            "score": 72.47,
+            "percentile": 53.5,
+            "score": 72.12,
             "weight": 35
           },
           {
@@ -703,7 +703,7 @@
       "fitGrade": {
         "status": "graded",
         "grade": "B",
-        "score": 75.6,
+        "score": 75.5,
         "coverage": 75,
         "scope": "Recorded FBS career",
         "games": 182,
@@ -716,8 +716,8 @@
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
             "n": 170,
-            "percentile": 81.2,
-            "score": 88.71,
+            "percentile": 80.6,
+            "score": 88.35,
             "weight": 35
           },
           {
