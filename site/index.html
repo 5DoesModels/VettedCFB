@@ -29,7 +29,7 @@ h1,h2,h3,.d{font-family:var(--fd);font-weight:500;line-height:1.08;text-wrap:bal
 h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
 a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}@media(min-width:1500px){.wrap{max-width:1380px}}@media(min-width:1900px){body{zoom:1.18}}@media(min-width:2400px){body{zoom:1.4}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}.backrow{padding-top:12px;padding-bottom:0}.backrow[hidden]{display:none}.backbtn{display:inline-flex;align-items:center;gap:6px;font:600 15px var(--fu);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer}.backbtn:hover{border-color:var(--ink)}.backbtn span[aria-hidden]{font-size:17px;line-height:1}@media(min-width:1500px){.wrap{max-width:1380px}}@media(min-width:1900px){body{zoom:1.18}}@media(min-width:2400px){body{zoom:1.4}}
 header{border-bottom:2px solid var(--ink);padding-top:14px;position:relative;z-index:20}
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
@@ -764,6 +764,7 @@ table th.sA::after{content:" ▲";font-size:.75em}table th.sD::after{content:" �
 <nav aria-label="Sections"><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#players">Players</a><a href="#recruiting">Recruiting</a><a href="#research">Research</a><a href="#methods" data-g="about">How it works</a><a href="#everything" class="allf" aria-label="Every page">☰ All pages</a></nav><div id="subbar" class="subrow" hidden></div>
 </div></header>
 <div id="teambar" hidden><div class="wrap tb"><span>You're viewing</span><b id="tbn"></b><span class="tbk" id="tbk">report card</span><button id="tbc" type="button">Close ✕</button></div></div>
+<div class="wrap backrow" id="backrow" hidden><button type="button" class="backbtn" id="backbtn"><span aria-hidden="true">←</span> <span id="backl">Back</span></button></div>
 <main class="wrap" id="app" tabindex="-1"><p class="empty">Loading…</p></main>
 <dialog id="pv" class="pv" aria-label="About this feature"></dialog>
 <button id="avtoggle" class="avtoggle" type="button" aria-label="Ask Vetted" title="Ask Vetted" aria-expanded="false" aria-controls="avpanel" hidden><span aria-hidden="true">✦</span> Ask Vetted</button>
@@ -2897,7 +2898,7 @@ function programCompare(route='compare'){
     '<div id="pc-result" aria-live="polite"><p class="empty">Loading comparison…</p></div></section></div>';
   const el=id=>document.getElementById(id),a=el('pc-a'),b=el('pc-b'),pos=el('pc-pos'),star=el('pc-star'),out=el('pc-result');
   const url=()=>pcCompareHref(a.value,b.value,pos.value,star.value);
-  const change=()=>{location.hash=url()};
+  const change=()=>{history.replaceState(null,'',url());go();backUI()};   // filter changes update the link without adding Back steps
   [a,b,pos,star].forEach(e=>e.onchange=change);
   el('pc-swap').onclick=()=>{const old=a.value;a.value=b.value;b.value=old;change()};
   el('pc-share').onclick=async()=>{const link=new URL(url(),location.href).href;try{await navigator.clipboard.writeText(link);el('pc-copy-status')&&(el('pc-copy-status').textContent='Link copied.')}catch{el('pc-copy-status')&&(el('pc-copy-status').textContent='Copy the link from the address bar.');if(location.hash!==url())history.replaceState(null,'',url())}};
@@ -3237,7 +3238,14 @@ function askInit(){
 }
 
 askInit();
-addEventListener('hashchange',go);
+addEventListener('hashchange',go)
+/* Back button (JC Dec. 16): in-app link browsers (texts, social apps) often hide the browser's own back button.
+   Goes back through pages visited on Vetted this visit; with nothing to go back to, it goes home. */
+const NAVST=[];let navBack=false;
+function backUI(){const r=(location.hash||'#home').slice(1),row=document.getElementById('backrow');if(!row)return;row.hidden=r===''||r==='home';document.getElementById('backl').textContent=NAVST.length?'Back':'Home'}
+addEventListener('hashchange',e=>{let o='';try{o=new URL(e.oldURL).hash}catch(_){}if(navBack){navBack=false;NAVST.pop()}else if(NAVST.length&&NAVST[NAVST.length-1]===location.hash){NAVST.pop()}else if(o&&o!==location.hash)NAVST.push(o);backUI()});
+document.getElementById('backbtn').onclick=()=>{if(NAVST.length){navBack=true;history.back()}else location.hash='#home'};
+backUI();;
 function boot(){
   if(booting)return booting;
   auxReady=false;let failed=false;
