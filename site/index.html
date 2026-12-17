@@ -1235,7 +1235,15 @@ function gapHTML(a,b){if(!(a.g&&a.g.all&&b.g&&b.g.all&&a.raw!=null&&b.raw!=null)
   const up=big.filter(r=>r[1]>0),dn=big.filter(r=>r[1]<0).reverse();const L=r=>r[1]>0?`${r[0]} (${r[2]} vs ${r[3]}, +${r[1].toFixed(1)})`:`${r[0]} (${r[3]} vs ${r[2]}, +${Math.abs(r[1]).toFixed(1)})`,J=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
   const gap=(hi.g.all[1]-lo.g.all[1]).toFixed(1);
   return `<div class="plain" style="margin-top:12px"><b>Where the gap comes from.</b> ${esc(hi.name)} is ${gap} ahead on the Saban scale${up.length?`. He leads on ${J(up.map(L))}`:''}.${dn.length?` ${esc(lo.name)} leads on ${J(dn.map(L))}.`:''} In brackets: each coach's score out of 100 (leader first), then how many Saban-scale points it's worth. Titles and awards are a bonus of up to 6 points; everything else comes from what he got out of his players.</div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-why]');if(!b)return;e.preventDefault();e.stopPropagation();const [k,n]=b.dataset.why.split('|');const c=D.coaches.find(x=>x.name===n);if(c)popup(whyHTML(k,c),'Why this grade')},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-why]');if(!b)return;e.preventDefault();e.stopPropagation();const [k,n]=b.dataset.why.split('|');const c=D.coaches.find(x=>x.name===n);if(c){popup(whyHTML(k,c)+(k.startsWith('pos:')?'<div id="whypl" style="margin-top:12px"><p class="small">Loading his players…</p></div>':''),'Why this grade');if(k.startsWith('pos:'))posPlayers(c,k.slice(4))}},true);
+/* JC Dec. 16: show the players behind a coach's position grade (one small file per coach: cp/<name>.json) */
+const CPC={};const cpSlug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function posPlayers(c,g){const box=()=>document.getElementById('whypl');
+  const draw=d=>{const el=box();if(!el)return;const L=(d&&d[g])||[];if(!L.length){el.innerHTML='<p class="small">No player list for this position.</p>';return}
+    const rd=x=>x[4]?`${x[4]} · ${x[5]?'Rd '+x[5]:''}${x[6]?' #'+x[6]:''}`:'Undrafted';
+    el.innerHTML=`<h3 style="margin:0 0 6px;font-size:16px">His ${esc(PLUR[g]||g)} (${L.length})</h3><p class="small" style="margin:0 0 6px">Best to worst against what his recruiting ranking predicted. A share under 100% means the player transferred and the credit is split by playing time.</p><div class="scroll"><table class="tbl"><thead><tr><th class="l">Player</th><th>Class</th><th>Stars</th><th class="l">School</th><th class="l">Draft</th><th>Points</th><th>Expected</th><th>+/−</th></tr></thead><tbody>${L.map(x=>`<tr><td class="l"><a href="#pl/${enc(x[0]+'|'+x[1]+'|'+g)}">${esc(x[0])}</a>${x[9]<1?` <span class="small">${Math.round(x[9]*100)}% share</span>`:''}</td><td>${x[1]}</td><td>${x[2]?x[2]+'★':'—'}</td><td class="l">${esc(x[3])}</td><td class="l">${rd(x)}</td><td>${Math.round(x[7])}</td><td>${Math.round(x[8])}</td><td class="${x[7]-x[8]>=0?'pos':'neg'}">${f0(x[7]-x[8])}</td></tr>`).join('')}</tbody></table></div>`};
+  const k=cpSlug(c.name);if(CPC[k])return draw(CPC[k]);
+  fetch('cp/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CPC[k]=d;draw(d)}).catch(()=>{const el=box();if(el)el.innerHTML='<p class="small">The player list could not load.</p>'})}
 
 const ordn=n=>{n=Math.round(n);const v=n%100;return n+((v>=11&&v<=13)?'th':['th','st','nd','rd'][n%10]||'th')};
 function classTable(c){return `<div class="scroll"><table><tr><th>Signed</th><th class="l">School</th><th>Signees</th><th>Recruiting grade</th><th>Drafted</th><th>Transferred out</th><th>Development grade</th></tr>${c.cls.map(k=>`<tr><td><button class="lk" data-cls="${k[0]}|${esc(k[1])}" aria-expanded="false">${k[0]} ▾</button></td><td class="l">${esc(k[1])}</td><td>${k[2]}</td><td>${gp(k[7])}<span class="small">${ordn(k[3])} pct.</span></td><td>${k[4]}</td><td>${k[5]}</td><td>${k[8]?gp(k[8]):'<span class="small">too early</span>'}</td></tr>`).join('')}</table></div><p class="small" style="margin-top:8px"><b>Tap a year to see every player in that class.</b> Recruiting grade: how the class ranked against every FBS class that year. Development grade: how its players did against draft expectations, wherever they finished (classes through 2023). "Transferred out" counts moves since 2021.</p>`}
@@ -3240,6 +3248,7 @@ function askInit(){
 }
 
 askInit();
+addEventListener('hashchange',()=>document.querySelectorAll('.ask.pop').forEach(p=>p.remove()));   // a link inside a popup opens a new page: close the popup
 addEventListener('hashchange',go)
 /* Back button (JC Dec. 16): in-app link browsers (texts, social apps) often hide the browser's own back button.
    Goes back through pages visited on Vetted this visit; with nothing to go back to, it goes home. */

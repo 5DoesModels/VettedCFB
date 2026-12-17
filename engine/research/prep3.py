@@ -149,7 +149,7 @@ byc=collections.defaultdict(list)
 for r in SCX:
     c=coach(r)
     if c: byc[c].append(r)
-coaches=[]
+coaches=[]; CPOS={}
 for c,rs in byc.items():
     if wn(rs)<int(_os.environ.get('CMIN','40')): continue  # grade-test switch (default 40 = official)
     car=CAREER.get(c,[]); stints=collections.OrderedDict()
@@ -158,6 +158,7 @@ for c,rs in byc.items():
     sch=collections.defaultdict(list)
     for r in rs: sch[cred(r)].append(r)
     dr=[r for r in rs if r['draftYear']]
+    CPOS[c]={g:sorted([[r['name'],r['year'],r['stars'] or 0,cred(r),r['draftYear'],r.get('round'),r.get('overall'),round(r['pts'],1),round(r['exp'],1),round(r.get('_w',1),2)] for r in rs if r['pg']==g],key=lambda x:-(x[7]-x[8])) for g in G}
     coaches.append(dict(name=c,a=agg(rs),st=[[k]+v for k,v in stints.items()],sch=sorted([[k]+agg(v) for k,v in sch.items()],key=lambda x:-x[1]),
       pos={g:agg([r for r in rs if r['pg']==g]) for g in G},best=[addtag(r) for r in sorted(dr,key=lambda r:-r['pae'])[:15]],miss=[addtag(r) for r in sorted([r for r in rs if r['k']==8 and not r['draftYear']],key=lambda r:r['pae'])[:12]],
       w=sum(v[2] for v in stints.values()),l=sum(v[3] for v in stints.values()),cur=car[-1]['school'] if car else '',active=any(s['year']==2026 for s in car)))
@@ -788,3 +789,10 @@ for c in coaches:
 open(O+'an2.json','w').write(json.dumps(dict(heat=heat,adapt=adapt,nat=nat,cheat=cheat),separators=(',',':')))
 print('AN2',len(heat),len(adapt),nat)
 
+
+# v1.77 (JC Dec. 16): the players behind each coach's position grade, one small file per coach, loaded on tap
+import re as _re3
+_os0.makedirs(O+'cp',exist_ok=True)
+def _slug(n): return _re3.sub(r'[^a-z0-9]+','-',n.lower()).strip('-')
+for _c,_d in CPOS.items(): json.dump(_d,open(O+'cp/'+_slug(_c)+'.json','w'),separators=(',',':'))
+print('coach position files',len(CPOS))
