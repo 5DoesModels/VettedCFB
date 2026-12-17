@@ -1198,14 +1198,17 @@ function rfInfo(c){if(!c.rf)return null;const w=c.rf[0],l=c.rf[1],g=w+l;if(g<20)
 const lastLab=c=>c.now?'':c.last?`Last coached: ${c.last[0]}, ${c.last[1]}`:'';
 const CATL={all:'Overall',dev:'Development',rec:'Recruiting',lift:"Above his school's norm",win:'Winning',port:'Developing transfers',ret:'Players who left'};
 /* position grades: draft points above expected per player at that position, vs every coach with 5+ players there. 1-4 players: a preview of what it would be. */
-const PMIN=5;
+// Position grades (JC Dec. 16: Major Applewhite was an A+ DL developer off one 5-star pick in 5 players).
+// Now: 10+ players at the position to get a letter, and the per-player number counts 10 extra average players
+// (n+10 in the denominator), so one big pick can't carry a small sample to the top.
+const PMIN=10,PK=10;
 let _pg=null;
-function posPool(){if(_pg)return _pg;_pg={};for(const g of Object.keys(POS)){_pg[g]=D.coaches.map(c=>c.pos&&c.pos[g]&&c.pos[g][0]>=PMIN?(c.pos[g][3]-c.pos[g][4])/c.pos[g][0]:null).filter(v=>v!==null)}return _pg}
+function posPool(){if(_pg)return _pg;_pg={};for(const g of Object.keys(POS)){_pg[g]=D.coaches.map(c=>c.pos&&c.pos[g]&&c.pos[g][0]>=PMIN?(c.pos[g][3]-c.pos[g][4])/(c.pos[g][0]+PK):null).filter(v=>v!==null)}return _pg}
 const pctOf=(vals,v)=>{let b=0,e=0;for(const x of vals){if(x<v)b++;else if(x===v)e++}return 100*(b+.5*e)/vals.length};
 const ltrOf=p=>GCUT.find(x=>p>=x[0])[1];
-function posGrades(c){const P=posPool();return Object.keys(POS).map(g=>{const x=c.pos&&c.pos[g];if(!x||!x[0])return [g,null,0];const v=(x[3]-x[4])/x[0],p=pctOf(P[g],v);return [g,ltrOf(p),x[0],v,p,P[g].length,1+P[g].filter(y=>y>v).length,x[0]<PMIN]})}
-function posGradeRow(c){const pg=posGrades(c);if(!pg.some(x=>x[1]))return '';
-  return `<div style="grid-column:1/-1"><span style="width:100%"><b>Development by position</b><small>draft points above expected per player, vs every coach with ${PMIN}+ players at that position · faded = preview (fewer than ${PMIN} players so far) · tap a grade</small><span class="pgr">${pg.map(([g,l,n,,,,,pv])=>l?`<button type="button" class="gbtn pgc${pv?' prev':''}" data-why="pos:${g}|${esc(c.name)}">${gp(l)}<small>${g}${pv?` · needs ${PMIN-n}`:''}</small></button>`:`<span class="pgc" title="No players at this position"><span class="gp gN">–</span><small>${g}</small></span>`).join('')}</span></span></div>`}
+function posGrades(c){const P=posPool();return Object.keys(POS).map(g=>{const x=c.pos&&c.pos[g];if(!x||!x[0])return [g,null,0];const v=(x[3]-x[4])/(x[0]+PK);if(x[0]<PMIN)return [g,null,x[0],v,null,P[g].length,null,true];const p=pctOf(P[g],v);return [g,ltrOf(p),x[0],v,p,P[g].length,1+P[g].filter(y=>y>v).length,false]})}
+function posGradeRow(c){const pg=posGrades(c);if(!pg.some(x=>x[1]||x[7]))return '';
+  return `<div style="grid-column:1/-1"><span style="width:100%"><b>Development by position</b><small>draft points above expected per player, vs every coach with ${PMIN}+ players at that position · a dash means fewer than ${PMIN} players, too few to grade · tap a grade</small><span class="pgr">${pg.map(([g,l,n,,,,,pv])=>l?`<button type="button" class="gbtn pgc${pv?' prev':''}" data-why="pos:${g}|${esc(c.name)}">${gp(l)}<small>${g}${pv?` · needs ${PMIN-n}`:''}</small></button>`:`<span class="pgc" title="${n?`Only ${n} ${n===1?'player':'players'} at this position: too few to grade (${PMIN} needed)`:'No players at this position'}"><span class="gp gN">–</span><small>${g}${n?` · ${n} of ${PMIN}`:''}</small></span>`).join('')}</span></span></div>`}
 /* why this grade */
 function whyHTML(k,c){
   if(k.startsWith('pos:')){const g=k.slice(4),x=posGrades(c).find(y=>y[0]===g);const a=c.pos[g];
