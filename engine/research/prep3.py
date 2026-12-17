@@ -54,6 +54,30 @@ def coach(r):
     if r.get('draftYear'): y=min(y,r['draftYear']-1)
     y=max(y,r['year'])
     return HC.get((s,y)) or HC.get((s,y-1))
+# v1.78 (JC Dec. 16, "split like transfers"): a school's credit for a player is shared among the head coaches he played
+# for there, by playing time in each season (cseason.json from tpp.py). Ed Oliver at Houston: 2016 Tom Herman, 2017-18
+# Major Applewhite. No season data -> the old rule (one coach). COACHSPLIT=0 turns it off for tests.
+CS={} if _os0.environ.get('COACHSPLIT','1')=='0' else (json.load(open('/home/claude/concept/cseason.json')) if _os0.path.exists('/home/claude/concept/cseason.json') else {})
+def coach_shares(r):
+    o=r.get('_o',r); s=r.get('_cs') or cred(r)
+    ys=(CS.get(f"{o['name']}|{o['year']}|{o['committedTo']}") or {}).get(s)
+    if ys:
+        hi=min(2026,_tenure_end(o,s)); hi=min(hi,o['draftYear']-1) if o.get('draftYear') else hi
+        w=collections.Counter()
+        for y,x in ys:
+            if o['year']<=y<=hi:
+                c=HC.get((s,y)) or HC.get((s,y-1))
+                if c: w[c]+=x
+        T=sum(w.values())
+        if T>0: return {c:v/T for c,v in w.items()}
+    c=coach(r); return {c:1.0} if c else {}
+def coach_rows(r):
+    for c,w in coach_shares(r).items():
+        if w>=.999: yield c,r; continue
+        x=dict(r); x['_w']=r.get('_w',1)*w; x.setdefault('_o',r)
+        for f in ('pts','exp','pae'):
+            if x[f] is not None: x[f]=r[f]*w
+        yield c,x
 SA_SCH={'Army','Navy','Air Force'}   # service academies: military commitment, so draft results don't measure development
 SC=[r for r in P if r['exp'] is not None and not (not r['draftYear'] and any(m[1] and m[0]>=2025 for m in r['mv'])) and cred(r) not in SA_SCH]
 # Transfer credit (approved by JC, Nov 2026): a transfer's development is shared across the schools he played for,
@@ -124,7 +148,9 @@ for k,rs in byp.items():
     if k not in FBS or wn(rs)<150: continue
     full=[r for r in rs if r['year']<=2020]; ip=[r for r in rs if r['year']>2020]
     co=collections.defaultdict(list)
-    for r in rs: co[coach(r) or 'Unknown'].append(r)
+    for r0 in rs:
+        sh=list(coach_rows(r0)) or [('Unknown',r0)]
+        for c_,r in sh: co[c_].append(r)
     cos=sorted([[c]+agg(v)+[min(r['year'] for r in v)+2,min(2026,max(r['year'] for r in v)+2)] for c,v in co.items() if wn(v)>=20],key=lambda x:x[-2])
     dr=[r for r in rs if r['draftYear']]
     best=[addtag(r) for r in sorted(dr,key=lambda r:-r['pae'])[:8]]
@@ -146,9 +172,8 @@ def dpe(name,rs,yrs=None):
 progs.sort(key=lambda p:-(p['a'][3]-p['a'][4]))
 # coaches
 byc=collections.defaultdict(list)
-for r in SCX:
-    c=coach(r)
-    if c: byc[c].append(r)
+for r0 in SCX:
+    for c,r in coach_rows(r0): byc[c].append(r)
 coaches=[]; CPOS={}
 for c,rs in byc.items():
     if wn(rs)<int(_os.environ.get('CMIN','40')): continue  # grade-test switch (default 40 = official)

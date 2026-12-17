@@ -121,7 +121,7 @@
       "fitGrade": {
         "status": "graded",
         "grade": "B",
-        "score": 78.0,
+        "score": 78.1,
         "coverage": 75,
         "scope": "Recorded FBS career",
         "games": 276,
@@ -133,9 +133,9 @@
             "unit": "points",
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
-            "n": 170,
-            "percentile": 62.9,
-            "score": 77.76,
+            "n": 174,
+            "percentile": 63.2,
+            "score": 77.93,
             "weight": 35
           },
           {
@@ -155,9 +155,9 @@
             "unit": "%",
             "detail": "Career recorded FBS games through 2025, not an isolated current stint.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
-            "n": 170,
-            "percentile": 90.0,
-            "score": 94.0,
+            "n": 174,
+            "percentile": 90.2,
+            "score": 94.14,
             "weight": 15
           }
         ],
@@ -239,7 +239,7 @@
       "fitGrade": {
         "status": "graded",
         "grade": "B-",
-        "score": 71.1,
+        "score": 71.3,
         "coverage": 75,
         "scope": "Recorded FBS career",
         "games": 56,
@@ -251,9 +251,9 @@
             "unit": "points",
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
-            "n": 170,
-            "percentile": 55.3,
-            "score": 73.18,
+            "n": 174,
+            "percentile": 55.7,
+            "score": 73.45,
             "weight": 35
           },
           {
@@ -273,9 +273,9 @@
             "unit": "%",
             "detail": "Career recorded FBS games through 2025, not an isolated current stint.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
-            "n": 170,
-            "percentile": 51.5,
-            "score": 70.88,
+            "n": 174,
+            "percentile": 52.0,
+            "score": 71.21,
             "weight": 15
           }
         ],
@@ -703,7 +703,7 @@
       "fitGrade": {
         "status": "graded",
         "grade": "B",
-        "score": 75.3,
+        "score": 75.5,
         "coverage": 75,
         "scope": "Recorded FBS career",
         "games": 182,
@@ -715,9 +715,9 @@
             "unit": "points",
             "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
-            "n": 170,
-            "percentile": 80.0,
-            "score": 88.0,
+            "n": 174,
+            "percentile": 80.5,
+            "score": 88.28,
             "weight": 35
           },
           {
@@ -737,9 +737,9 @@
             "unit": "%",
             "detail": "Career recorded FBS games through 2025, not an isolated current stint.",
             "benchmark": "Historical Power-peer FBS coaching careers through 2025",
-            "n": 170,
-            "percentile": 75.0,
-            "score": 85.0,
+            "n": 174,
+            "percentile": 75.6,
+            "score": 85.34,
             "weight": 15
           }
         ],

@@ -286,3 +286,25 @@ for p in players:
     SH['|'.join([p['r']['name'], str(p['r']['year']), p['r']['committedTo']])] = {k: round(v, 4) for k, v in w.items() if v > 0}
 json.dump(SH, open(O + 'tshare.json', 'w'), separators=(',', ':'))
 print('SHARES', len(SH))
+
+# ---- v1.78 (JC Dec. 16, "split like transfers"): seasons at each school, weighted by playing time, so a school's credit
+# can be shared among the head coaches he played for there (Ed Oliver: Houston 2016 under Tom Herman, 2017-18 under
+# Major Applewhite). Within a school, each season counts by participation (the same workload + games-with-a-stat blend
+# as transfers); with no stats there (offensive linemen, missing data) every roster season counts the same.
+CS = {}
+for p in players:
+    r = p['r']; out = {}
+    for k in p['order']:
+        ys = p['seasons'].get(k) or []
+        if not ys: continue
+        u = {y: usage(r['pg'], use.get((nm(r['name']), k, y), collections.defaultdict(float))) for y in ys}
+        g = {y: box.get((nm(r['name']), k, y), 0) for y in ys}
+        tu, tg = sum(u.values()), sum(g.values())
+        if tu > 0 and tg > 0: w = {y: (u[y] / tu + g[y] / tg) / 2 for y in ys}
+        elif tu > 0: w = {y: u[y] / tu for y in ys}
+        elif tg > 0: w = {y: g[y] / tg for y in ys}
+        else: w = {y: 1 / len(ys) for y in ys}
+        out[k] = [[y, round(w[y], 4)] for y in ys if w[y] > 0]
+    if out: CS['|'.join([r['name'], str(r['year']), r['committedTo']])] = out
+json.dump(CS, open(O + 'cseason.json', 'w'), separators=(',', ':'))
+print('COACH SEASONS', len(CS))
