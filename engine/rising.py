@@ -14,7 +14,7 @@ def power(conf, year, school):
     return conf in P4 or (conf == 'Pac-12' and year <= 2023)
 
 # seasons: (school, year) -> [coach, wins, games, conf]; 2026 from the live records
-S = {}
+S = {}; G26 = {}
 for c in C:
     nm = f"{c['firstName']} {c['lastName']}"
     for s in c['seasons']:
@@ -24,7 +24,11 @@ for c in C:
             r = REC26.get(s['school'])
             if not r: continue
             w, g = r['total']['wins'], r['total']['games']
-            if key not in S or S[key][2] < 1: S[key] = [nm, w, g, r['conference'], r['expectedWins']]
+            # v1.79 (Dec. 22): CFBD now lists bowl interims for 2026 (Walt Bell, 1 game at Western Michigan). The season
+            # belongs to the coach who led the most games, not whichever coach is read first.
+            cg = s['games'] or 0
+            if key not in S or S[key][2] < 1 or cg > G26.get(key, -1):
+                S[key] = [nm, w, g, r['conference'], r['expectedWins']]; G26[key] = cg
         elif g > (S.get(key, [None, 0, -1])[2]):
             S[key] = [nm, s['wins'] or 0, g, s.get('conference'), None]
 BY = collections.defaultdict(list)            # coach -> [(year, school, w, g, conf, xw)]

@@ -30,7 +30,7 @@ def add(name, problems, checked, note=''):
 # Same player at the same pick and college, listed under another name by nflverse (checked Dec. 22, 2026). Anything else that
 # differs is reported. 'unverified' entries still need a second source.
 NAME_VARIANTS = {(2019, 39): 'Sean Murphy-Bunting', (2021, 61): "Carlos 'Boogie' Basham", (2007, 79): 'Mike Sims-Walker',
-                 (2015, 248): 'Ryan Murphy', (2023, 182): "Tre'Vius Hodges-Tomlinson", (2022, 140): 'Zach Tom (nflverse: Zach Bako-Bewele; unverified)'}
+                 (2015, 248): 'Ryan Murphy', (2023, 182): "Tre'Vius Hodges-Tomlinson", (2022, 140): 'Zach Tom (nflverse: Zach Bako-Bewele; verified Dec. 22, engine/fixes/verified_dec22.json)'}
 P = json.load(open(POOL))['players']
 NV = {(int(r['season']), int(r['pick'])): r for r in csv.DictReader(open(NFLV))}
 prob = []; n = 0
@@ -45,18 +45,20 @@ for r in P:
 add('draft facts vs nflverse', prob, n, 'name mismatches at the same draft slot')
 
 # 2. coach credit within tenure
-# Known and reported to JC on Dec. 22, 2026 (no fix yet: model changes are on hold). Listed as 'known', not failures.
-#  - Old Dominion class of 2020 credited to Bobby Wilder: ODU played no 2020 season, so credit fell back to the last coach.
-#  - Idaho class of 2018 credited to Paul Petrino: our coach list ends at 2017 because Idaho left FBS; his later years are unverified here.
-KNOWN = {('Bobby Wilder', 'Old Dominion', 2020), ('Paul Petrino', 'Idaho', 2018)}   # coach position files list each credited player and the school
+# Coaches whose tenure continued outside FBS (CFBD lists FBS seasons only); sources in engine/fixes/verified_dec22.json.
+VF = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'engine', 'fixes', 'verified_dec22.json')))
+EXTRA = collections.defaultdict(list)
+for t in VF['non_fbs_tenure']: EXTRA[(t['coach'], t['school'])].append((t['start'], t['end']))   # coach position files list each credited player and the school
 C = {c['name']: c for c in D['coaches'] + D.get('pcoaches', [])}
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
-prob = []; n = 0; known = 0
+prob = []; n = 0
 for name, c in C.items():
     f = f'{SITE}/cp/{slug(name)}.json'
     if not os.path.exists(f): continue
     st = collections.defaultdict(list)
     for s in c.get('st') or []: st[s[0]].append((s[1], s[2]))
+    for (cn, sc), v in EXTRA.items():
+        if cn == name: st[sc] += v
     for g, rows in json.load(open(f)).items():
         for x in rows:
             n += 1; nm, cls, school, dy = x[0], x[1], x[3], x[4]
@@ -64,9 +66,8 @@ for name, c in C.items():
             if not spans: prob.append(f'{name}: {nm} ({cls}) credited at {school}, where he never coached'); continue
             last = (dy - 1) if dy else 2026
             if not any(a <= last and b >= cls for a, b in spans):
-                if (name, school, cls) in KNOWN: known += 1; continue
                 prob.append(f'{name}: {nm} (class {cls}, {school}, last season {last}) outside his tenure {spans}')
-add('coach credit within tenure', prob, n, f'{known} known items reported Dec. 22 (Old Dominion 2020, Idaho 2018)')
+add('coach credit within tenure', prob, n)
 
 # 3. duplicates
 cnt = collections.Counter((nn(r['name']), r['year'], r['committedTo']) for r in P)

@@ -1,0 +1,33 @@
+{
+  "_about": "Accuracy audit findings, Dec. 22, 2026. Each needs two agreeing sources. 'action' says what changed on the site.",
+  "canceled_seasons": [
+    {"school": "Old Dominion", "year": 2020, "head_coach": "Ricky Rahne",
+     "finding": "ODU canceled its 2020 season (Aug. 10, 2020). Bobby Wilder resigned Dec. 2, 2019; Rahne was hired Dec. 9, 2019, before the class of 2020 signed. The build gave 2020 to the previous coach because CFBD lists Rahne with 0 games.",
+     "action": "Fixed in prep3.py (v1.79): a canceled season belongs to that year's head coach. Class of 2020 credit moves from Wilder to Rahne.",
+     "sources": ["https://en.wikipedia.org/wiki/2020_Old_Dominion_Monarchs_football_team",
+                 "https://odu.edu/news/2019/12/ricky_rahne_named_od",
+                 "https://www.inquirer.com/college-sports/penn-state/penn-state-nittany-lions-recruiting-class-of-2020-tight-end-theo-johnson-canada-20191209.html",
+                 "https://fbschedules.com/old-dominion-announces-cancellation-of-2020-football-season/"]},
+    {"school": "UConn", "year": 2020, "head_coach": "Randy Edsall",
+     "finding": "Also a canceled 2020 season with a 0-game coach in CFBD. Same coach in 2019, so nothing changes.",
+     "action": "None needed.",
+     "sources": ["https://www.cbssports.com/college-football/news/old-dominion-latest-fbs-team-to-cancel-2020-college-football-season-amid-covid-19-concerns",
+                 "https://wkuherald.com/14707/sports/conference-usa-school-announces-cancellation-of-fall-sports-season/"]}
+  ],
+  "non_fbs_tenure": [
+    {"coach": "Paul Petrino", "school": "Idaho", "start": 2013, "end": 2021,
+     "finding": "Petrino coached Idaho for nine seasons, 2013-2021. Idaho moved to FCS (Big Sky) in 2018, so CFBD's FBS coach list stops at 2017. Crediting him for the class of 2018 is correct.",
+     "action": "None to grades. The audit now knows his full tenure.",
+     "sources": ["https://en.wikipedia.org/wiki/Paul_Petrino",
+                 "https://govandals.com/news/2021/11/18/idaho-athletics-announces-leadership-change-for-vandal-football.aspx",
+                 "https://www.espn.com/college-football/story/_/id/32663388/paul-petrino-retained-head-football-coach-idaho-season"]}
+  ],
+  "draft_name_checks": [
+    {"year": 2022, "overall": 140, "site": "Zach Tom", "nflverse": "Zach Bako-Bewele",
+     "finding": "Pick 140 in 2022 was Zach Tom, OL, Wake Forest, to Green Bay. The site is right; nflverse's name field is wrong.",
+     "action": "None. Recorded so the audit accepts it.",
+     "sources": ["https://www.packers.com/news/2022-nfl-draft-packers-select-wake-forest-ol-zach-tom-in-fourth-round-no-140-ove",
+                 "https://godeacs.com/news/2022/4/30/football-tom-chosen-in-fourth-round-by-packers",
+                 "https://en.wikipedia.org/wiki/Zach_Tom"]}
+  ]
+}
