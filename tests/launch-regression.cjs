@@ -234,7 +234,7 @@ assert.equal(run("askConsume(new Date('2026-12-14T11:00:00Z'))"),false);
 assert.equal(run("askUsage(new Date('2026-12-15T00:00:00Z')).used"),0);
 assert.equal(run("askConsume(new Date('2026-12-15T00:00:00Z'))"),true);
 console.log('PASS exact prompt parsing, overlap aliases, unsupported handling, actual filtered WR/overall metrics, 10/day UTC reset');
-const cv=j('playoffFieldCoverage(P.field)');assert.deepEqual([cv.n,cv.matched,cv.missing,cv.regular,cv.regularMissing],[1368,1113,255,499,37]);
+const cv=j('playoffFieldCoverage(P.field)');assert.deepEqual([cv.n,cv.matched,cv.missing,cv.regular,cv.regularMissing],[1368,1113,255,501,37]);   // Dec. 22 refresh: 2 more regular-season playoff players have CFBD records
 assert.equal(P.field.length,12);for(const p of P.field){assert.equal(p.n,p.home+p.transfer+p.juco+p.none);assert.equal(p.c.n,p.c.home+p.c.transfer+p.c.juco+p.c.none);assert.ok(D.progs.some(x=>x.name===p.t));assert.ok(Math.abs(100*p.transfer/(p.n-p.none)-p.tr)<0.051);}
 console.log('PASS all 12 field roster/contributor group counts, actual transfer denominator, every report exists, total coverage');
 context.app={innerHTML:''};const elements={poy:{value:'2025'},poth:{innerHTML:''},pocovhelp:{},'playoff-method':{open:false,scrollIntoView(){},querySelector(){return {focus(){}}}}};

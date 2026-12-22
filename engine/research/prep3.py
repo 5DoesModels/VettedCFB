@@ -2,7 +2,7 @@ import json, collections, sys
 import os as _os0
 E=sys.argv[1]; O=_os0.environ.get('OUT','/home/claude/concept/')
 X=json.load(open(E+'/data/pool2.json')); P=X['players']; C=json.load(open(E+'/data/coaches.json')); PO=json.load(open(E+'/data/portal.json'))
-HC={}; HG={}; FBS=set(); CAREER={}; CONF={}
+HC={}; HG={}; FBS=set(); CAREER={}; CONF={}; ZG={}
 for c in C:
     nm=f"{c['firstName']} {c['lastName']}"; ss=[]
     for s in c['seasons']:
@@ -11,7 +11,13 @@ for c in C:
             if g>HG.get(key,-1): HC[key]=nm; HG[key]=g
             ss.append(s)
         if s['year'] in (2025,2026): FBS.add(s['school'])
+        if g==0 and s['year']<2026: ZG.setdefault(key,nm)
     if ss: CAREER[nm]=ss
+# v1.79 (accuracy audit Dec. 22, sources in engine/fixes/canceled_seasons.json): a season the school canceled (0 games,
+# e.g. Old Dominion 2020) belongs to that year's head coach, not the previous one. Only used when no coach played games.
+# A canceled season has no playing time, so it carries no weight when credit is split by playing time (coach_shares).
+CANCELED={k for k in ZG if k not in HC}
+for k in CANCELED: HC[k]=ZG[k]
 # v1.37 (JC, Nov. 22): interim head coaches. In a season with a mid-season change, a coach who took over and did not stay
 # (no season at that school the year before or the year after) gets no credit; the head coach who started that season does.
 _byk=collections.defaultdict(list); _cy=collections.defaultdict(set)
@@ -65,7 +71,7 @@ def coach_shares(r):
         hi=min(2026,_tenure_end(o,s)); hi=min(hi,o['draftYear']-1) if o.get('draftYear') else hi
         w=collections.Counter()
         for y,x in ys:
-            if o['year']<=y<=hi:
+            if o['year']<=y<=hi and (s,y) not in CANCELED:
                 c=HC.get((s,y)) or HC.get((s,y-1))
                 if c: w[c]+=x
         T=sum(w.values())
