@@ -790,7 +790,7 @@ for Y in range(2021,2027):
     tin=collections.Counter(p['destination'] for p in PO if p['season']==Y and p['destination'])
     hs=collections.Counter(r['committedTo'] for r in P if r['year']==Y and r['recruitType']=='HighSchool')
     a_=b_=0
-    for k in FBS:
+    for k in sorted(FBS):   # sorted: same output every run (Dec. 22 reproducibility fix)
         ti,hi=tin.get(k,0),hs.get(k,0)
         if ti+hi==0: continue
         a_+=ti; b_+=hi

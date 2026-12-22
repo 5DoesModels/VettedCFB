@@ -1,0 +1,65 @@
+[
+ {
+  "name": "Adam Gotsis",
+  "cls": 2012,
+  "school": "Georgia Tech",
+  "pos": "DT",
+  "was": "OT",
+  "source": "https://www.espn.com/blog/ncfrecruiting/on-the-trail/insider/post/_/id/6448",
+  "note": "ESPN recruiting: 'a 6-foot-4, 295-pound defensive tackle'"
+ },
+ {
+  "name": "A'Shawn Robinson",
+  "cls": 2013,
+  "school": "Alabama",
+  "pos": "DT",
+  "was": "OT",
+  "source": "https://www.espn.com/college-sports/football/recruiting/player/_/id/138708/ashawn-robinson",
+  "note": "ESPN profile: Defensive Tackle; Rivals No. 4 DT/DL"
+ },
+ {
+  "name": "Jaylon Moore",
+  "cls": 2016,
+  "school": "Western Michigan",
+  "pos": "OT",
+  "was": "TE",
+  "source": "https://michiganpreps.rivals.com/news/2016-ol-jaylon-moore-jumped-in-the-boat",
+  "note": "Rivals: '2016 OL Jaylon Moore'"
+ },
+ {
+  "name": "Dillon Radunz",
+  "cls": 2016,
+  "school": "North Dakota State",
+  "pos": "OT",
+  "was": "SDE",
+  "source": "https://en.wikipedia.org/wiki/Dillon_Radunz",
+  "note": "'A 2-star offensive tackle recruit'; NDSU signing list OL"
+ },
+ {
+  "name": "Wesley Williams",
+  "cls": 2022,
+  "school": "Duke",
+  "pos": "SDE",
+  "was": "TE",
+  "source": "https://goduke.com/news/2021/12/15/football-welcomes-16-member-class-on-signing-day",
+  "note": "Duke signing list: DE; four-year HS starter at DE"
+ },
+ {
+  "name": "LaJuan Ramsey",
+  "cls": 2002,
+  "school": "USC",
+  "pos": "DT",
+  "was": "TE",
+  "source": "https://usctrojans.com/news/2002/2/6/2002_football_signees",
+  "note": "USC signing list: DL (two-way lineman in HS); moderate confidence, no recruiting-service page found"
+ },
+ {
+  "name": "Linval Joseph",
+  "cls": 2007,
+  "school": "East Carolina",
+  "pos": "DT",
+  "was": "OT",
+  "source": "https://en.wikipedia.org/wiki/Linval_Joseph",
+  "note": "Rivals' 44th-ranked defensive tackle nationally"
+ }
+]

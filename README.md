@@ -4,7 +4,7 @@
 
 - **Website (preview, hidden from search engines):** https://vettedcfb.5models.workers.dev
 - **Data range:** recruiting classes 2002–2026 (graded 2002–2023), NFL Drafts 2003–2026, transfer portal 2021–2026
-- **Methodology:** version 1.2 (last-school credit; per-player program grades). Recruiting and draft linkage last rebuilt Dec. 11, 2026; season results through Nov. 29; 2027 commitment snapshot Nov. 30. Source refresh dates differ from release dates. See the site's Methods and Data Coverage pages.
+- **Methodology:** version 1.5 (credit shared by playing time between schools and head coaches; draft points from NFL career value). Recruiting and draft linkage last rebuilt Dec. 11, 2026; season results through Nov. 29; 2027 commitment snapshot Nov. 30. Source refresh dates differ from release dates. See the site's Methods and Data Coverage pages.
 
 ## What the numbers measure
 
@@ -20,7 +20,7 @@ Vetted CFB compares players' NFL Draft outcomes with expectations based on their
   - `pull_*.py` – data pulls (need a CFBD API key in `~/cfbd_key.txt` or `CFBD_KEY`; keys are never committed)
   - `setaside.json` – players left out of grading (careers cut short); `flips_2027.json` – manual 2027 commitment fixes
 
-Raw data files and API keys are not committed. The 2027 roster center covers 138 programs; 127 currently have historical development report cards. Missing ratings and missing development grades are not treated as zero.
+Raw data files and API keys are not committed (CollegeFootballData.com terms do not allow publishing raw API data). To rebuild everything from a fresh workspace see `engine/bootstrap/README.md`. The 2027 roster center covers 138 programs; 127 currently have historical development report cards. Missing ratings and missing development grades are not treated as zero.
 
 ## Data sources
 
