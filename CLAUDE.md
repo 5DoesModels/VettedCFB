@@ -24,6 +24,9 @@ node tests/launch-regression.cjs && node tests/browser-smoke.cjs
 python3 -m http.server 8799 -d site &           # then:
 python3 tests/ask_bank.py && python3 tests/live_check.py http://localhost:8799/ && python3 tests/accuracy_audit.py
 ```
+- Skills: `.claude/skills/vetted-release` and `.claude/skills/vetted-data-verify` are the saved copies (Claude Code loads them from the repo). If the account copies are lost, re-propose them from these files.
+- Release report: `engine/bootstrap/attribution_report.py OLD NEW --md --csv` (grades, scores, credit moves) and `position_grades_diff.cjs` (position letters).
+- The 2026 season snapshot (rising list, hire-fit cards) is held as published unless `REFRESH_SEASON=1`; refreshing it needs the "through Nov. 29" labels updated.
 - Data-only details and licensing: `engine/bootstrap/README.md`. Inputs fingerprint: `python3 engine/bootstrap/manifest.py check`.
 - `tests/launch-regression.cjs` contains snapshot numbers (hire history counts, What's new text). When data changes them on purpose, update the expected values in the same commit.
 - **Release:**

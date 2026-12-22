@@ -28,14 +28,20 @@ python3 rising.py $E > /tmp/b_rising.log
 
 # site files
 mkdir -p "$SITE/f" "$SITE/cp"
-for f in an2 data dp4 juco lb nfl pred rising search stay3 tags tr; do cp "$C/$f.json" "$SITE/$f.json"; done
+for f in an2 data dp4 juco lb nfl pred search stay3 tags tr; do cp "$C/$f.json" "$SITE/$f.json"; done
+# The 2026 season snapshot (coach rising list and hire-fit cards) is labeled "through Nov. 29" on the site. It stays as
+# published unless REFRESH_SEASON=1, which also needs those date labels in index.html updated (JC decision, Dec. 22).
+if [ "${REFRESH_SEASON:-0}" = "1" ]; then cp "$C/rising.json" "$SITE/rising.json"; fi
 cp -r "$C/f/." "$SITE/f/"
 rm -f "$SITE"/cp/*.json; cp "$C"/cp/*.json "$SITE/cp/"
 for f in /tmp/p15/cp/*.json; do b=$(basename "$f"); [ -e "$SITE/cp/$b" ] || cp "$f" "$SITE/cp/"; done
 python3 "$R/studies.py" $E "$SITE" > /tmp/b_studies.log
 python3 "$R/coverage.py" $E "$SITE" > /tmp/b_coverage.log
 python3 "$R/playoff.py" $E/data /root/cfbd_pull /home/claude/foundation/raw_box "$SITE/data.json" "$SITE/playoff.json" > /tmp/b_playoff.log
-python3 "$R/hire_evidence.py" "$SITE" > /tmp/b_hev.log
-python3 "$R/hire_fit_grades.py" "$SITE" > /tmp/b_hfg.log
+# Hire-fit grades: same 2026 season snapshot rule as rising.json above.
+if [ "${REFRESH_SEASON:-0}" = "1" ]; then
+  python3 "$R/hire_evidence.py" "$SITE" > /tmp/b_hev.log
+  python3 "$R/hire_fit_grades.py" "$SITE" > /tmp/b_hfg.log
+fi
 python3 "$R/apply_hires.py" "$SITE" > /tmp/b_hires.log          # must stay last: current head coaches from hires.json
 echo "BUILD OK -> $SITE"
