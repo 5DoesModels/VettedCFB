@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Full Vetted CFB build: engine data -> site files.  Usage: engine/bootstrap/build.sh [SITE_DIR]
+#   SITE_DIR defaults to the repo's site/. Pass a scratch copy (e.g. /tmp/site_rebuild) to compare with what is published.
+# Requires engine/bootstrap/setup_workspace.sh first. Logs go to /tmp/b_*.log. Stops on the first error.
+set -euo pipefail
+export PYTHONHASHSEED=0     # identical output on every run (set and dict order)
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+SITE="${1:-$REPO/site}"
+E=/home/claude/vetted-cfb/engine
+C=/home/claude/concept
+R="$REPO/engine/research"
+
+# engine: expected/actual draft points per signee
+(cd "$E" && python3 model2.py > /tmp/b_model2.log)
+cd "$C"
+python3 "$R/moveup_credit.py" $E/data/pool2.json $E/data/coaches.json /home/claude/foundation/raw_box /root/cfbd_pull $E/data/mu.json > /tmp/b_mu.log
+python3 prep3.py $E > /tmp/b_prep3a.log          # first pass writes data.json that tpp reads
+python3 tpp.py $E > /tmp/b_tpp.log               # transfer shares + coach seasons by playing time
+python3 prep3.py $E > /tmp/b_prep3.log           # official grades
+rm -rf /tmp/p15 && mkdir -p /tmp/p15/f /tmp/p15/cp
+CMIN=15 OUT=/tmp/p15/ python3 prep3.py $E > /tmp/b_p15.log      # provisional coaches (15-39 graded players)
+python3 "$R/provisional.py" $C/data.json /tmp/p15/data.json > /tmp/b_prov.log
+python3 pred.py $E > /tmp/b_pred.log
+python3 tags.py $E > /tmp/b_tags.log
+python3 nfl.py > /tmp/b_nfl.log
+python3 roster.py $E > /tmp/b_roster.log
+python3 rising.py $E > /tmp/b_rising.log
+
+# site files
+mkdir -p "$SITE/f" "$SITE/cp"
+for f in an2 data dp4 juco lb nfl pred rising search stay3 tags tr; do cp "$C/$f.json" "$SITE/$f.json"; done
+cp -r "$C/f/." "$SITE/f/"
+rm -f "$SITE"/cp/*.json; cp "$C"/cp/*.json "$SITE/cp/"
+for f in /tmp/p15/cp/*.json; do b=$(basename "$f"); [ -e "$SITE/cp/$b" ] || cp "$f" "$SITE/cp/"; done
+python3 "$R/studies.py" $E "$SITE" > /tmp/b_studies.log
+python3 "$R/coverage.py" $E "$SITE" > /tmp/b_coverage.log
+python3 "$R/playoff.py" $E/data /root/cfbd_pull /home/claude/foundation/raw_box "$SITE/data.json" "$SITE/playoff.json" > /tmp/b_playoff.log
+python3 "$R/hire_evidence.py" "$SITE" > /tmp/b_hev.log
+python3 "$R/hire_fit_grades.py" "$SITE" > /tmp/b_hfg.log
+python3 "$R/apply_hires.py" "$SITE" > /tmp/b_hires.log          # must stay last: current head coaches from hires.json
+echo "BUILD OK -> $SITE"

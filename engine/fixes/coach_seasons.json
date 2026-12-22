@@ -1,0 +1,56 @@
+[
+ {
+  "first": "Robb",
+  "last": "Akey",
+  "school": "Idaho",
+  "conference": "Western Athletic",
+  "teamId": 70,
+  "seasons": [
+   [
+    2007,
+    12,
+    1,
+    11,
+    -17.06
+   ],
+   [
+    2008,
+    12,
+    2,
+    10,
+    -19.87
+   ],
+   [
+    2009,
+    13,
+    8,
+    5,
+    -4.73
+   ],
+   [
+    2010,
+    13,
+    6,
+    7,
+    -2.77
+   ],
+   [
+    2011,
+    12,
+    2,
+    10,
+    -13.24
+   ],
+   [
+    2012,
+    8,
+    1,
+    7,
+    -17.38
+   ]
+  ],
+  "fields": "year,games,wins,losses,srs",
+  "source": "https://www.sports-reference.com/cfb/schools/idaho/index.html",
+  "note": "Missing from CFBD /coaches. 2012: fired after 1-7 (Jason Gesser interim 0-4). Added Dec. 16, 2026 (W-L), SRS Dec. 16."
+ }
+]

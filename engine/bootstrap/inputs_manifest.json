@@ -1,0 +1,1945 @@
+{
+"files": {
+"BOX/gp_2009_postseason_1.json": {
+"bytes": 425402,
+"records": 34,
+"sha256": "5ce2862aae4f69f1da7c2a23dcb8082851393268661ad30c339ef451de507a4b"
+},
+"BOX/gp_2009_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2009_regular_1.json": {
+"bytes": 1049413,
+"records": 78,
+"sha256": "d5b602ba77a03388dab7012362f2bba7cbbb594b9ea3c0d8b2e3b64ac0314c36"
+},
+"BOX/gp_2009_regular_10.json": {
+"bytes": 717762,
+"records": 56,
+"sha256": "f731fcd7da6984d2e8ffa67030068a410b53b67a8954e91a0abd35b5e089bffa"
+},
+"BOX/gp_2009_regular_11.json": {
+"bytes": 762870,
+"records": 60,
+"sha256": "f615370fb4ae7f461befed6b16f09c03d9277ec78ee8c5387d0a91994d92cb29"
+},
+"BOX/gp_2009_regular_12.json": {
+"bytes": 670801,
+"records": 53,
+"sha256": "26da922ce97974aeaca7e97aa0b4ac058aa45ee302d6030fe695da3c2e8bc514"
+},
+"BOX/gp_2009_regular_13.json": {
+"bytes": 612895,
+"records": 49,
+"sha256": "7003be7f3bcf8d57ba460051c0ff051704c01dc9944f4d56f56589cfce10e969"
+},
+"BOX/gp_2009_regular_14.json": {
+"bytes": 202645,
+"records": 17,
+"sha256": "bbf9484266c85d038e585bd92d8094d0cc11c52db02cc0abaf6573b2603bf086"
+},
+"BOX/gp_2009_regular_15.json": {
+"bytes": 9860,
+"records": 1,
+"sha256": "6da01ec72818f8ac5605c1cc4ab8110397d6f83123f6fe983435aa476689eafc"
+},
+"BOX/gp_2009_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2009_regular_2.json": {
+"bytes": 826318,
+"records": 62,
+"sha256": "6b412720e141366281aab05d910b63b8bd8f53e783e38a0111df49c23d58e66f"
+},
+"BOX/gp_2009_regular_3.json": {
+"bytes": 838699,
+"records": 64,
+"sha256": "24bf556af526d0f25f93053ac389c4bc943ad5b23bd3f4eb42fff8b6563d05de"
+},
+"BOX/gp_2009_regular_4.json": {
+"bytes": 793042,
+"records": 61,
+"sha256": "a64a08637e1e7e72ae600bd0712566df90a9d4c6b292743f9be5bdd15b0aebc0"
+},
+"BOX/gp_2009_regular_5.json": {
+"bytes": 655591,
+"records": 52,
+"sha256": "389deb52a232e29f715aa93d023ec83f398ce6d9a87c1ea961a5ec5fff0ec0e4"
+},
+"BOX/gp_2009_regular_6.json": {
+"bytes": 715820,
+"records": 55,
+"sha256": "eb18e88e5309e10dc38ad4c480fff9b79048fc584f3634ea8b66066e02f65efb"
+},
+"BOX/gp_2009_regular_7.json": {
+"bytes": 717408,
+"records": 55,
+"sha256": "f11958a68b6b9962c8d807175d1c90991a10d3f483e28af79043d750282735d0"
+},
+"BOX/gp_2009_regular_8.json": {
+"bytes": 725998,
+"records": 56,
+"sha256": "642c21208107e694456b74287a10b69dda0ea8054afc3a85d780babc0683b5de"
+},
+"BOX/gp_2009_regular_9.json": {
+"bytes": 705256,
+"records": 55,
+"sha256": "1c9d57981d2355ba308fb6f7f38f37541202b91991d8808695131d61ed6545c9"
+},
+"BOX/gp_2010_postseason_1.json": {
+"bytes": 453702,
+"records": 35,
+"sha256": "0d0e53f6a0a67a425c9a47506a368aa1d2a63cebe1f3faf2dd1515542b033bbf"
+},
+"BOX/gp_2010_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2010_regular_1.json": {
+"bytes": 1045992,
+"records": 78,
+"sha256": "6489a395b62eefdd2f1ffc75b12714dec2f91df10244f9d27a627ce78ac2e9a6"
+},
+"BOX/gp_2010_regular_10.json": {
+"bytes": 710775,
+"records": 55,
+"sha256": "3a13d897ee6dd3831023313ebada920858ae677df597bb1b9fd7e5e5d55c212a"
+},
+"BOX/gp_2010_regular_11.json": {
+"bytes": 724945,
+"records": 56,
+"sha256": "17840df3c0b9c04822ce80d2f3b0ee09050d620d243845af9b6faa313bac48e8"
+},
+"BOX/gp_2010_regular_12.json": {
+"bytes": 733366,
+"records": 56,
+"sha256": "1ba8de9ee369346e24eed286e1e8e3ebf351c5b2b2ab4a1ee606c9bc5666f492"
+},
+"BOX/gp_2010_regular_13.json": {
+"bytes": 686394,
+"records": 54,
+"sha256": "c6859f5ec2fc298089fe56a5f33e5e5f61ea8c11467b10f2c568985cbc59dcf6"
+},
+"BOX/gp_2010_regular_14.json": {
+"bytes": 237806,
+"records": 19,
+"sha256": "8db0f915f8b68eeab8839309854d13c5057e2c3a4e5f275feeebf6dcc8bce74a"
+},
+"BOX/gp_2010_regular_15.json": {
+"bytes": 10271,
+"records": 1,
+"sha256": "5f7c230e99d11c4f10d4022b2ff25e743210b0c4db74e6d58fa94d56208c15a6"
+},
+"BOX/gp_2010_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2010_regular_2.json": {
+"bytes": 936964,
+"records": 70,
+"sha256": "216db9802b9131c84c371091e85ac85276f276103da44a90996120206f392b42"
+},
+"BOX/gp_2010_regular_3.json": {
+"bytes": 754049,
+"records": 58,
+"sha256": "ff431d5f87698243b81391703e4176285b4b7d1e387ca4422bf9ff0c6cfb5f9f"
+},
+"BOX/gp_2010_regular_4.json": {
+"bytes": 759989,
+"records": 58,
+"sha256": "62964c866bb83502c7ea91f528a8d0f0330834f19cc20b10799a934237243fcb"
+},
+"BOX/gp_2010_regular_5.json": {
+"bytes": 680909,
+"records": 52,
+"sha256": "416825485a3007d8a5f39ff9b6b4cdd617c219fdd0997d7429832088989f0bc7"
+},
+"BOX/gp_2010_regular_6.json": {
+"bytes": 730137,
+"records": 55,
+"sha256": "7dd01b862e39f359ab4006989068e108281495b9821e87b344d1f35c4bb98a69"
+},
+"BOX/gp_2010_regular_7.json": {
+"bytes": 706813,
+"records": 55,
+"sha256": "d32096a951440b57144b0c1a47a6e227dfdf464822fc07e315265a5b52bb5030"
+},
+"BOX/gp_2010_regular_8.json": {
+"bytes": 669280,
+"records": 51,
+"sha256": "0977179d20fdd5b6cc09aa89f586abef416cf7c1dfc8f80135b9f86adf75468a"
+},
+"BOX/gp_2010_regular_9.json": {
+"bytes": 702999,
+"records": 55,
+"sha256": "c5678588c67370034cd7de59dcf08f2a1a58be0ec3579ff0e7bc5d7ad2f6ed22"
+},
+"BOX/gp_2011_postseason_1.json": {
+"bytes": 448369,
+"records": 35,
+"sha256": "402c86f482c7fd4bfd8a0ae5037bea7e1738aa62096f33279f5e185a7f28f016"
+},
+"BOX/gp_2011_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2011_regular_1.json": {
+"bytes": 1024510,
+"records": 77,
+"sha256": "ad3a8fb8ae68d9f0e0705de38d6010d68a81e3f0a8ae26ba48437fb52f0e276c"
+},
+"BOX/gp_2011_regular_10.json": {
+"bytes": 680211,
+"records": 53,
+"sha256": "7f3e887de44f810c41ae7da8515e78239b14ded195844650f88d1a5c96d3aa34"
+},
+"BOX/gp_2011_regular_11.json": {
+"bytes": 715306,
+"records": 57,
+"sha256": "c9880220bbe650eb58caaf2b023a0e353fa782942225d6a2520381acc3c4ff56"
+},
+"BOX/gp_2011_regular_12.json": {
+"bytes": 761526,
+"records": 60,
+"sha256": "5e2ffd2b3fe7ba83312be7771c2e5feba59fee2bc597272033af46bb10ed7a15"
+},
+"BOX/gp_2011_regular_13.json": {
+"bytes": 637775,
+"records": 50,
+"sha256": "8674c9839a921f9ce6d4af80df7530a0b590e960ce1594f9e05478707f25f99f"
+},
+"BOX/gp_2011_regular_14.json": {
+"bytes": 253236,
+"records": 20,
+"sha256": "45f96007d72c63cf0c909e0ec0f6727badffdf196b2f5357dbe18278440c9bf9"
+},
+"BOX/gp_2011_regular_15.json": {
+"bytes": 10020,
+"records": 1,
+"sha256": "82b0dd38c30e141318510dbc2189d9713132ab18b9575adca0edb126ae0d1b59"
+},
+"BOX/gp_2011_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2011_regular_2.json": {
+"bytes": 860269,
+"records": 65,
+"sha256": "28c92a83a27e71e3d84f1310f53154adf55b92ca1bbf90c410aec446532173b4"
+},
+"BOX/gp_2011_regular_3.json": {
+"bytes": 842607,
+"records": 64,
+"sha256": "2df6482c218c454b44222d8aaca561891588c4a6bbe826a9ed1eefc4ff6b4a18"
+},
+"BOX/gp_2011_regular_4.json": {
+"bytes": 787574,
+"records": 60,
+"sha256": "5196bf52681f7798d50da3aea371f5bd162e1264b7755c489648be1955761048"
+},
+"BOX/gp_2011_regular_5.json": {
+"bytes": 705051,
+"records": 55,
+"sha256": "b6d6e3c96aa8f008f84d0493e3ea4bfc6d0367ffe24b2002bdd480af6f2f8e44"
+},
+"BOX/gp_2011_regular_6.json": {
+"bytes": 690680,
+"records": 52,
+"sha256": "9f4d99795db2c484c8d5bafb5484694b42eeaa99d10623812cf12f944588db59"
+},
+"BOX/gp_2011_regular_7.json": {
+"bytes": 640262,
+"records": 50,
+"sha256": "a59addbe5226bf986e041266914638b658bc68fc801ff22e28811700bd6b2ec8"
+},
+"BOX/gp_2011_regular_8.json": {
+"bytes": 678727,
+"records": 52,
+"sha256": "da4eef2b0785ee98a66a3afd418dedb677d5dc38b88f5e185c6d7b3dd9a04236"
+},
+"BOX/gp_2011_regular_9.json": {
+"bytes": 695340,
+"records": 54,
+"sha256": "b895d37d1a3710bd9408d5f993aabfd27e7a5d7492ba9b90679b60810cbe8a64"
+},
+"BOX/gp_2012_postseason_1.json": {
+"bytes": 436945,
+"records": 35,
+"sha256": "76de50c7c2174f5f55b71339c891edd8f17edc032d11aa50160bc7973943392e"
+},
+"BOX/gp_2012_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2012_regular_1.json": {
+"bytes": 993628,
+"records": 76,
+"sha256": "cf977a4c9e8f5ed3b0997121f39f855d5ec185324d769906a2b5dad9b6aced66"
+},
+"BOX/gp_2012_regular_10.json": {
+"bytes": 712424,
+"records": 56,
+"sha256": "c1cd050580c2b756a91f787ad80a6c8ca7296ccf793323b733e5b003f092f5c4"
+},
+"BOX/gp_2012_regular_11.json": {
+"bytes": 722609,
+"records": 57,
+"sha256": "6c8f6612f6cb770c04a5a2549ff988f7ca5fdcaf86309010913e99b31fdac98c"
+},
+"BOX/gp_2012_regular_12.json": {
+"bytes": 756173,
+"records": 61,
+"sha256": "dfd67f2dd1f8bd9d8d050f177003f8a792dae1fd47b40e137147e551b5913ae3"
+},
+"BOX/gp_2012_regular_13.json": {
+"bytes": 705577,
+"records": 57,
+"sha256": "3f30533c93a80ef6b99fd697a89ee8bf3983e10c7536093831907fa2dfb14f38"
+},
+"BOX/gp_2012_regular_14.json": {
+"bytes": 232933,
+"records": 19,
+"sha256": "99f683c796b29ecd64b4f29981a3e1d94f31699f9ab75dc482082305a21cbbc9"
+},
+"BOX/gp_2012_regular_15.json": {
+"bytes": 9529,
+"records": 1,
+"sha256": "76a6d40b0c7654a5d293264cde8f7714bae9e6187cfb073b379cc603dba583e4"
+},
+"BOX/gp_2012_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2012_regular_2.json": {
+"bytes": 939812,
+"records": 72,
+"sha256": "bf14e0c24bdc8772a8b6c26b1b5b3207f67fcb6793107e820a33c072156e5925"
+},
+"BOX/gp_2012_regular_3.json": {
+"bytes": 883406,
+"records": 68,
+"sha256": "2b4bad3f703d9e2e57461a4ee5f15bcc9355e9f4f3e0f91e4cc4a277b67cf9bb"
+},
+"BOX/gp_2012_regular_4.json": {
+"bytes": 755269,
+"records": 60,
+"sha256": "736b452491f1664c202a5342ad26a839d7b7658c4d9f50e0c88af77095403095"
+},
+"BOX/gp_2012_regular_5.json": {
+"bytes": 693859,
+"records": 54,
+"sha256": "8c6967166368d395bed37f7ae3e9b11ce28d287b07f077299f99131e321cfe8e"
+},
+"BOX/gp_2012_regular_6.json": {
+"bytes": 687359,
+"records": 55,
+"sha256": "4b6d7bac4fdd6c19cccd8ecc85534a4073b71644825f770868aa41590bd8477f"
+},
+"BOX/gp_2012_regular_7.json": {
+"bytes": 700341,
+"records": 55,
+"sha256": "ced31b164fe20c50aa0724a7b5c0f2f4652f731d1db184142b1275a01e387313"
+},
+"BOX/gp_2012_regular_8.json": {
+"bytes": 709735,
+"records": 56,
+"sha256": "406c6210b7572d7b263e933dc3f098e578ec29cb36059a51b8c7ca6fb11d760c"
+},
+"BOX/gp_2012_regular_9.json": {
+"bytes": 725749,
+"records": 58,
+"sha256": "a6607b865bf565c24f1574395c862417c7ee7c292edda692ffd073aab16e1677"
+},
+"BOX/gp_2013_postseason_1.json": {
+"bytes": 440430,
+"records": 35,
+"sha256": "0ad764f4f37cfa6b177fdad7723efbe11b6a91955eb6321eeb95cafe6e20d827"
+},
+"BOX/gp_2013_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2013_regular_1.json": {
+"bytes": 986486,
+"records": 75,
+"sha256": "17ba824417837e2a48e4780d81d88dfc3adf9a44e210a63eaf9861e9f2220297"
+},
+"BOX/gp_2013_regular_10.json": {
+"bytes": 647465,
+"records": 51,
+"sha256": "5b9e7d7474a26f4c02aa89a1c3edd840d3da904756aa4216f5b07c21deb67974"
+},
+"BOX/gp_2013_regular_11.json": {
+"bytes": 661824,
+"records": 53,
+"sha256": "fc1f12f2b48f6f07b3ff074a4f04939652de85a7339b3b96c49f1cf9300d2ecc"
+},
+"BOX/gp_2013_regular_12.json": {
+"bytes": 657904,
+"records": 52,
+"sha256": "f94abb82b7bbcc5151c53ecdfc4cc9b3850c4a6d8e298ab127946ad602dd0494"
+},
+"BOX/gp_2013_regular_13.json": {
+"bytes": 743509,
+"records": 59,
+"sha256": "7982ecc7d26b51f6fc27869f5ab7aa464250630dfe47a1175cc8c9baae57c76d"
+},
+"BOX/gp_2013_regular_14.json": {
+"bytes": 737716,
+"records": 59,
+"sha256": "5c220b63c01ee05df66ccf9c05c673911e10afefe8fc8551ef38135166bcdb1b"
+},
+"BOX/gp_2013_regular_15.json": {
+"bytes": 168214,
+"records": 14,
+"sha256": "645dec56d34b3c1ed6dcbe6d393f25554a2a867ec220fc3c2ec782bf8ff4a166"
+},
+"BOX/gp_2013_regular_16.json": {
+"bytes": 10949,
+"records": 1,
+"sha256": "68f3df648455a75366ee4a3acccd96db800799b333e6c1bfcc4b33baf35605e9"
+},
+"BOX/gp_2013_regular_2.json": {
+"bytes": 1009996,
+"records": 75,
+"sha256": "4b751f60aa8a4159e1a8292c8a8ba8244392a1dbb748d0db618e35d21df268d7"
+},
+"BOX/gp_2013_regular_3.json": {
+"bytes": 785456,
+"records": 61,
+"sha256": "9fac410ec4036e4e7e3141e7b54a60860d0cc1ef4ed0335d41c02292e10a3c98"
+},
+"BOX/gp_2013_regular_4.json": {
+"bytes": 772300,
+"records": 59,
+"sha256": "6f20018f130b75e7cf124b6c5be1e0294e4f4b9ed307b8ad5b8cf9e3978dbc4a"
+},
+"BOX/gp_2013_regular_5.json": {
+"bytes": 640081,
+"records": 49,
+"sha256": "4083f90e3c4d4c62106a1eedf7cbb52339cc81c31d7f17d7fac06413c080b06a"
+},
+"BOX/gp_2013_regular_6.json": {
+"bytes": 725720,
+"records": 56,
+"sha256": "f6548124c97f4b1e8b4fa333eb5d680c3d72186b4046901fe2896f1cbefd3ad5"
+},
+"BOX/gp_2013_regular_7.json": {
+"bytes": 636328,
+"records": 51,
+"sha256": "522ab65c50407f1a57a7e45dfa4688750070513ad39b2845f6c392a7e34c7819"
+},
+"BOX/gp_2013_regular_8.json": {
+"bytes": 623628,
+"records": 49,
+"sha256": "df48251a560235eed12ac77f45765a1f1c61d1bd95cba32e144b6dda1d731b5e"
+},
+"BOX/gp_2013_regular_9.json": {
+"bytes": 716117,
+"records": 56,
+"sha256": "d186d3e81aab13a5b4bb9ff34f150f3de7552067bb5a6f5692f9c8136097e8f0"
+},
+"BOX/gp_2014_postseason_1.json": {
+"bytes": 491945,
+"records": 39,
+"sha256": "c91ade70c742d5c624f5c0912a444e11562f73998699be826cbec3027764ce03"
+},
+"BOX/gp_2014_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2014_regular_1.json": {
+"bytes": 1105409,
+"records": 83,
+"sha256": "bab3cd2efc7d8d819ddeecc548889d8dd425897b052c21526b25e9356fb17681"
+},
+"BOX/gp_2014_regular_10.json": {
+"bytes": 672395,
+"records": 54,
+"sha256": "089b5e26f1fccd1bdee825549013ae8751b409e2f3cf12b7e141ac966456f8bb"
+},
+"BOX/gp_2014_regular_11.json": {
+"bytes": 627218,
+"records": 50,
+"sha256": "6708181d6b12cb36aaad1c8f4fd4a3fe5bcde432862b335b533ea1f351c2cf48"
+},
+"BOX/gp_2014_regular_12.json": {
+"bytes": 613052,
+"records": 50,
+"sha256": "6785133d6be4d6c6ce93f599f422c2aa56241ec9ecfe094ec09cf7e8a7801d6e"
+},
+"BOX/gp_2014_regular_13.json": {
+"bytes": 745009,
+"records": 59,
+"sha256": "9ad99caaa2299574dbbbab4ce967a017d5f7ce55babb13b11155dc7a36f4370a"
+},
+"BOX/gp_2014_regular_14.json": {
+"bytes": 754313,
+"records": 61,
+"sha256": "e2e012cbe75a2b278c210e72d6e5925bec4efbdc3cc28ab938b0fa30a821d959"
+},
+"BOX/gp_2014_regular_15.json": {
+"bytes": 167925,
+"records": 14,
+"sha256": "9f8ce74d082fa9daee30963961922074c95dddb203b21f8b7127cdb55a0c44a5"
+},
+"BOX/gp_2014_regular_16.json": {
+"bytes": 11132,
+"records": 1,
+"sha256": "2eb9c0aa872b32ea3216263865b7f8be624e6c0fd8a4f4b2e392122a81c950c0"
+},
+"BOX/gp_2014_regular_2.json": {
+"bytes": 983298,
+"records": 74,
+"sha256": "183e59d3b819275a49442c52a9d9b58a6c01044a9d456dafefb2eee6db6db401"
+},
+"BOX/gp_2014_regular_3.json": {
+"bytes": 768825,
+"records": 58,
+"sha256": "5784fde4e8c8afd762c9e5e2083a5bdfd282abe654347ab0eabe6ac28d0f552d"
+},
+"BOX/gp_2014_regular_4.json": {
+"bytes": 736132,
+"records": 57,
+"sha256": "48607d02fb465c1e761b623d3c2cbd84e4621625cc779780df8025d556ead7b4"
+},
+"BOX/gp_2014_regular_5.json": {
+"bytes": 697658,
+"records": 54,
+"sha256": "c0d81e3ce98140d01f2786439f546cb5845c519c92d240a50ae399ee9adfa201"
+},
+"BOX/gp_2014_regular_6.json": {
+"bytes": 723530,
+"records": 57,
+"sha256": "840b447f8516cb494132d06b022afa3e31ae9e0ca516a9f14442a4a3c435e054"
+},
+"BOX/gp_2014_regular_7.json": {
+"bytes": 696069,
+"records": 54,
+"sha256": "989c8e3d4d235637b163fa77296493888f54b8f9d062a75056f746a96ec490a5"
+},
+"BOX/gp_2014_regular_8.json": {
+"bytes": 677932,
+"records": 53,
+"sha256": "fc0db3faa9acb346a05ab3f7e8466717d5fcfbb7117aa39ff25a7617247677b5"
+},
+"BOX/gp_2014_regular_9.json": {
+"bytes": 623471,
+"records": 49,
+"sha256": "e415020abff911d3e9303f82708a521bb9ed41a7a703e4b635dc102fc1b89f68"
+},
+"BOX/gp_2015_postseason_1.json": {
+"bytes": 523426,
+"records": 41,
+"sha256": "91ea255b29972ffd714fa62b6ca3cd37a0e15b041fd70afa59acdb46f2b0863c"
+},
+"BOX/gp_2015_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2015_regular_1.json": {
+"bytes": 1161815,
+"records": 85,
+"sha256": "ceb9ea4913a4f6e7182d315ffc6f7bbc80034f9c7e428200ffb26f19b6aa6761"
+},
+"BOX/gp_2015_regular_10.json": {
+"bytes": 756264,
+"records": 60,
+"sha256": "347d57a213756079985116f0390302e54839c97f87e52ebf2601e881cf494001"
+},
+"BOX/gp_2015_regular_11.json": {
+"bytes": 746748,
+"records": 59,
+"sha256": "d06847dda746bbb1f9f8a367a21f25f9d58dbded9de9e7d631640a1e1597e3bc"
+},
+"BOX/gp_2015_regular_12.json": {
+"bytes": 763781,
+"records": 61,
+"sha256": "4f406e9176e1739d1f386fdd7652bc3d1bb0c118a8ee4e2bc87e2844aa45e9d6"
+},
+"BOX/gp_2015_regular_13.json": {
+"bytes": 762972,
+"records": 62,
+"sha256": "953d96a6f14adf438b85f919e84c53f460c9cce42834ecd907f8f5694059315d"
+},
+"BOX/gp_2015_regular_14.json": {
+"bytes": 180239,
+"records": 15,
+"sha256": "0125f9ab72c238ff8a71c8b9fe16c64689ea1a88525ff4800d727835f946c33f"
+},
+"BOX/gp_2015_regular_15.json": {
+"bytes": 11009,
+"records": 1,
+"sha256": "114c0696847bf664630ccad1078f836d3c0c5a77ae758af9f4d7acc595aea079"
+},
+"BOX/gp_2015_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2015_regular_2.json": {
+"bytes": 1011825,
+"records": 76,
+"sha256": "f1facc1ac36aeff0a0677f16a9b70a46d80c625511c106365d2647f2540e9d2e"
+},
+"BOX/gp_2015_regular_3.json": {
+"bytes": 896993,
+"records": 69,
+"sha256": "8c7a379e8ce443ba70a2849119eec4c72ec5c47931525718ab8b3af6565321b3"
+},
+"BOX/gp_2015_regular_4.json": {
+"bytes": 755059,
+"records": 59,
+"sha256": "df9a1e79e474ad6e7ee98ea605f62af8c2dec1a5bf40b947b6a4b5cfaa0a7508"
+},
+"BOX/gp_2015_regular_5.json": {
+"bytes": 734546,
+"records": 60,
+"sha256": "36120bf3d7c088917eec45f7ef694f24498b19b18c0faf07c691fc9f1fce9b9f"
+},
+"BOX/gp_2015_regular_6.json": {
+"bytes": 727363,
+"records": 56,
+"sha256": "65dacef701534e890fc07b8c4e1c2d65343a725a51b01fc847a7081877fdabed"
+},
+"BOX/gp_2015_regular_7.json": {
+"bytes": 717556,
+"records": 57,
+"sha256": "0c52a29226e350723e10e71e726bf3f94dd831d7921c5646942a819fd415905f"
+},
+"BOX/gp_2015_regular_8.json": {
+"bytes": 699095,
+"records": 56,
+"sha256": "15ba1723b4d0d0e2b26581b8db561f79080c6c1230d3bc63e12222a6264e666e"
+},
+"BOX/gp_2015_regular_9.json": {
+"bytes": 662633,
+"records": 53,
+"sha256": "fc272aaf49cfc33f2dc5bd541d568be23bf93e4ef1343d2effbd8cf83028a611"
+},
+"BOX/gp_2016_postseason_1.json": {
+"bytes": 1143128,
+"records": 41,
+"sha256": "727225107dd733d357065615cd6ce8ad92369afc668a1cb1ff0bf4433f467b7a"
+},
+"BOX/gp_2016_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2016_regular_1.json": {
+"bytes": 2636966,
+"records": 87,
+"sha256": "9feabd511c61abc3f0c83fed339fa2a870b69c72273ec84942e11fe45237c204"
+},
+"BOX/gp_2016_regular_10.json": {
+"bytes": 1771248,
+"records": 61,
+"sha256": "a639364c219aa9da9bd2e6d75e144dc37c140a3ba03388273068b956c65fbe54"
+},
+"BOX/gp_2016_regular_11.json": {
+"bytes": 1718217,
+"records": 59,
+"sha256": "5545e5fd1bedca6b589407f7f4c32d76352ead6e247e1bb80d0a23b9ef75b35c"
+},
+"BOX/gp_2016_regular_12.json": {
+"bytes": 1849925,
+"records": 65,
+"sha256": "5180f4caba048e0ca59653eb4037d796ed830219554294b7f4fab9c7a30c44ef"
+},
+"BOX/gp_2016_regular_13.json": {
+"bytes": 1724643,
+"records": 61,
+"sha256": "2482c155f222b539fa0a13b37000253dda3dabe7184b1cb9e99afcfba8c9cd6b"
+},
+"BOX/gp_2016_regular_14.json": {
+"bytes": 440568,
+"records": 16,
+"sha256": "09b6d478506c2fa11accb25292b303c91755fda048114b564cb56304dad61471"
+},
+"BOX/gp_2016_regular_15.json": {
+"bytes": 23713,
+"records": 1,
+"sha256": "f4e37c7626ec36359b2aa4d1a75751baaa9af1310b847b249ce8f81bed8689c1"
+},
+"BOX/gp_2016_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2016_regular_2.json": {
+"bytes": 2337993,
+"records": 75,
+"sha256": "53f19a1bcc70ba75b8ecc0c716336a35f87bbd45183380627ab55444ed0ea32a"
+},
+"BOX/gp_2016_regular_3.json": {
+"bytes": 2011447,
+"records": 67,
+"sha256": "bcd97f6a73db8460e66be1fb446f8dfc2200ff2d1f631bb0b53b0b2a5716ba14"
+},
+"BOX/gp_2016_regular_4.json": {
+"bytes": 1752223,
+"records": 59,
+"sha256": "d83d02bbdb8fc36d94a7b25573a08708d2ec6d9e0c28d4e0bc9d84f14fefcf1a"
+},
+"BOX/gp_2016_regular_5.json": {
+"bytes": 1793874,
+"records": 62,
+"sha256": "92910c02228117a99d64fdcb333a8e04abc62da6c9e443f93617c105cf8da5ab"
+},
+"BOX/gp_2016_regular_6.json": {
+"bytes": 1517177,
+"records": 53,
+"sha256": "d6ca086fa8f236b56576c3c6a8b0c2b19659252099788d22f782b689efe0cae3"
+},
+"BOX/gp_2016_regular_7.json": {
+"bytes": 1528646,
+"records": 54,
+"sha256": "a9639e38d507f59ad8d1702cb2c990570701bc3eb137017547cd4c2a5ccb549f"
+},
+"BOX/gp_2016_regular_8.json": {
+"bytes": 1626328,
+"records": 57,
+"sha256": "459e64c5ce5310a8fa6a9ea85efe8bf829964a23f3cdfe72fbfa815126171152"
+},
+"BOX/gp_2016_regular_9.json": {
+"bytes": 1565862,
+"records": 54,
+"sha256": "ebf467415d2c354284078a1bb1ee1785d3d8061ad01e56648fd3f3611d24b149"
+},
+"BOX/gp_2017_postseason_1.json": {
+"bytes": 1142414,
+"records": 40,
+"sha256": "3660f4cdce28318c913b958e8e83bc7240bbc5928dcbbd1b265b02744af5677f"
+},
+"BOX/gp_2017_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2017_regular_1.json": {
+"bytes": 2805259,
+"records": 91,
+"sha256": "e63549fca65c482c2e08174ec347c8b903738f55e3d6ad497196b7d4851a17ca"
+},
+"BOX/gp_2017_regular_10.json": {
+"bytes": 1660107,
+"records": 61,
+"sha256": "9cfd18ac33186d6c6b28103c63fb3f565d1c3b0455aa28be0f05df44fd55a026"
+},
+"BOX/gp_2017_regular_11.json": {
+"bytes": 1620209,
+"records": 60,
+"sha256": "d38d745b363d4cdee2bc571c0718458a64efd0b4234e8254b4a51740736cec95"
+},
+"BOX/gp_2017_regular_12.json": {
+"bytes": 1843599,
+"records": 65,
+"sha256": "b6cbf984a3303dc91774f801987c89836cf270b8f929ed5c26f360879811f942"
+},
+"BOX/gp_2017_regular_13.json": {
+"bytes": 1768257,
+"records": 62,
+"sha256": "ababc60e98261a403f90bfa6d6181c8fb48f08b63756b71436543339aef9d118"
+},
+"BOX/gp_2017_regular_14.json": {
+"bytes": 477612,
+"records": 16,
+"sha256": "b5f3c12adfb923513552909b4e612abf9514c80e08715ee8445c153c1c528b84"
+},
+"BOX/gp_2017_regular_15.json": {
+"bytes": 20681,
+"records": 1,
+"sha256": "6e45f2e26b2478098626a8610bb7712ae837171cff9455f66a8c8c6a3b7ca2e5"
+},
+"BOX/gp_2017_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2017_regular_2.json": {
+"bytes": 2092490,
+"records": 71,
+"sha256": "ef0f040c472536242bfacd705474d7dbbf85c1c398f264704603cefb726a905b"
+},
+"BOX/gp_2017_regular_3.json": {
+"bytes": 1974983,
+"records": 65,
+"sha256": "ef44a8bf4e105681f4fe5e78f1a978c9e332774a888c9910bcc1194c08011509"
+},
+"BOX/gp_2017_regular_4.json": {
+"bytes": 1726951,
+"records": 59,
+"sha256": "ed2c9ba231d48718ec4ac075a541c1362b7704e1ee50aa550b365b545c54b592"
+},
+"BOX/gp_2017_regular_5.json": {
+"bytes": 1593186,
+"records": 54,
+"sha256": "7175c3696bf7fb8233b2a7d94ad974cd93eee446bd7661a50fb874dd8f334c65"
+},
+"BOX/gp_2017_regular_6.json": {
+"bytes": 1669980,
+"records": 58,
+"sha256": "4e76672e389f3bb33ccaa6fa861f8a6edcbde6ce5914e04028098209f44db1d9"
+},
+"BOX/gp_2017_regular_7.json": {
+"bytes": 1686791,
+"records": 59,
+"sha256": "ad50557d182a00c8895a9fbe17b071df53d945c8df94ad505fc09ea5812fd195"
+},
+"BOX/gp_2017_regular_8.json": {
+"bytes": 1613650,
+"records": 56,
+"sha256": "20578baf2cd0ab84cc8b90223a7885069ba15a11cf0566eaa4b92273dcdcf86b"
+},
+"BOX/gp_2017_regular_9.json": {
+"bytes": 1619405,
+"records": 56,
+"sha256": "82aeb5cca6bf0d73f2ceaa827aaffbfbee962fb5b7e55f1b7ae7b214ba71e70a"
+},
+"BOX/gp_2018_postseason_1.json": {
+"bytes": 970040,
+"records": 39,
+"sha256": "9f0fcdbf3b6bd7fc98ff8c1c9d5be5032805b37328241656875829875fc244d3"
+},
+"BOX/gp_2018_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2018_regular_1.json": {
+"bytes": 2767887,
+"records": 88,
+"sha256": "b19f0629732d866cd945e5ee865a50ce1862ee6eb543b3e93581f1b0149659b1"
+},
+"BOX/gp_2018_regular_10.json": {
+"bytes": 1716162,
+"records": 62,
+"sha256": "067629bca483da9e76454efa878c9722267081efde37d4fefcc7c71becf0cef0"
+},
+"BOX/gp_2018_regular_11.json": {
+"bytes": 1662721,
+"records": 62,
+"sha256": "b3990b8ad5870e9609d90119bbac6fe17e2a00e163e7f9ab9ce7298f59373146"
+},
+"BOX/gp_2018_regular_12.json": {
+"bytes": 1746704,
+"records": 66,
+"sha256": "e0a89678ba47817061ed716b89978c22e21d73c9cb25d13fb286c3f6e9373315"
+},
+"BOX/gp_2018_regular_13.json": {
+"bytes": 1645682,
+"records": 64,
+"sha256": "492d5f961d2d6e927869ea221a8bba04d10ab4ae7545124ee0d10c1335f0e898"
+},
+"BOX/gp_2018_regular_14.json": {
+"bytes": 405902,
+"records": 16,
+"sha256": "20fea5a1d4b223e52460b747a9cadf54717a8a677cdf0748d809c11433a22ed4"
+},
+"BOX/gp_2018_regular_15.json": {
+"bytes": 26571,
+"records": 1,
+"sha256": "339b792f70298faf10ad91d1ccfe6ff7c0a64dbea0eb2c81bff20c896009e152"
+},
+"BOX/gp_2018_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2018_regular_2.json": {
+"bytes": 2410387,
+"records": 78,
+"sha256": "aa1db497380fcd597e17f12106f1c6a91d81ea29dd24e2e3e565b3d769db5786"
+},
+"BOX/gp_2018_regular_3.json": {
+"bytes": 2015547,
+"records": 66,
+"sha256": "781c794560a153e1e2cdda91bcdf53cb4138d6294ea9923b0a5babbaf063ff08"
+},
+"BOX/gp_2018_regular_4.json": {
+"bytes": 1824759,
+"records": 62,
+"sha256": "05bbec8bd4e96f8cdf04a0d722639bc784527a6b22351e2b28d856665775ff0c"
+},
+"BOX/gp_2018_regular_5.json": {
+"bytes": 1679224,
+"records": 58,
+"sha256": "69223b3f3d0ff66a02d3131a927f18c674f1785a8eab9d5c8866f53a851bf8a2"
+},
+"BOX/gp_2018_regular_6.json": {
+"bytes": 1631988,
+"records": 56,
+"sha256": "ad18c69f71d94e7c8f5cda4b2229d78e1616b10349f2c56ecd445241737bd67d"
+},
+"BOX/gp_2018_regular_7.json": {
+"bytes": 1592804,
+"records": 55,
+"sha256": "e8ab27458673f56c6a034bc5d4cc0f549b8b67b9817281843534ca5e55a50c17"
+},
+"BOX/gp_2018_regular_8.json": {
+"bytes": 1571664,
+"records": 55,
+"sha256": "a8a8545a752f62a5c928e8a46352ae8b31cedbfae5d170a8384b738f4a45e2fb"
+},
+"BOX/gp_2018_regular_9.json": {
+"bytes": 1591916,
+"records": 56,
+"sha256": "705b0a748b6205435e7598b4d97812701be19f2f6dfdeb2e2313d778d5cbe3a0"
+},
+"BOX/gp_2019_postseason_1.json": {
+"bytes": 1090564,
+"records": 40,
+"sha256": "3b6d76eebfe2791449a759bdd8fd2ec2555122df6b5ed89334a5507c1c5690e5"
+},
+"BOX/gp_2019_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2019_regular_1.json": {
+"bytes": 2602714,
+"records": 85,
+"sha256": "d6dfdc4b3389cee4a32dca4814789638eb190a73266765e5b6d298c2261bd598"
+},
+"BOX/gp_2019_regular_10.json": {
+"bytes": 1357306,
+"records": 48,
+"sha256": "b6a32e038a2815d55fdfa319ab55d0bf1110d832f417159284f27f3b40082af9"
+},
+"BOX/gp_2019_regular_11.json": {
+"bytes": 1331598,
+"records": 48,
+"sha256": "e05f9a5d41cf71fa7d411a475e4577ad52e099339c30777fc44247963010a026"
+},
+"BOX/gp_2019_regular_12.json": {
+"bytes": 1562394,
+"records": 55,
+"sha256": "5ee7a701b875b7caf1dc2a65ebe20f86ea04edbd26e3ebc104f252a0fc34f8ea"
+},
+"BOX/gp_2019_regular_13.json": {
+"bytes": 1755640,
+"records": 64,
+"sha256": "79234d11f5b116e029d7d3de9e351a3dc47b8d45a2c178ce9a249731b61363a6"
+},
+"BOX/gp_2019_regular_14.json": {
+"bytes": 1740035,
+"records": 64,
+"sha256": "485b1f2fa88ed95397dc545181a6f806364158c68ced06e528314b76e56ff06a"
+},
+"BOX/gp_2019_regular_15.json": {
+"bytes": 303616,
+"records": 11,
+"sha256": "1481e85a1d80539de4d10b4ce9128fca210c6b11ac174e56762b3e20cab0b750"
+},
+"BOX/gp_2019_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2019_regular_2.json": {
+"bytes": 2248025,
+"records": 74,
+"sha256": "8797de2ad7712684c71472add2b2ad4030bacd806f9b6705a4fcf06bcd0802f0"
+},
+"BOX/gp_2019_regular_3.json": {
+"bytes": 2065522,
+"records": 68,
+"sha256": "0932ea34908d77aded19c571f6cd2270cdf2ec48dfa4869ec923bf4f2a129373"
+},
+"BOX/gp_2019_regular_4.json": {
+"bytes": 1711535,
+"records": 58,
+"sha256": "0dd08251a3b811166cc8894f095350dcde95d567088d2f34b705c3a98c73083e"
+},
+"BOX/gp_2019_regular_5.json": {
+"bytes": 1617565,
+"records": 55,
+"sha256": "db39e5d73e0f0cd3f20a88932400f8701e5372b93e106ff50a6bff8b202c3f51"
+},
+"BOX/gp_2019_regular_6.json": {
+"bytes": 1377286,
+"records": 48,
+"sha256": "b9affb8deb373acfba5ff9bdec0f80d7095946b0d50b62e72c7898e4dbd12516"
+},
+"BOX/gp_2019_regular_7.json": {
+"bytes": 1483406,
+"records": 53,
+"sha256": "dae0add17d5c1cef64daa414ba8da99476b3fae3025fae6a123e8f4c9ef960ed"
+},
+"BOX/gp_2019_regular_8.json": {
+"bytes": 1774021,
+"records": 62,
+"sha256": "d95ca5032dc0efc3d1f6ca6d227a4bf4ca945b4f5fabb60b969076ec1b97f919"
+},
+"BOX/gp_2019_regular_9.json": {
+"bytes": 1570817,
+"records": 55,
+"sha256": "4662aa8d7ae919218c7525269962fefb366fdd27464cec9527abb7d9cf341b61"
+},
+"BOX/gp_2020_postseason_1.json": {
+"bytes": 729565,
+"records": 26,
+"sha256": "cbcd0f5c8714eeafdbfaf16bd0ec9e3c8623c624946b005e381cf425ebadac44"
+},
+"BOX/gp_2020_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2020_regular_1.json": {
+"bytes": 268107,
+"records": 9,
+"sha256": "c39dc372d00d0691e6034dd3f35998656c6c3dba9219ef0240d10336d9ffdac5"
+},
+"BOX/gp_2020_regular_10.json": {
+"bytes": 1390986,
+"records": 49,
+"sha256": "acd7f27634e7182bbed0acc4b145037be94894a643d2987c9ebbbb7ee9dac165"
+},
+"BOX/gp_2020_regular_11.json": {
+"bytes": 1264331,
+"records": 45,
+"sha256": "aaab584470834bf5d8c1f1b12aad8c0c2535a89c66777b2f42a67ae6c561f4fb"
+},
+"BOX/gp_2020_regular_12.json": {
+"bytes": 1220044,
+"records": 44,
+"sha256": "6d0687ede36412e7417d5cd52802c785d897dd43954d5c97c401ce245805c9ba"
+},
+"BOX/gp_2020_regular_13.json": {
+"bytes": 1224864,
+"records": 44,
+"sha256": "282c565459246e08e22d4f1d18f7f6d8a0f13a73b5442cf36ce7729355f6e846"
+},
+"BOX/gp_2020_regular_14.json": {
+"bytes": 1258403,
+"records": 46,
+"sha256": "faae496f0bc5f534746cf2929bde54fefea2aa0caecdcce6c80db0e24cc2a614"
+},
+"BOX/gp_2020_regular_15.json": {
+"bytes": 1011047,
+"records": 37,
+"sha256": "9bb8d6e369a2cd5466ec3b1d83e4ac1faa1a80a9677f3b2344e554747e3a3903"
+},
+"BOX/gp_2020_regular_16.json": {
+"bytes": 511420,
+"records": 19,
+"sha256": "95e69a16884da646286a9991fd89c7de757440ed331a2350218ee6d08ad57103"
+},
+"BOX/gp_2020_regular_2.json": {
+"bytes": 598569,
+"records": 20,
+"sha256": "390e21622c2f9a4cabef0f66b6d7a49167ef9f792cb07fbe7b081bca3fddb941"
+},
+"BOX/gp_2020_regular_3.json": {
+"bytes": 593425,
+"records": 20,
+"sha256": "286cb76b6f8d3da630282ac2afafa4db960d7a49bcd462d8246b85096e3b33b8"
+},
+"BOX/gp_2020_regular_4.json": {
+"bytes": 895178,
+"records": 30,
+"sha256": "1f6aaebe5f2d6c7be79b3bb02a2b631c1c9a486227f06e95aee6ef1db8deb3ef"
+},
+"BOX/gp_2020_regular_5.json": {
+"bytes": 890181,
+"records": 32,
+"sha256": "0378b69d1b2854b26ea878b56ac20abf298b11950fc35b64708724bee4d09d53"
+},
+"BOX/gp_2020_regular_6.json": {
+"bytes": 824760,
+"records": 29,
+"sha256": "030058d076371f2ebaacd05a45155af81744e8bdac569a3ee625403d6e62b50e"
+},
+"BOX/gp_2020_regular_7.json": {
+"bytes": 790174,
+"records": 28,
+"sha256": "a70af6ec31560f37cdfb814007c557f89dd5c7e6a5f146021c7d75310a429414"
+},
+"BOX/gp_2020_regular_8.json": {
+"bytes": 1337889,
+"records": 47,
+"sha256": "c170db012389b849db09588687d53376f5b5fd088747c3c722c9fb47bbc99c21"
+},
+"BOX/gp_2020_regular_9.json": {
+"bytes": 1202824,
+"records": 43,
+"sha256": "3b3e234633b9c0a6713c0467ad3fc80c3bdd87563e83fcb8d74139eb647c8ea4"
+},
+"BOX/gp_2021_postseason_1.json": {
+"bytes": 1063139,
+"records": 40,
+"sha256": "12bca384ed2c8a16586c831370674483a099e99e468698b89efca790a3eab41d"
+},
+"BOX/gp_2021_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2021_regular_1.json": {
+"bytes": 2695758,
+"records": 126,
+"sha256": "95ef67afd8d12166114a5a31c105ee5b5f2d82fd645d9957f3460124615550e9"
+},
+"BOX/gp_2021_regular_10.json": {
+"bytes": 1756406,
+"records": 112,
+"sha256": "a7ebc5cc611c3f858aa13ea8032379ae89687f229098885cda1ba953c2ab359e"
+},
+"BOX/gp_2021_regular_11.json": {
+"bytes": 1858021,
+"records": 121,
+"sha256": "4da4b707aff495907f77e1375d71de687c7ec14e012b0fa23dbf7cc19cd76527"
+},
+"BOX/gp_2021_regular_12.json": {
+"bytes": 1966911,
+"records": 121,
+"sha256": "c471e5e1086d253af326cbced570e101a4311cea435276e765920b32e2eb28d3"
+},
+"BOX/gp_2021_regular_13.json": {
+"bytes": 1850855,
+"records": 75,
+"sha256": "d1fd377473dcc0a6db985f9d464eb2067073f41637e030d9f56d18302ca06c6f"
+},
+"BOX/gp_2021_regular_14.json": {
+"bytes": 320216,
+"records": 19,
+"sha256": "b6792747f6f09ee4fd0e589e23abbf80f6e64772cbbce84232d5183f0073d7c0"
+},
+"BOX/gp_2021_regular_15.json": {
+"bytes": 27555,
+"records": 3,
+"sha256": "65caa2d0e4281b5e8269c2f81c326993431b7b947949b490755fbe09055fd46c"
+},
+"BOX/gp_2021_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2021_regular_2.json": {
+"bytes": 2565851,
+"records": 120,
+"sha256": "dae307c04686fa1a6d4a33843cdd06dbd83a612fc1475056f255cb1833c70cc1"
+},
+"BOX/gp_2021_regular_3.json": {
+"bytes": 2232090,
+"records": 119,
+"sha256": "a4c40e53b9c37ac8fa568cc3c09152d9690ef10b19b1121349d47fbee11e92c4"
+},
+"BOX/gp_2021_regular_4.json": {
+"bytes": 1960402,
+"records": 112,
+"sha256": "a8da43e5ad75f59902666e72ff2706a7dbd43b0644ac22b77b46a4c41e900386"
+},
+"BOX/gp_2021_regular_5.json": {
+"bytes": 1788336,
+"records": 108,
+"sha256": "23724fb1c2a4eac4190b6f1ba350cd480db6834296d43540e5603fd5236007d5"
+},
+"BOX/gp_2021_regular_6.json": {
+"bytes": 1504515,
+"records": 97,
+"sha256": "a0e055915d5ffa66e1b276fe97abbe0787b8b882c633031abb1a3419290d963f"
+},
+"BOX/gp_2021_regular_7.json": {
+"bytes": 1516461,
+"records": 101,
+"sha256": "5722d2d3c8f42c468cd4fbe7a8db3812093f0586ee15a009fb0145f0f077f95d"
+},
+"BOX/gp_2021_regular_8.json": {
+"bytes": 1579167,
+"records": 104,
+"sha256": "2a238dab09b35049828bd2b04f4d1beaf8f5e45fd954fe5d0e22afe06749f5aa"
+},
+"BOX/gp_2021_regular_9.json": {
+"bytes": 1582678,
+"records": 102,
+"sha256": "ddd17f2132ab8ccc70468558754cd091778ccfa594246f7d7a0da821545fa9f7"
+},
+"BOX/gp_2022_postseason_1.json": {
+"bytes": 713822,
+"records": 48,
+"sha256": "843bdaa863f50e778b5131a42510669fee3faf9f98e9f714ee2d6ae687583cd3"
+},
+"BOX/gp_2022_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2022_regular_1.json": {
+"bytes": 3566802,
+"records": 145,
+"sha256": "978d673e7425ca1fc64ab1f5a9f6ff9200bc181ac4f6df3933bd972642b79e91"
+},
+"BOX/gp_2022_regular_10.json": {
+"bytes": 2467125,
+"records": 119,
+"sha256": "b2baf1bf7dd2b2a36f084fea81cceb511a0dae6d5c7d927db00fe8fc18702daa"
+},
+"BOX/gp_2022_regular_11.json": {
+"bytes": 2706268,
+"records": 129,
+"sha256": "1f69a4a5c1e1f897deab9f10489548364baf584b890b663a2918e85d5cc76e6f"
+},
+"BOX/gp_2022_regular_12.json": {
+"bytes": 2629232,
+"records": 124,
+"sha256": "d1d85f5058a0b6b436f562431c53588429984b8435d917cb8db125e4fb76a041"
+},
+"BOX/gp_2022_regular_13.json": {
+"bytes": 1893397,
+"records": 73,
+"sha256": "4f06814850656c51ea13773f3be057d7b70b7bbd608283a379df079cbcaadadf"
+},
+"BOX/gp_2022_regular_14.json": {
+"bytes": 299415,
+"records": 21,
+"sha256": "1c21272db81d5161dc61509d4bbb07fd1eea500b1f5b910740652a771d35108f"
+},
+"BOX/gp_2022_regular_15.json": {
+"bytes": 60167,
+"records": 5,
+"sha256": "4332fa2bdc896328fb2dcd628cb0b3eae0226ab0d6a70b53f8d0a344eda54cc2"
+},
+"BOX/gp_2022_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2022_regular_2.json": {
+"bytes": 3145049,
+"records": 130,
+"sha256": "607cfe3f3dcf2038d7501205a5dc059944168998845e1f050bb94d7eb6403bf0"
+},
+"BOX/gp_2022_regular_3.json": {
+"bytes": 2876857,
+"records": 122,
+"sha256": "1ff6c1bb590967b6c323046b0875ea0be035e6676a441f0b1c9c71431dabaf48"
+},
+"BOX/gp_2022_regular_4.json": {
+"bytes": 2678888,
+"records": 121,
+"sha256": "dbb60c4506f6ca8adcbfbeaa1e8f04e55ce81ed36abe85da6d4f9caa6e7c9b02"
+},
+"BOX/gp_2022_regular_5.json": {
+"bytes": 2532485,
+"records": 119,
+"sha256": "5b6e73ceb85a030f1850914858c44aef52f63c66bc3628d5621f6a6a1007012c"
+},
+"BOX/gp_2022_regular_6.json": {
+"bytes": 2340749,
+"records": 110,
+"sha256": "1f93ec328ceba321114ad3a650db791712cbabd92ce2f4f323d446333bd0e5ee"
+},
+"BOX/gp_2022_regular_7.json": {
+"bytes": 2225617,
+"records": 108,
+"sha256": "fea61ccf12bce94384b4066d94e6b3c913c87b508786b722d99f06252cb1fe24"
+},
+"BOX/gp_2022_regular_8.json": {
+"bytes": 2300093,
+"records": 112,
+"sha256": "52a35fd363220a48dddc3c5b4a6c284ee3b90af5feff2334b7e41bd4d6c8c7ae"
+},
+"BOX/gp_2022_regular_9.json": {
+"bytes": 2142493,
+"records": 107,
+"sha256": "24ad079e5a3f8f46a4e04c1f50f5f3bc68dcebd2a8d5a89769a7f17f58f91d2c"
+},
+"BOX/gp_2023_postseason_1.json": {
+"bytes": 1231442,
+"records": 48,
+"sha256": "6e2ed7febdd4db387d30cd520bfee6543ff70eac31902d64c14b24606f6b82c3"
+},
+"BOX/gp_2023_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2023_regular_1.json": {
+"bytes": 3273485,
+"records": 130,
+"sha256": "943e03d792c01be0678afa202844c4ed009ab58b57024e21d7c5c0b31c39180f"
+},
+"BOX/gp_2023_regular_10.json": {
+"bytes": 2604967,
+"records": 124,
+"sha256": "7876e972d34580d34f3293a0813a8de1fc89bf21d4f05b7b1977aa8262392250"
+},
+"BOX/gp_2023_regular_11.json": {
+"bytes": 2654382,
+"records": 124,
+"sha256": "6cb89fc5acb9829c1fe425f25a294ae8115016d1b38c1b76fec61abf1a597d05"
+},
+"BOX/gp_2023_regular_12.json": {
+"bytes": 2627699,
+"records": 125,
+"sha256": "196539d091d025e7a67b99a26b9b1fbbcfa104a882701c30be18612a8f56e938"
+},
+"BOX/gp_2023_regular_13.json": {
+"bytes": 1875444,
+"records": 67,
+"sha256": "223963d1f17895967a2c2baf55278e5e3a743d58025fb5cc842c45ff2ff74b70"
+},
+"BOX/gp_2023_regular_14.json": {
+"bytes": 269944,
+"records": 10,
+"sha256": "2620a3aa9cba9c8acd60859299b839fe1dda342fd19d300582842150ea427427"
+},
+"BOX/gp_2023_regular_15.json": {
+"bytes": 12104,
+"records": 1,
+"sha256": "e8205a2ec24e87e527ec399ca8e9e45bc192e47059f5b01dc707bda47a47413d"
+},
+"BOX/gp_2023_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2023_regular_2.json": {
+"bytes": 2914587,
+"records": 122,
+"sha256": "843c10ba0ab1469774c77797adabf1731781f24af759b4b05ac0547bd7da5088"
+},
+"BOX/gp_2023_regular_3.json": {
+"bytes": 2811220,
+"records": 120,
+"sha256": "5eb741759792cf09725e82957bad893f0f7a862913dbc29d0a7654a874e179a3"
+},
+"BOX/gp_2023_regular_4.json": {
+"bytes": 2607099,
+"records": 120,
+"sha256": "a8260382678efd76966d31ea305fa8cb65458ff034f7bfd6a3e0c96d326ed9cd"
+},
+"BOX/gp_2023_regular_5.json": {
+"bytes": 2453389,
+"records": 115,
+"sha256": "085bebd91560dd13560a7ef4b867e8857770c050732155a68f9345426683dbc7"
+},
+"BOX/gp_2023_regular_6.json": {
+"bytes": 2129123,
+"records": 102,
+"sha256": "8d7ab57b89d701b6a3ed6d3997d87c13e7f596ac1246da313897d286c272d282"
+},
+"BOX/gp_2023_regular_7.json": {
+"bytes": 2277085,
+"records": 109,
+"sha256": "690137d8f1c4033aa9b731123f6dd191ecfe4ca24768826634805e7de429a659"
+},
+"BOX/gp_2023_regular_8.json": {
+"bytes": 2226952,
+"records": 108,
+"sha256": "be0ab2f7205c6146f833b300001f90c8970c3cf6eae5c6d41433ffa9f32f1c5c"
+},
+"BOX/gp_2023_regular_9.json": {
+"bytes": 2295840,
+"records": 113,
+"sha256": "356235760dfd24272c999a1d0137a03e1d87e1a3033776deeaf2fd17a2fc4681"
+},
+"BOX/gp_2024_postseason_1.json": {
+"bytes": 1369386,
+"records": 50,
+"sha256": "6a110cc37168d0b002eb1f20006b91e3de361d03b6cb1f7361accdcb7510bf55"
+},
+"BOX/gp_2024_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2024_regular_1.json": {
+"bytes": 3575260,
+"records": 137,
+"sha256": "a0f135919a6369214d4d423183dc42e4ea09eebdca59550975b95a8671c912ef"
+},
+"BOX/gp_2024_regular_10.json": {
+"bytes": 2164173,
+"records": 108,
+"sha256": "a315862360c2c79848bf472ea389f126fc5372d6b64d32c6e2a926f2080c1335"
+},
+"BOX/gp_2024_regular_11.json": {
+"bytes": 2164400,
+"records": 110,
+"sha256": "e8f5b4c959719092799ffb2d0741e142dff9aa3b55a3de16c02d4e40b0b14e1b"
+},
+"BOX/gp_2024_regular_12.json": {
+"bytes": 2369482,
+"records": 115,
+"sha256": "d5f3661979d00408244e7b9a612c08b03d2d82af1beb68d11ea941c00d60ef5f"
+},
+"BOX/gp_2024_regular_13.json": {
+"bytes": 2586531,
+"records": 125,
+"sha256": "86d6af9327148b2b72bf4e3252aa7a40e3a1dbca05e20c9a12265735f0bb9072"
+},
+"BOX/gp_2024_regular_14.json": {
+"bytes": 2010786,
+"records": 78,
+"sha256": "b5db1e585317db69b0e59630c95f8c0d68977efa2ab82054d8ef51e1d6de0f89"
+},
+"BOX/gp_2024_regular_15.json": {
+"bytes": 327125,
+"records": 18,
+"sha256": "f81f640b9d2cf42fdf3154bdb611bdeec9b4ae1a19ef110f6fe544cab805f0af"
+},
+"BOX/gp_2024_regular_16.json": {
+"bytes": 77638,
+"records": 5,
+"sha256": "366e171bcfbd22ff223640cb98d54e578fffdc6854de1197fb96e700402a1728"
+},
+"BOX/gp_2024_regular_2.json": {
+"bytes": 3031047,
+"records": 132,
+"sha256": "873e5bb2d5afe1b5f375e25f0beb1ceac79047c85d500de54bc444864b9c1651"
+},
+"BOX/gp_2024_regular_3.json": {
+"bytes": 2617089,
+"records": 118,
+"sha256": "40e2791e581503bd4f91f086119b75177820101af74e22d22b50b4957cd1655f"
+},
+"BOX/gp_2024_regular_4.json": {
+"bytes": 2667413,
+"records": 119,
+"sha256": "ba8caa2a8c52cf08f0952ee2ebb8396600a4e5967d576db29a7df5955003f71c"
+},
+"BOX/gp_2024_regular_5.json": {
+"bytes": 2225925,
+"records": 106,
+"sha256": "2b57d2061a48de6f50309c2372ada790d260ba3237933fe3be903c7c95603441"
+},
+"BOX/gp_2024_regular_6.json": {
+"bytes": 2088506,
+"records": 105,
+"sha256": "50ba787525470d45c20f05cf3007882fbfebdf60fac3ca57e11be07383b883d4"
+},
+"BOX/gp_2024_regular_7.json": {
+"bytes": 2188581,
+"records": 107,
+"sha256": "45c0e58164d11fb7c444befcecf1b9fbf06124db2d09cebe0963d26ab2ea5cec"
+},
+"BOX/gp_2024_regular_8.json": {
+"bytes": 2407219,
+"records": 112,
+"sha256": "eb9e18cb19cf59899f5f651a0fbf810b8519551a75fe014b07d32e321a9fe6ed"
+},
+"BOX/gp_2024_regular_9.json": {
+"bytes": 2387871,
+"records": 115,
+"sha256": "d04e360e0db44217af8b613e407596c8f6e4e7ad9012768e0808913998ba89d0"
+},
+"BOX/gp_2025_postseason_1.json": {
+"bytes": 1413143,
+"records": 50,
+"sha256": "a7d112f975eaf05239b2eccfdf793f76aa7b32d941cba1921ed4a60742e3f095"
+},
+"BOX/gp_2025_postseason_2.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2025_regular_1.json": {
+"bytes": 3548356,
+"records": 141,
+"sha256": "d07374937ef26103e508b94d5090d13dad5af7ddb9ac32ed0177ab23f3e6e4d0"
+},
+"BOX/gp_2025_regular_10.json": {
+"bytes": 2155689,
+"records": 109,
+"sha256": "3353f435351c375f26b81e0d9d621a516e44400d6b886df5a287dca3e229e557"
+},
+"BOX/gp_2025_regular_11.json": {
+"bytes": 2251649,
+"records": 115,
+"sha256": "f8b16f0b756f095517b282a9d7867681551174e7d76571b8271af1b083ddd1c3"
+},
+"BOX/gp_2025_regular_12.json": {
+"bytes": 2510113,
+"records": 121,
+"sha256": "ab47ecd0842076258d948c3d36bf090a75b2d019509c220ea913ddeb9dec6295"
+},
+"BOX/gp_2025_regular_13.json": {
+"bytes": 2609496,
+"records": 123,
+"sha256": "0551ad12379cef95c72a971304dc34d66e5252291dcf2e3e54f08c9f71073dd5"
+},
+"BOX/gp_2025_regular_14.json": {
+"bytes": 2048206,
+"records": 78,
+"sha256": "1a1ce139dd7d810bbb435ed75c3ff1451acb7c50e61cf3a9dab2e5fdcac0f196"
+},
+"BOX/gp_2025_regular_15.json": {
+"bytes": 358331,
+"records": 18,
+"sha256": "4de5c8b0f4ab3cf3af33194953fdb7766e9e6ac7e1518cbbf6f7ff4075ad66ef"
+},
+"BOX/gp_2025_regular_16.json": {
+"bytes": 132566,
+"records": 5,
+"sha256": "97bc9bd0b4f9b628015e0db95d01a9c5bef90df9fe4f3c3c0b68fe02b81f599b"
+},
+"BOX/gp_2025_regular_2.json": {
+"bytes": 3221732,
+"records": 130,
+"sha256": "bd46dede501736a066dc3ca372f3863bb28626c428ef152b499b75622b070b24"
+},
+"BOX/gp_2025_regular_3.json": {
+"bytes": 2878280,
+"records": 124,
+"sha256": "4757be874214f7119fbe332a7f8f86fda21e228881507bf989fd7a3f4935fa3d"
+},
+"BOX/gp_2025_regular_4.json": {
+"bytes": 2596353,
+"records": 115,
+"sha256": "d95311aaccfdd6ab6539d360325aba1b1b935736718c700150a65703acd20c01"
+},
+"BOX/gp_2025_regular_5.json": {
+"bytes": 2263101,
+"records": 107,
+"sha256": "a3a5cd6699261276cd5e9a494bb52c3fc06f9058fe13b986900d50df73c95643"
+},
+"BOX/gp_2025_regular_6.json": {
+"bytes": 2262775,
+"records": 108,
+"sha256": "ad93f3d48c404acbe3d0463dc888451204907b51e60b9093e71095dd1d760209"
+},
+"BOX/gp_2025_regular_7.json": {
+"bytes": 2360492,
+"records": 112,
+"sha256": "ede6040565c41c4e380a4fc1eca2626fa79b019380ae7a79021fa5582e454af7"
+},
+"BOX/gp_2025_regular_8.json": {
+"bytes": 2412047,
+"records": 111,
+"sha256": "ae4ad914eb4b96adbcb44d844b4c80255f3c9a8d84425503fc5ae3667ca367e1"
+},
+"BOX/gp_2025_regular_9.json": {
+"bytes": 2308326,
+"records": 112,
+"sha256": "5d7e96fc5175844990200045f76508baf4d194fcfe634251097b6d24f17cb666"
+},
+"BOX/gp_2026_regular_1.json": {
+"bytes": 6366209,
+"records": 205,
+"sha256": "259350d63585600fc3b9ee774ed32c53b69aeddd473f6534aee44fc602df400e"
+},
+"BOX/gp_2026_regular_10.json": {
+"bytes": 3544905,
+"records": 124,
+"sha256": "929e7a64e6cc06488b5963d114e64fbb24d9f47360cc6cf615fccffb60d25492"
+},
+"BOX/gp_2026_regular_11.json": {
+"bytes": 3737789,
+"records": 130,
+"sha256": "acfe7c8d607ae26a1fbf289736a54ca5a5eca7dad6c03ed70e9797a0c09a6ddf"
+},
+"BOX/gp_2026_regular_12.json": {
+"bytes": 3726111,
+"records": 130,
+"sha256": "4490c3538885e716e157ae112cc33c032c2a5693603445eca22ba6055cda6727"
+},
+"BOX/gp_2026_regular_13.json": {
+"bytes": 2222182,
+"records": 79,
+"sha256": "4fbbfbcba5c23aff70b688b47e2fe6736aa5879446a9372f1e8aae8058e57597"
+},
+"BOX/gp_2026_regular_14.json": {
+"bytes": 541480,
+"records": 19,
+"sha256": "4ce505c32e21d13e40fd1e0b1c3fe7e426dbea22bc410444a8fb1a826947e572"
+},
+"BOX/gp_2026_regular_15.json": {
+"bytes": 139183,
+"records": 5,
+"sha256": "c96d53c87df363b11b767b07e32f106207ea5b6f5a9594e413f3a52b0e0cf180"
+},
+"BOX/gp_2026_regular_16.json": {
+"bytes": 2,
+"records": 0,
+"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+},
+"BOX/gp_2026_regular_2.json": {
+"bytes": 4071814,
+"records": 131,
+"sha256": "8e2677df2829781f37542a44c7e50bc1803a096d1db85fd0706711bef0e46330"
+},
+"BOX/gp_2026_regular_3.json": {
+"bytes": 3845105,
+"records": 128,
+"sha256": "7c38f3f0129e68aff694ec947d2cd880e4643e61fb9cc41a87a2d0997252a05b"
+},
+"BOX/gp_2026_regular_4.json": {
+"bytes": 3696245,
+"records": 123,
+"sha256": "44fad25b2654439cca8d08970b80e404f2c01eb0d6ade38a1fce56a0ebb2101b"
+},
+"BOX/gp_2026_regular_5.json": {
+"bytes": 3365380,
+"records": 114,
+"sha256": "b1a90bf5d80de8f24a698f7b431a241648baf2d37bf19b124e7d0507017d18db"
+},
+"BOX/gp_2026_regular_6.json": {
+"bytes": 3128413,
+"records": 108,
+"sha256": "1d780892b09cf4e8f6dfac195bbd6fef51633879f94ae7d63403b9d776878e35"
+},
+"BOX/gp_2026_regular_7.json": {
+"bytes": 3394040,
+"records": 118,
+"sha256": "797bfaa883b77507365e7d46ffcfce1ef563e80f5741dd0566581ccdd67afdf3"
+},
+"BOX/gp_2026_regular_8.json": {
+"bytes": 3206426,
+"records": 111,
+"sha256": "db6805caf40eaa5388f4dda8ad4d717c476d1526ed0ac4a319ad8cd4aedd0231"
+},
+"BOX/gp_2026_regular_9.json": {
+"bytes": 3345499,
+"records": 115,
+"sha256": "971947b430e906628766335a3a58ef3d9d0860b21ae39238fb326ea4ce3674a7"
+},
+"ENG/coaches.json": {
+"bytes": 1017719,
+"records": 601,
+"sha256": "5e49e5a6ed8465a16efb4a7f4a741f13b665cd228610a40355e15b0542683b61"
+},
+"ENG/draft.json": {
+"bytes": 3208907,
+"records": 6140,
+"sha256": "afcbdfe372c55be6564849023abce87ef184ccce050f30cc32bd99da4f8dd0c1"
+},
+"ENG/portal.json": {
+"bytes": 4436542,
+"records": 19087,
+"sha256": "1365da8172ec73a1b89855b4d46d07c9a11f75913d4338774032ea12561cca98"
+},
+"ENG/recruits.json": {
+"bytes": 36513449,
+"records": 90121,
+"sha256": "2319f59ede4d441f170154741669770983b0a2748546f78239ffcffbd090514f"
+},
+"NFL/draft_picks.csv": {
+"bytes": 1663090,
+"records": 12928,
+"sha256": "30367b7241b0d96b3ef4b596ac0f959693bc80e4cef3d65e143f56882aa2037d"
+},
+"RAW/box_2009.json": {
+"bytes": 420008,
+"records": 4772,
+"sha256": "382b931118282c92d77718569b76252d6ce387d47a6c36581a89ae8b04f31c0e"
+},
+"RAW/box_2010.json": {
+"bytes": 425478,
+"records": 4839,
+"sha256": "faa9c4e44904baf28bdf7a06900b57140ea595fa1ad9d205c491277df662a452"
+},
+"RAW/box_2011.json": {
+"bytes": 419784,
+"records": 4779,
+"sha256": "5ed2c85307bd1dbd45ea218f6d7d8f3d0cce62d45fa80f56b8d6bd6f93bb80a0"
+},
+"RAW/box_2012.json": {
+"bytes": 432658,
+"records": 4944,
+"sha256": "1e54942aa1b351dfd88ad9f1343064765695f6c7d3e84f086105cf56e9017ddc"
+},
+"RAW/box_2013.json": {
+"bytes": 453540,
+"records": 5186,
+"sha256": "a6a5236853baabd01145753f9ab0f54440c5b173cfa1b15ac7b4b9443e945d49"
+},
+"RAW/box_2014.json": {
+"bytes": 456342,
+"records": 5228,
+"sha256": "74f595839a838abf3fc651a307284f72e57b399309b1ff2051c6019f627efaa7"
+},
+"RAW/box_2015.json": {
+"bytes": 457122,
+"records": 5188,
+"sha256": "e180705d38f68b242c5ecf96e3f6bb9b268fe0e38ace023302d2952b6e55f763"
+},
+"RAW/box_2016.json": {
+"bytes": 1272439,
+"records": 10886,
+"sha256": "0ab9be38c8a35376afe096f21a60940659c9a05fd136ab13403e609836442bac"
+},
+"RAW/box_2017.json": {
+"bytes": 1251036,
+"records": 10705,
+"sha256": "6f01e76bc7e7d8498237109124d540a5384a8ed97486609a1d052381f64772f1"
+},
+"RAW/box_2018.json": {
+"bytes": 1342970,
+"records": 11608,
+"sha256": "5314362a0beb477c18bd9ccaecedaa659c6cd3c72eb1eaa8b615e0c45bf373e8"
+},
+"RAW/box_2019.json": {
+"bytes": 1332512,
+"records": 11487,
+"sha256": "796d82014130bf91292e367861bd73ed2bbedb22535fc47b503ed8a3f5676549"
+},
+"RAW/box_2020.json": {
+"bytes": 923552,
+"records": 8031,
+"sha256": "f3cea2e04dadd06e51a70812861ae9aeb76710a249ccc780bfb185e37c531f2a"
+},
+"RAW/box_2021.json": {
+"bytes": 1426313,
+"records": 12734,
+"sha256": "9598877deef39e75e47d20452a514d074051a9e1c72128ab1cdfdf48e5b542cd"
+},
+"RAW/box_2022.json": {
+"bytes": 1692442,
+"records": 15229,
+"sha256": "5ff59fe3bf9901d6c5efa2b49c6d3a2bb13d32bb8e4929093dc7ad1b74e2a37d"
+},
+"RAW/box_2023.json": {
+"bytes": 1632190,
+"records": 14605,
+"sha256": "d124d07fbdaeef1bce5e3fcc86b511f86a44daf743120fbc44099346a7b08f0c"
+},
+"RAW/box_2024.json": {
+"bytes": 1705625,
+"records": 15337,
+"sha256": "69a429a09fdb614ebc88020674ad2ff75965dc674ac7e77cbfa94784199ec50b"
+},
+"RAW/box_2025.json": {
+"bytes": 1754093,
+"records": 15757,
+"sha256": "6069f38ac4fb5c1652e08934b73ddd0ac89d297abbef4b92e2c3bdcf90c53f03"
+},
+"RAW/fbs_2026.json": {
+"bytes": 202966,
+"records": 138,
+"sha256": "15611e4d36965423f96b01f58fbe1ea9de04f88c2909a490ddbfcab4511ea2c2"
+},
+"RAW/r2027.json": {
+"bytes": 1255447,
+"records": 3437,
+"sha256": "3b465ea6d812c1b31d4f10f032358982d068b3202487e2c98e350d62baa4917f"
+},
+"RAW/records_2026.json": {
+"bytes": 356436,
+"records": 679,
+"sha256": "d809cd69b0e9281535bec8d970e88ed8ff77d99df53b28175056ea59beb6a122"
+},
+"RAW/ros_2004.json": {
+"bytes": 1005298,
+"records": 3620,
+"sha256": "8236ec033ac551ec5434755eb17002c47572a306182135e804111f66d92367b3"
+},
+"RAW/ros_2005.json": {
+"bytes": 1154109,
+"records": 4146,
+"sha256": "c4dff078de19032bde54925ef3792c741840e14c47d87920378a84d289635c97"
+},
+"RAW/ros_2006.json": {
+"bytes": 1227565,
+"records": 4367,
+"sha256": "7612bac60e0e7ab8cabd0e94b018fdf03880acd453525ed307cf2bd56f00e03f"
+},
+"RAW/ros_2007.json": {
+"bytes": 1338168,
+"records": 4698,
+"sha256": "5e5a9a33655c37332ba7af6d83117e01111dab210ec07aea8d028c0b25f283f1"
+},
+"RAW/ros_2008.json": {
+"bytes": 1389154,
+"records": 4798,
+"sha256": "452a159ef5c1b1ec520b5081ca56ed75bd86c20169c9e1e2fa6884f5ce8dac62"
+},
+"RAW/ros_2009.json": {
+"bytes": 4084864,
+"records": 13747,
+"sha256": "d96bb8e5de943c00d31eee65adb81489900189d480b70eb3ca9631e98d81b5d2"
+},
+"RAW/ros_2010.json": {
+"bytes": 4247448,
+"records": 14253,
+"sha256": "545815d5884f3ef855423776eee8da6a1f7e7cf70928a3b1f9bf79a38127db33"
+},
+"RAW/ros_2011.json": {
+"bytes": 4332601,
+"records": 14507,
+"sha256": "5ac30007787e37273034c1365fac51c499fe377af0237dde9c82532beac8d0b0"
+},
+"RAW/ros_2012.json": {
+"bytes": 4478179,
+"records": 14965,
+"sha256": "2cac145a57f458d79478b13d676097bf16e6b57e7e2a609b7e314efba10c2aad"
+},
+"RAW/ros_2013.json": {
+"bytes": 4658804,
+"records": 15560,
+"sha256": "feb2ea3efcee250dfa8ba4dae68c283cd7c845202d00ab66b4b369a12d226ff0"
+},
+"RAW/ros_2014.json": {
+"bytes": 4840993,
+"records": 16164,
+"sha256": "a4d9ff147a21ed817c8e093ad2ef1b1813cf96f78fb456bd1f8c4d1940d98ff8"
+},
+"RAW/ros_2015.json": {
+"bytes": 4909285,
+"records": 16399,
+"sha256": "0e03b2eba4052a11e475e6fa66b826fbe0e9f3c9d3b34892b99f4ad2f325c3f0"
+},
+"RAW/ros_2016.json": {
+"bytes": 5385885,
+"records": 18041,
+"sha256": "0bb893edca5a97967f499463f80ac24c98afd42508c1a4a5a2705569aa901d1a"
+},
+"RAW/ros_2017.json": {
+"bytes": 5345392,
+"records": 17894,
+"sha256": "be643aff7665f886a8361b04d67190f9b2f79f7f189b7843f5b2df0d5c360b19"
+},
+"RAW/ros_2018.json": {
+"bytes": 5325591,
+"records": 17902,
+"sha256": "d632b16eeba84dcd08a2845de7d0db5a77aaed1a83ef55703fffffa9734a5140"
+},
+"RAW/ros_2019.json": {
+"bytes": 5566948,
+"records": 18732,
+"sha256": "f4b0f87ec8bb7d06d8143ade960132db9167f7f959bb3e41d1744b881a3606b8"
+},
+"RAW/ros_2020.json": {
+"bytes": 4891210,
+"records": 16423,
+"sha256": "99951bbf31fe17e5883d01a64e05fcc4a3216584f5d31f8a9c9a722206afb656"
+},
+"RAW/ros_2021.json": {
+"bytes": 5551116,
+"records": 18633,
+"sha256": "788b84c4ea6a052bdd40ad8cd785fb5efd4f31d8a2ddbe91069d216594cd6e77"
+},
+"RAW/ros_2022.json": {
+"bytes": 9033601,
+"records": 30388,
+"sha256": "c8e8f230818a93f8409b744b17cbf0b13db7583bbca58c188139bc098d6764de"
+},
+"RAW/ros_2023.json": {
+"bytes": 6657375,
+"records": 22365,
+"sha256": "700a3035325878d4f2b86c2c122d78d61c7eec0c191076b2e1962d9f2ab88dbd"
+},
+"RAW/ros_2024.json": {
+"bytes": 6785666,
+"records": 22794,
+"sha256": "d831ec02961103579bd6045478b9cf95d02e01f7932c879d208deaca166b02fb"
+},
+"RAW/ros_2025.json": {
+"bytes": 8933138,
+"records": 30031,
+"sha256": "73b03f825e238067d8ecc906b64c227d98a863178ac7e78d7c3ed07e3bc12dbe"
+},
+"RAW/ros_2026.json": {
+"bytes": 9393665,
+"records": 31615,
+"sha256": "5d023e5ffbf918ba508443f077bc07fb7d33aa3ac60cf9cec2f0f64b2ed0745b"
+},
+"RAW/stats_2009.json": {
+"bytes": 5334760,
+"records": 30901,
+"sha256": "e2f93121bd310df83e1633b1e04230b80055a4ede32581e4cc3a711262efeae7"
+},
+"RAW/stats_2010.json": {
+"bytes": 5514870,
+"records": 31955,
+"sha256": "133e325b5ac69267ac19f3129677f29d9b6793ed366807f35fadf22297aff66d"
+},
+"RAW/stats_2011.json": {
+"bytes": 5593669,
+"records": 32410,
+"sha256": "99fe650f470c3cecf457a18f203dc1dc952a0bc2e417f2337c0844746c427d11"
+},
+"RAW/stats_2012.json": {
+"bytes": 5962902,
+"records": 34562,
+"sha256": "ead9d70870055d9d32a7d0fb9d964310cc4158426809eacce79105fa55ddbc3b"
+},
+"RAW/stats_2013.json": {
+"bytes": 6808839,
+"records": 39346,
+"sha256": "c94965f52a96c61ab343e2f5e2122baa4c4effe0c71ff3d8df86e0cdf3ced58a"
+},
+"RAW/stats_2014.json": {
+"bytes": 6956139,
+"records": 40210,
+"sha256": "d8188584782eb1a4131e96cf8fa7532f77104e6bbddfbcf1fc3fc3ebf6697bd7"
+},
+"RAW/stats_2015.json": {
+"bytes": 7151312,
+"records": 41273,
+"sha256": "7ec16b0167507fe7b6d428ad5991d545c191a1b74b7637f879e5259c0fbee4f2"
+},
+"RAW/stats_2016.json": {
+"bytes": 17093333,
+"records": 98529,
+"sha256": "27489b85ccfb0f46cfcc3377f9ad0936cacbac8a29a48162735282fcd4d11834"
+},
+"RAW/stats_2017.json": {
+"bytes": 17746668,
+"records": 102114,
+"sha256": "a673d544a16a0a27de09d918f715724d0a199b56688da8a98aaa3097d0c43188"
+},
+"RAW/stats_2018.json": {
+"bytes": 18523677,
+"records": 106469,
+"sha256": "a31a93beadb38eb6e6e92ceeee8661168593dd9a5d4f28373c73e6f2ce4e6338"
+},
+"RAW/stats_2019.json": {
+"bytes": 17980571,
+"records": 103303,
+"sha256": "ec4539093f1f7abeff3c94ec97497d36dbe2b8b5b0ad07c5e7dc5a4e5343c1af"
+},
+"RAW/stats_2020.json": {
+"bytes": 12779913,
+"records": 73490,
+"sha256": "8febf955733f6bd9387ebb0aa45b9cb8111c48f020c7d11fd99ed7ecd2f787eb"
+},
+"RAW/stats_2021.json": {
+"bytes": 18971360,
+"records": 109056,
+"sha256": "46b6c1f60221d96411dfc0d7e454c7cbb331b3983e7087b229e0ca9a41c597bf"
+},
+"RAW/stats_2022.json": {
+"bytes": 24125088,
+"records": 138632,
+"sha256": "755c51ac9de252d30c6b61f218c516d3cead4b1c1924b9314b845ed36d56dc0d"
+},
+"RAW/stats_2023.json": {
+"bytes": 23047307,
+"records": 132228,
+"sha256": "669e389cddc8b645f12a2f028768e0cf7551cb8c96c6749a696129a2d29a1d97"
+},
+"RAW/stats_2024.json": {
+"bytes": 23591948,
+"records": 135294,
+"sha256": "5d94cd9f09ca927eb48a9614842e3f98a6757b86d1132fc2ad55605fc1a543fc"
+},
+"RAW/stats_2025.json": {
+"bytes": 24711382,
+"records": 141637,
+"sha256": "0ac4b3b7d7361fafcb5eaa527fe8e76f1f3311271e174f22f58c728c8cf4af40"
+},
+"RAW/team_rec.json": {
+"bytes": 158780,
+"records": 12,
+"sha256": "09519611b111c79e00ef63452d078384e84798c41bf1c92e792836e8f916e9d6"
+}
+},
+"written": "2026-12-22 21:38 UTC"
+}
