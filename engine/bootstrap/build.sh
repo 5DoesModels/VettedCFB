@@ -54,4 +54,5 @@ fi
 python3 "$R/apply_hires.py" "$SITE" > /tmp/b_hires.log          # must stay last: current head coaches from hires.json
 python3 "$R/prev_version.py" "$SITE" > /tmp/b_prev.log            # previous-version letters on cards (adds fields only)
 python3 "$REPO/engine/bootstrap/split_players.py" "$SITE" > /tmp/b_split.log   # player records to players.json (must stay last)
+python3 "$REPO/engine/bootstrap/seo_pages.py" "$SITE" > /tmp/b_seo.log   # crawlable summary pages + sitemap (noindex until PUBLIC=1)
 echo "BUILD OK -> $SITE"
