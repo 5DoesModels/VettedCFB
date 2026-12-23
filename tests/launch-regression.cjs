@@ -362,3 +362,10 @@ console.log('PASS full position leaderboard and safe missing-report links');
  console.log('PASS evidence-first raw records, geography denominators, same-state vs cross-state analogs, coordinator evidence and Cal alias');
  console.log('PASS 20 verified hires, 3 open jobs, 6 grades, 14 ungraded, 28 complete historical moves, 19 grade pairs, comparable stint evidence');
 })();
+
+// class report cards (Dec. 23): class totals from search.json agree with the best-classes study (Alabama 2017: 13 drafted, 8 first-round)
+(()=>{const vm=require('vm'),assert=require('assert/strict');const D=readD(),X=JSON.parse(read('search.json')),S=JSON.parse(read('studies.json'));
+ const ctx=vm.createContext({D});vm.runInContext(HTML.slice(HTML.indexOf('let CLSX=null;'),HTML.indexOf('function clsCoaches(')),ctx);
+ const C=vm.runInContext('clsIndex',ctx)(X),o=C.m.get('2017|'+X.s.indexOf('Alabama')),b=S.best.find(r=>r[0]==='Alabama'&&r[1]===2017);
+ assert.equal(o.dr,b[3]);assert.equal(o.r1,b[4]);assert.ok(Object.keys(C.by).length>=20);
+ assert.equal(vm.runInContext('clsBand',ctx)(o),'top quarter');console.log('PASS class report card totals match the best-classes study')})();
