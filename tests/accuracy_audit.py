@@ -109,6 +109,18 @@ for c in D['coaches'] + D.get('pcoaches', []):
         if min(x[1] for x in xs) != s_[1] or max(x[2] for x in xs) != s_[2]: prob.append(f"{c['name']} {s_[0]}: stint years outside {s_[1]}-{s_[2]}")
 add('coach stints match records', prob, n)
 
+# 5b. position view (no letters since Dec. 23, 2026): expected draftees must add up to actual across all coaches at each
+# position (average coach = 1.0), ranges must contain the observed ratio, and the page must not bring position letters back
+prob = []; tot = {}; n = 0
+for c in D['coaches']:
+    for g, v in (c.get('pv') or {}).items():
+        n += 1; t = tot.setdefault(g, [0, 0]); t[0] += v[2]; t[1] += v[3]
+        if v[4] is not None and v[3] > 0 and not (v[4] - .005 <= v[2] / v[3] <= v[5] + .005): prob.append(f"{c['name']} {g}: ratio outside its range")
+for g, (a_, e_) in tot.items():
+    if not (.95 <= a_ / e_ <= 1.05): prob.append(f'{g}: drafted {a_:.0f} vs expected {e_:.0f} across coaches')
+if 'posGrades(c).find' in open(f'{SITE}/index.html', encoding='utf-8').read(): prob.append('page still uses position letters')
+add('position view calibrated', prob, n)
+
 # 6. freshness
 today = datetime.date.today(); prob = []
 src = open(f'{SITE}/index.html', encoding='utf-8').read()

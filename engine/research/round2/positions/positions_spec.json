@@ -1,0 +1,74 @@
+{
+  "version": "position-display-1 (proposal, needs JC approval; replaces position letter grades)",
+  "evidence": "engine/research/round2/positions/REPORT.md",
+  "letters": "none at any position, unit or side; no numeric rank (#1, #2) of coaches at a position",
+  "positions": ["QB", "RB", "WR", "TE", "OL", "DL", "EDGE", "LB", "DB"],
+  "excluded_groups": ["ATH", "ST"],
+  "per_player_inputs": {
+    "w": "credit share for this coach (playing-time split; 1 if sole coach)",
+    "e_draft": "expected probability of being drafted, from the same expectation model as points (bucket x position factor x level factor), refitted on the drafted yes/no outcome; NEW model output, not in site files today",
+    "e_pts": "expected draft points (current model), full-credit scale",
+    "y_draft": "1 if drafted else 0",
+    "y_pts": "draft points"
+  },
+  "unit_statistics": {
+    "players": "headcount of credited players at the position",
+    "credited_players": "n = sum(w)",
+    "drafted": "A_d = sum(w * y_draft)",
+    "expected_drafted": "E_d = sum(w * e_draft)",
+    "first_rounders": "headcount, informational",
+    "draft_points": "A_p = sum(w * y_pts)",
+    "expected_points": "E_p = sum(w * e_pts)",
+    "drafted_ratio": "R_d = A_d / E_d (headline)",
+    "points_ratio": "R_p = A_p / E_p (secondary)",
+    "excess_drafted": "A_d - E_d (used only for the historical list sort)"
+  },
+  "interval": {
+    "method": "scaled-Poisson exact (Garwood) 95% interval for actual/expected",
+    "k_drafted": "k = sum(w^2 * e_draft * (1 - e_draft)) / E_d",
+    "k_points": "k = phi_g * sum(w^2 * e_pts) / E_p",
+    "phi_g_points_dev_2002_2012": {"QB": 51.5, "RB": 41.8, "WR": 40.7, "TE": 34.3, "OL": 44.3, "DL": 35.2, "EDGE": 46.5, "LB": 42.7, "DB": 44.1},
+    "phi_note": "recompute phi_g = mean((y - e)^2 / e) over all mature classes at each build; do not hand-tune",
+    "formula": "x = A / k; lo = (x == 0 ? 0 : chi2.ppf(0.025, 2x) / 2); hi = chi2.ppf(0.975, 2x + 2) / 2; ratio interval = [lo * k / E, hi * k / E]",
+    "js_note": "chi2.ppf(p, df)/2 equals the gamma quantile with shape df/2 and scale 1; precompute in the build (prep3.py), do not compute in the browser",
+    "validity_check": "build test: shuffle coach labels within position, recompute intervals for units with n >= 5; coverage must be >= 0.94. Dev 0.98 (points), 0.985 (drafted); 2013-16: 0.98 / 0.96; 2017-20 with old expectations: 0.98 / 0.89 (fails for drafted). Expectations must be calibrated on the same era (class factor)."
+  },
+  "reliability": {
+    "formula": "rel = tau2_g / (tau2_g + V), V = k / E (drafted version)",
+    "tau2_g_drafted_dev_2002_2012_REML": {"QB": 0.049, "RB": 0.044, "WR": 0.0, "TE": 0.032, "OL": 0.034, "DL": 0.0, "EDGE": 0.038, "LB": 0.122, "DB": 0.038},
+    "labels": [
+      {"rel_below": 0.3, "label": "Low reliability"},
+      {"rel_below": 0.5, "label": "Limited reliability"},
+      {"rel_at_least": 0.5, "label": "Moderate reliability"}
+    ],
+    "note": "with 2002-2012 estimates, the best-sampled coach at each position reaches about: QB 0.15 (25 players), RB 0.24, TE 0.16, OL 0.27, EDGE 0.20, DB 0.29, WR and DL 0; LB reaches 'Limited' from about 24 credited players (max 0.47 at 50), but the LB signal did not hold in 2013-16 points or 2017-20 drafted. No unit reaches 0.5."
+  },
+  "minimum_samples": {
+    "show_unit_statistics": "credited_players >= 5",
+    "below_minimum": "show the player list only, with the sentence for n < 5",
+    "historical_list_entry": "credited_players >= 10 and expected_drafted >= 2"
+  },
+  "plain_language": {
+    "n_below_5": "Fewer than 5 players at {pos}. Not enough to measure.",
+    "interval_includes_1": "{A_d} drafted vs {E_d} expected. Within the normal range: too few players to tell {coach} apart from an average coach at {pos}.",
+    "interval_above_1": "{A_d} drafted vs {E_d} expected, clearly above expected. Position results rarely repeat, so this is a record, not proof of a {pos} skill.",
+    "interval_below_1": "{A_d} drafted vs {E_d} expected, clearly below expected. Position results rarely repeat, so this is a record, not proof of a {pos} weakness.",
+    "forecast_line": "Best guess for his future {pos} results: his overall development ({overall_ratio_shrunk}x expected). His {pos} history adds little beyond that.",
+    "attribution": "Outcomes relative to recruiting expectations. Position coaches, coordinators, strength staff, scheme and program resources all contribute; this does not isolate the head coach."
+  },
+  "forecast_line_rule": "overall_ratio_shrunk = 1 + B * (R_overall - 1), B = tau2_overall / (tau2_overall + V_overall); tau2_overall (drafted, dev) = 0.072. Hierarchical model: position deviation variance estimated at 0, so the position forecast equals the overall forecast.",
+  "player_history_columns": ["name", "class", "stars", "rating", "recruit type (HS, prep, JUCO, transfer-in)", "credit share w", "expected draft probability", "drafted (round, pick, team) or undrafted", "draft points", "expected points"],
+  "historical_list": {
+    "title": "Most drafted above expected at {pos} (historical record, not a skill ranking)",
+    "sort": "excess_drafted descending",
+    "show": ["coach", "credited_players", "drafted", "expected_drafted", "drafted_ratio with 95% interval", "reliability label"],
+    "no_rank_numbers": true,
+    "max_rows": 25,
+    "banner": "Position results barely predict future results at the same position. Use this as a list of what happened, not who is best."
+  },
+  "not_supported": [
+    "position letter grades",
+    "offense/defense letter grades (defense reaches 0.5 only near 65 credited players, and adds nothing beyond overall development out of sample)",
+    "'best QB developer' style rankings"
+  ]
+}

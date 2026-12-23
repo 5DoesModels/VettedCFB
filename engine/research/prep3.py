@@ -546,6 +546,63 @@ for c in coaches:
             dv=(x[3]-x[4]) if (y<=2023 and x[4]>0) else None
             cls.append([y,s_['school'],x[0],round(tp),x[1],x[2],None if dv is None else round(dv,1),letter(tp),None if dv is None else letter(pctile(devy[y],dv))])
     c['cls']=sorted({(k[0],k[1]):k for k in cls}.values())
+# ---- Position development display (JC approved Dec. 23: no position letters; statistics with uncertainty) ----------------
+# Spec and evidence: engine/research/round2/positions/positions_spec.json and REPORT.md. Expected chance of being drafted uses
+# the same recruit groups as expected points (high school or not, stars, rating band; partial pooling toward the star level),
+# fitted on finished classes, then scaled like expected points (credit share x draft-timing x class factor = exp / full).
+from scipy.stats import chi2 as _chi2
+def _bk(r):
+    st_=r['stars'] or 0; return (r['recruitType']!='HighSchool',st_,9 if st_>=5 else max(0,min(9,int(((r.get('rating') or .70)-.70)*30))))
+_dr=collections.defaultdict(lambda:[0,0]); _ds=collections.defaultdict(lambda:[0,0])
+for r in P:
+    if r['k']<8 or r['exp'] is None: continue
+    for d_,k_ in ((_dr,_bk(r)),(_ds,_bk(r)[:2])): d_[k_][0]+=1 if r['draftYear'] else 0; d_[k_][1]+=1
+def p_draft(r):
+    k_=_bk(r); a_,n_=_dr[k_]; sa,sn=_ds[k_[:2]]; base=(sa+1)/(sn+2); return (a_+150*base)/(n_+150)
+# Draft-count timing: share of a group's eventual draftees already drafted k years after signing (finished classes), by
+# (high school or not, stars). Points timing runs ahead of counts (early picks carry more points), so counts get their own curve.
+_tc=collections.defaultdict(collections.Counter); _tt=collections.Counter()
+for r in P:
+    if r['k']>=8 and r['draftYear']:
+        g_=(r['recruitType']!='HighSchool',min(5,max(2,r['stars'] or 2))); _tc[g_][r['draftYear']-r['year']]+=1; _tt[r['draftYear']-r['year']]+=1
+_TT=sum(_tt.values()); _MALL=[sum(_tt[j] for j in range(1,k+1))/_TT for k in range(9)]
+_MD={g_:[(sum(o[j] for j in range(1,k+1))+50*_MALL[k])/(sum(o.values())+50) for k in range(9)] for g_,o in _tc.items()}
+def m_draft(r): return _MD.get((r['recruitType']!='HighSchool',min(5,max(2,r['stars'] or 2))),_MALL)[min(8,r['k'])]
+# Class factor for counts, as for points (model2): each class's expected draftees are scaled to its own actual count, because
+# coverage grew over time (more listed signees per class after 2016) while the number of picks didn't.
+_cfa=collections.defaultdict(lambda:[0.0,0.0])
+for r in P:
+    if r['exp'] is None: continue
+    x=_cfa[r['year']]; x[0]+=1 if r['draftYear'] else 0; x[1]+=p_draft(r)*m_draft(r)
+_CFD={y:(a_/e_ if e_>0 else 1.0) for y,(a_,e_) in _cfa.items()}
+_phi={}
+for g in G:
+    xs=[(r['pts']-r['full'])**2/r['full'] for r in P if r['k']>=8 and r['pg']==g and r.get('full')]
+    _phi[g]=sum(xs)/len(xs) if xs else 40.0
+TAU2={'QB':.049,'RB':.044,'WR':0.0,'TE':.032,'OL':.034,'DL':0.0,'EDGE':.038,'LB':.122,'DB':.038}   # REML, 2002-12 classes (spec)
+TAU2_ALL=.072
+def _garwood(A,E,k):
+    if E<=0 or k<=0: return None,None
+    x=A/k; lo=0 if x<=0 else _chi2.ppf(.025,2*x)/2; hi=_chi2.ppf(.975,2*x+2)/2; return lo*k/E,hi*k/E
+def posview(rs):
+    out={}
+    def unit(g_rows):
+        n_=sum(r.get('_w',1) for r in g_rows); Ad=Ed=V=Ap=Ep=Vp=0.0
+        for r in g_rows:
+            w_=r.get('_w',1); e=min(.99,_e0(r)*_lsf(r)*_WF.get(r['pg'],1.0))   # per-player expected chance of being drafted by now
+            Ad+=w_*(1 if r['draftYear'] else 0); Ed+=w_*e; V+=w_*w_*e*(1-e); Ap+=r['pts']; Ep+=r['exp']
+        return n_,Ad,Ed,V,Ap,Ep
+    for g in G:
+        gr=[r for r in rs if r['pg']==g and r['exp'] is not None]
+        if not gr: continue
+        n_,Ad,Ed,V,Ap,Ep=unit(gr); hc=len({(r['name'],r['year']) for r in gr})
+        k=V/Ed if Ed>0 else 0; lo,hi=_garwood(Ad,Ed,k) if n_>=5 else (None,None)
+        rel=TAU2[g]/(TAU2[g]+k/Ed) if Ed>0 and k>0 and TAU2[g]>0 else 0.0
+        out[g]=[hc,round(n_,1),round(Ad,1),round(Ed,2),None if lo is None else round(lo,2),None if hi is None else round(hi,2),round(Ap,1),round(Ep,1),round(rel,2),len({(r['name'],r['year']) for r in gr if r.get('round')==1})]
+    al=[r for r in rs if r['exp'] is not None]; n_,Ad,Ed,V,Ap,Ep=unit(al)
+    R=Ad/Ed if Ed>0 else 1; Vo=(V/Ed)/Ed if Ed>0 else 1; B=TAU2_ALL/(TAU2_ALL+Vo) if Ed>0 else 0
+    return out,round(1+B*(R-1),2)
+print('position view: phi',{g:round(v,1) for g,v in _phi.items()})
 POOL=lambda f:[f(c) for c in coaches if not c.get('prov') and f(c) is not None]
 def devv(c):
     if DEV2: return c['dv2'] if c['ns']>=4 else None
@@ -578,6 +635,28 @@ def dev2(rs):
 if DEV2:
     for c in coaches: c['dv2']=round(dev2(byc[c['name']]),3)
 print('DEV2', DEV2, 'level factors', {k:round(v,2) for k,v in sorted(LF.items())})
+# Position view factors, fitted on the players they're applied to (every credited head-coach player, weighted by credit):
+#  1) level and stars, as the development grade does (LF): at the same rating, Power-school players are drafted more whoever
+#     coaches them, so without this every Group of Five coach reads about half of expected at every position;
+#  2) position: credit is split by snaps, and drafted players play more, so credit-weighted draftees run ahead of the per-player
+#     expectation. After both, all credited players together come out at 1.0 at each level, star group and position.
+def _e0(r): return min(.99,p_draft(r)*m_draft(r)*_CFD.get(r['year'],1.0))
+_lsa=collections.defaultdict(lambda:[0.0,0.0])
+for _rs in byc.values():
+    for r in _rs:
+        if r['exp'] is None: continue
+        w_=r.get('_w',1); x=_lsa[(_pw(cred(r),r['year']+1),min(4,r['stars'] or 0))]; x[0]+=w_*(1 if r['draftYear'] else 0); x[1]+=w_*_e0(r)
+_LSF={k:(a_+5)/(e_+5) for k,(a_,e_) in _lsa.items()}
+def _lsf(r): return _LSF.get((_pw(cred(r),r['year']+1),min(4,r['stars'] or 0)),1.0)
+_wf=collections.defaultdict(lambda:[0.0,0.0])
+for _rs in byc.values():
+    for r in _rs:
+        if r['exp'] is None: continue
+        w_=r.get('_w',1); x=_wf[r['pg']]; x[0]+=w_*(1 if r['draftYear'] else 0); x[1]+=w_*min(.99,_e0(r)*_lsf(r))
+_WF={g:(a_/e_ if e_>0 else 1.0) for g,(a_,e_) in _wf.items()}
+print('position view factors: level/stars',{k:round(v,2) for k,v in sorted(_LSF.items(),key=str)},'position',{g:round(v,3) for g,v in _WF.items()})
+for c in coaches:
+    c['pv'],c['pvf']=posview(byc[c['name']])
 RECLVL=_os.environ.get('RECLVL')=='1'   # grade-test switch: recruiting ranked within level (Power 4 vs Group of Five)
 def recv(c):
     if len(c['cls'])<2: return None

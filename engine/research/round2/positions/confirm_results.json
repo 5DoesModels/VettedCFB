@@ -1,0 +1,1848 @@
+{
+ "drafted | A 2013-2016": {
+  "position (9)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 5.22,
+     "gain_boot95": [
+      0.75,
+      8.88
+     ],
+     "corr_E_weighted": 0.231,
+     "spearman_val_n3": 0.227
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 1.74,
+     "gain_boot95": [
+      0.53,
+      2.92
+     ],
+     "corr_E_weighted": 0.152,
+     "spearman_val_n3": 0.153
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 5.22,
+     "gain_boot95": [
+      0.75,
+      8.88
+     ],
+     "corr_E_weighted": 0.231,
+     "spearman_val_n3": 0.227
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -103.97,
+     "gain_boot95": [
+      -148.93,
+      -66.05
+     ],
+     "corr_E_weighted": 0.117,
+     "spearman_val_n3": 0.178
+    }
+   },
+   "validation_units": 854,
+   "position_specific_part_vs_leftover": 0.046,
+   "within_window_variance": {
+    "DB": {
+     "sd": 0.406,
+     "tau2": 0.1652,
+     "ci": [
+      0.0665,
+      0.3168
+     ],
+     "rel20": [
+      0.37,
+      0.19,
+      0.53
+     ],
+     "nstar": [
+      34,
+      18,
+      84
+     ],
+     "units": 146
+    },
+    "DL": {
+     "sd": 0.386,
+     "tau2": 0.1488,
+     "ci": [
+      0.0454,
+      0.3781
+     ],
+     "rel20": [
+      0.4,
+      0.17,
+      0.63
+     ],
+     "nstar": [
+      30,
+      12,
+      99
+     ],
+     "units": 63
+    },
+    "EDGE": {
+     "sd": 0.361,
+     "tau2": 0.1305,
+     "ci": [
+      0.0,
+      0.3646
+     ],
+     "rel20": [
+      0.31,
+      0.0,
+      0.55
+     ],
+     "nstar": [
+      45,
+      16,
+      null
+     ],
+     "units": 111
+    },
+    "LB": {
+     "sd": 0.299,
+     "tau2": 0.0894,
+     "ci": [
+      0.004,
+      0.2374
+     ],
+     "rel20": [
+      0.22,
+      0.01,
+      0.43
+     ],
+     "nstar": [
+      70,
+      26,
+      1572
+     ],
+     "units": 125
+    },
+    "OL": {
+     "sd": 0.133,
+     "tau2": 0.0177,
+     "ci": [
+      0.0,
+      0.1042
+     ],
+     "rel20": [
+      0.05,
+      0.0,
+      0.25
+     ],
+     "nstar": [
+      362,
+      61,
+      null
+     ],
+     "units": 152
+    },
+    "QB": {
+     "sd": 0.215,
+     "tau2": 0.0463,
+     "ci": [
+      0.0,
+      0.5618
+     ],
+     "rel20": [
+      0.11,
+      0.0,
+      0.6
+     ],
+     "nstar": [
+      158,
+      13,
+      null
+     ],
+     "units": 38
+    },
+    "RB": {
+     "sd": 0.072,
+     "tau2": 0.0052,
+     "ci": [
+      0.0,
+      0.3213
+     ],
+     "rel20": [
+      0.01,
+      0.0,
+      0.47
+     ],
+     "nstar": [
+      1397,
+      23,
+      null
+     ],
+     "units": 77
+    },
+    "TE": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.2696
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.42
+     ],
+     "nstar": [
+      null,
+      28,
+      null
+     ],
+     "units": 37
+    },
+    "WR": {
+     "sd": 0.324,
+     "tau2": 0.1051,
+     "ci": [
+      0.0062,
+      0.2701
+     ],
+     "rel20": [
+      0.26,
+      0.02,
+      0.48
+     ],
+     "nstar": [
+      56,
+      22,
+      950
+     ],
+     "units": 133
+    }
+   }
+  },
+  "interval": {
+   "shuffled_coverage": 0.961,
+   "real_units": 882,
+   "real_share_excluding_window_mean": 0.052,
+   "window_mean_ratio": {
+    "QB": 0.85,
+    "RB": 0.93,
+    "WR": 0.83,
+    "TE": 0.73,
+    "OL": 0.64,
+    "DL": 0.66,
+    "EDGE": 0.9,
+    "LB": 0.72,
+    "DB": 0.75
+   }
+  },
+  "side (2)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 9.96,
+     "gain_boot95": [
+      2.81,
+      16.33
+     ],
+     "corr_E_weighted": 0.351,
+     "spearman_val_n3": 0.238
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 8.44,
+     "gain_boot95": [
+      2.54,
+      14.6
+     ],
+     "corr_E_weighted": 0.324,
+     "spearman_val_n3": 0.209
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 9.97,
+     "gain_boot95": [
+      2.49,
+      16.44
+     ],
+     "corr_E_weighted": 0.35,
+     "spearman_val_n3": 0.245
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -69.74,
+     "gain_boot95": [
+      -120.13,
+      -31.14
+     ],
+     "corr_E_weighted": 0.204,
+     "spearman_val_n3": 0.286
+    }
+   },
+   "validation_units": 293,
+   "position_specific_part_vs_leftover": 0.02,
+   "within_window_variance": {
+    "DEF": {
+     "sd": 0.326,
+     "tau2": 0.1061,
+     "ci": [
+      0.0591,
+      0.1724
+     ],
+     "rel20": [
+      0.27,
+      0.17,
+      0.38
+     ],
+     "nstar": [
+      54,
+      33,
+      97
+     ],
+     "units": 195
+    },
+    "OFF": {
+     "sd": 0.317,
+     "tau2": 0.1007,
+     "ci": [
+      0.0564,
+      0.1646
+     ],
+     "rel20": [
+      0.25,
+      0.16,
+      0.35
+     ],
+     "nstar": [
+      61,
+      37,
+      108
+     ],
+     "units": 197
+    }
+   }
+  }
+ },
+ "drafted | B 2017-2020": {
+  "position (9)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 5.29,
+     "gain_boot95": [
+      0.67,
+      10.41
+     ],
+     "corr_E_weighted": 0.224,
+     "spearman_val_n3": 0.155
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 0.71,
+     "gain_boot95": [
+      -0.55,
+      2.15
+     ],
+     "corr_E_weighted": 0.075,
+     "spearman_val_n3": 0.1
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 5.29,
+     "gain_boot95": [
+      0.67,
+      10.41
+     ],
+     "corr_E_weighted": 0.224,
+     "spearman_val_n3": 0.155
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -82.82,
+     "gain_boot95": [
+      -123.79,
+      -42.86
+     ],
+     "corr_E_weighted": 0.135,
+     "spearman_val_n3": 0.121
+    }
+   },
+   "validation_units": 596,
+   "position_specific_part_vs_leftover": 0.059,
+   "within_window_variance": {
+    "DB": {
+     "sd": 0.443,
+     "tau2": 0.1963,
+     "ci": [
+      0.1181,
+      0.3092
+     ],
+     "rel20": [
+      0.57,
+      0.44,
+      0.68
+     ],
+     "nstar": [
+      15,
+      10,
+      25
+     ],
+     "units": 161
+    },
+    "DL": {
+     "sd": 0.422,
+     "tau2": 0.1782,
+     "ci": [
+      0.0404,
+      0.4344
+     ],
+     "rel20": [
+      0.55,
+      0.22,
+      0.75
+     ],
+     "nstar": [
+      17,
+      7,
+      73
+     ],
+     "units": 69
+    },
+    "EDGE": {
+     "sd": 0.419,
+     "tau2": 0.1756,
+     "ci": [
+      0.0821,
+      0.3307
+     ],
+     "rel20": [
+      0.51,
+      0.33,
+      0.66
+     ],
+     "nstar": [
+      19,
+      10,
+      41
+     ],
+     "units": 112
+    },
+    "LB": {
+     "sd": 0.114,
+     "tau2": 0.013,
+     "ci": [
+      0.0,
+      0.071
+     ],
+     "rel20": [
+      0.09,
+      0.0,
+      0.35
+     ],
+     "nstar": [
+      206,
+      38,
+      null
+     ],
+     "units": 125
+    },
+    "OL": {
+     "sd": 0.377,
+     "tau2": 0.142,
+     "ci": [
+      0.0758,
+      0.2395
+     ],
+     "rel20": [
+      0.46,
+      0.31,
+      0.59
+     ],
+     "nstar": [
+      24,
+      14,
+      45
+     ],
+     "units": 156
+    },
+    "QB": {
+     "sd": 0.412,
+     "tau2": 0.1701,
+     "ci": [
+      0.0,
+      0.8077
+     ],
+     "rel20": [
+      0.53,
+      0.0,
+      0.84
+     ],
+     "nstar": [
+      18,
+      4,
+      null
+     ],
+     "units": 30
+    },
+    "RB": {
+     "sd": 0.424,
+     "tau2": 0.1799,
+     "ci": [
+      0.0,
+      0.5482
+     ],
+     "rel20": [
+      0.53,
+      0.0,
+      0.77
+     ],
+     "nstar": [
+      18,
+      6,
+      null
+     ],
+     "units": 44
+    },
+    "TE": {
+     "sd": 0.372,
+     "tau2": 0.1382,
+     "ci": [
+      0.0103,
+      0.5811
+     ],
+     "rel20": [
+      0.44,
+      0.06,
+      0.77
+     ],
+     "nstar": [
+      25,
+      6,
+      339
+     ],
+     "units": 24
+    },
+    "WR": {
+     "sd": 0.554,
+     "tau2": 0.3069,
+     "ci": [
+      0.1795,
+      0.4961
+     ],
+     "rel20": [
+      0.69,
+      0.57,
+      0.78
+     ],
+     "nstar": [
+      9,
+      6,
+      15
+     ],
+     "units": 127
+    }
+   }
+  },
+  "interval": {
+   "shuffled_coverage": 0.894,
+   "real_units": 848,
+   "real_share_excluding_window_mean": 0.208,
+   "window_mean_ratio": {
+    "QB": 0.64,
+    "RB": 0.74,
+    "WR": 0.6,
+    "TE": 0.59,
+    "OL": 0.6,
+    "DL": 0.54,
+    "EDGE": 0.67,
+    "LB": 0.37,
+    "DB": 0.71
+   }
+  },
+  "side (2)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 6.87,
+     "gain_boot95": [
+      -1.48,
+      14.26
+     ],
+     "corr_E_weighted": 0.259,
+     "spearman_val_n3": 0.17
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 5.62,
+     "gain_boot95": [
+      -2.27,
+      12.17
+     ],
+     "corr_E_weighted": 0.24,
+     "spearman_val_n3": 0.153
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 6.76,
+     "gain_boot95": [
+      -1.43,
+      14.22
+     ],
+     "corr_E_weighted": 0.257,
+     "spearman_val_n3": 0.166
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -98.11,
+     "gain_boot95": [
+      -177.26,
+      -38.64
+     ],
+     "corr_E_weighted": 0.046,
+     "spearman_val_n3": 0.173
+    }
+   },
+   "validation_units": 200,
+   "position_specific_part_vs_leftover": 0.006,
+   "within_window_variance": {
+    "DEF": {
+     "sd": 0.377,
+     "tau2": 0.1422,
+     "ci": [
+      0.1013,
+      0.1967
+     ],
+     "rel20": [
+      0.5,
+      0.41,
+      0.58
+     ],
+     "nstar": [
+      20,
+      15,
+      29
+     ],
+     "units": 210
+    },
+    "OFF": {
+     "sd": 0.422,
+     "tau2": 0.178,
+     "ci": [
+      0.1298,
+      0.2421
+     ],
+     "rel20": [
+      0.55,
+      0.47,
+      0.62
+     ],
+     "nstar": [
+      16,
+      12,
+      22
+     ],
+     "units": 203
+    }
+   }
+  }
+ },
+ "drafted | B-mature 2017-2018": {
+  "position (9)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 3.34,
+     "gain_boot95": [
+      -0.19,
+      7.09
+     ],
+     "corr_E_weighted": 0.165,
+     "spearman_val_n3": 0.101
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 0.37,
+     "gain_boot95": [
+      -0.72,
+      1.39
+     ],
+     "corr_E_weighted": 0.056,
+     "spearman_val_n3": 0.098
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 3.34,
+     "gain_boot95": [
+      -0.19,
+      7.09
+     ],
+     "corr_E_weighted": 0.165,
+     "spearman_val_n3": 0.101
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -55.7,
+     "gain_boot95": [
+      -84.73,
+      -31.82
+     ],
+     "corr_E_weighted": 0.108,
+     "spearman_val_n3": 0.14
+    }
+   },
+   "validation_units": 576,
+   "position_specific_part_vs_leftover": 0.059,
+   "within_window_variance": {
+    "DB": {
+     "sd": 0.489,
+     "tau2": 0.239,
+     "ci": [
+      0.114,
+      0.4403
+     ],
+     "rel20": [
+      0.62,
+      0.43,
+      0.75
+     ],
+     "nstar": [
+      12,
+      7,
+      26
+     ],
+     "units": 106
+    },
+    "EDGE": {
+     "sd": 0.271,
+     "tau2": 0.0736,
+     "ci": [
+      0.0,
+      0.5053
+     ],
+     "rel20": [
+      0.28,
+      0.0,
+      0.73
+     ],
+     "nstar": [
+      51,
+      7,
+      null
+     ],
+     "units": 35
+    },
+    "LB": {
+     "sd": 0.209,
+     "tau2": 0.0435,
+     "ci": [
+      0.0,
+      0.1614
+     ],
+     "rel20": [
+      0.31,
+      0.0,
+      0.62
+     ],
+     "nstar": [
+      45,
+      12,
+      null
+     ],
+     "units": 55
+    },
+    "OL": {
+     "sd": 0.422,
+     "tau2": 0.1784,
+     "ci": [
+      0.0694,
+      0.3659
+     ],
+     "rel20": [
+      0.51,
+      0.29,
+      0.68
+     ],
+     "nstar": [
+      19,
+      9,
+      49
+     ],
+     "units": 110
+    },
+    "WR": {
+     "sd": 0.333,
+     "tau2": 0.1106,
+     "ci": [
+      0.0287,
+      0.3095
+     ],
+     "rel20": [
+      0.46,
+      0.18,
+      0.7
+     ],
+     "nstar": [
+      24,
+      9,
+      92
+     ],
+     "units": 61
+    }
+   }
+  },
+  "interval": {
+   "shuffled_coverage": 0.887,
+   "real_units": 388,
+   "real_share_excluding_window_mean": 0.209,
+   "window_mean_ratio": {
+    "QB": 0.64,
+    "RB": 0.63,
+    "WR": 0.55,
+    "TE": 0.68,
+    "OL": 0.61,
+    "DL": 0.57,
+    "EDGE": 0.73,
+    "LB": 0.39,
+    "DB": 0.69
+   }
+  },
+  "side (2)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 4.25,
+     "gain_boot95": [
+      -2.98,
+      9.84
+     ],
+     "corr_E_weighted": 0.197,
+     "spearman_val_n3": 0.13
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 3.39,
+     "gain_boot95": [
+      -1.89,
+      8.33
+     ],
+     "corr_E_weighted": 0.183,
+     "spearman_val_n3": 0.12
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 4.25,
+     "gain_boot95": [
+      -2.79,
+      9.68
+     ],
+     "corr_E_weighted": 0.198,
+     "spearman_val_n3": 0.128
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -71.35,
+     "gain_boot95": [
+      -135.64,
+      -29.65
+     ],
+     "corr_E_weighted": 0.083,
+     "spearman_val_n3": 0.14
+    }
+   },
+   "validation_units": 196,
+   "position_specific_part_vs_leftover": 0.027,
+   "within_window_variance": {
+    "DEF": {
+     "sd": 0.389,
+     "tau2": 0.1511,
+     "ci": [
+      0.0932,
+      0.233
+     ],
+     "rel20": [
+      0.51,
+      0.39,
+      0.61
+     ],
+     "nstar": [
+      20,
+      13,
+      32
+     ],
+     "units": 175
+    },
+    "OFF": {
+     "sd": 0.448,
+     "tau2": 0.2006,
+     "ci": [
+      0.1336,
+      0.294
+     ],
+     "rel20": [
+      0.59,
+      0.49,
+      0.68
+     ],
+     "nstar": [
+      14,
+      10,
+      21
+     ],
+     "units": 171
+    }
+   }
+  }
+ },
+ "pts | A 2013-2016": {
+  "position (9)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 8.15,
+     "gain_boot95": [
+      3.3,
+      13.83
+     ],
+     "corr_E_weighted": 0.298,
+     "spearman_val_n3": 0.263
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 1.84,
+     "gain_boot95": [
+      0.43,
+      3.5
+     ],
+     "corr_E_weighted": 0.135,
+     "spearman_val_n3": 0.136
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 8.15,
+     "gain_boot95": [
+      3.3,
+      13.83
+     ],
+     "corr_E_weighted": 0.298,
+     "spearman_val_n3": 0.263
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -100.54,
+     "gain_boot95": [
+      -140.93,
+      -62.87
+     ],
+     "corr_E_weighted": 0.087,
+     "spearman_val_n3": 0.191
+    }
+   },
+   "validation_units": 854,
+   "position_specific_part_vs_leftover": 0.118,
+   "within_window_variance": {
+    "DB": {
+     "sd": 0.383,
+     "tau2": 0.1465,
+     "ci": [
+      0.0082,
+      0.3543
+     ],
+     "rel20": [
+      0.22,
+      0.02,
+      0.4
+     ],
+     "nstar": [
+      71,
+      30,
+      1271
+     ],
+     "units": 146
+    },
+    "DL": {
+     "sd": 0.42,
+     "tau2": 0.1767,
+     "ci": [
+      0.0,
+      0.5504
+     ],
+     "rel20": [
+      0.35,
+      0.0,
+      0.63
+     ],
+     "nstar": [
+      37,
+      12,
+      null
+     ],
+     "units": 63
+    },
+    "EDGE": {
+     "sd": 0.272,
+     "tau2": 0.0741,
+     "ci": [
+      0.0,
+      0.3905
+     ],
+     "rel20": [
+      0.14,
+      0.0,
+      0.46
+     ],
+     "nstar": [
+      125,
+      24,
+      null
+     ],
+     "units": 111
+    },
+    "LB": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.1799
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.24
+     ],
+     "nstar": [
+      null,
+      64,
+      null
+     ],
+     "units": 125
+    },
+    "OL": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.0586
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "nstar": [
+      null,
+      174,
+      null
+     ],
+     "units": 152
+    },
+    "QB": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      1.2451
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.63
+     ],
+     "nstar": [
+      null,
+      12,
+      null
+     ],
+     "units": 38
+    },
+    "RB": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.5475
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.46
+     ],
+     "nstar": [
+      null,
+      23,
+      null
+     ],
+     "units": 77
+    },
+    "TE": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.8808
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.63
+     ],
+     "nstar": [
+      null,
+      12,
+      null
+     ],
+     "units": 37
+    },
+    "WR": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.1565
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.24
+     ],
+     "nstar": [
+      null,
+      63,
+      null
+     ],
+     "units": 133
+    }
+   }
+  },
+  "interval": {
+   "shuffled_coverage": 0.982,
+   "real_units": 882,
+   "real_share_excluding_window_mean": 0.025,
+   "window_mean_ratio": {
+    "QB": 1.01,
+    "RB": 0.95,
+    "WR": 0.77,
+    "TE": 0.73,
+    "OL": 0.6,
+    "DL": 0.68,
+    "EDGE": 0.86,
+    "LB": 0.67,
+    "DB": 0.81
+   }
+  },
+  "side (2)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 14.0,
+     "gain_boot95": [
+      5.58,
+      21.94
+     ],
+     "corr_E_weighted": 0.444,
+     "spearman_val_n3": 0.233
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 9.82,
+     "gain_boot95": [
+      1.89,
+      18.01
+     ],
+     "corr_E_weighted": 0.344,
+     "spearman_val_n3": 0.207
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 12.87,
+     "gain_boot95": [
+      4.86,
+      21.04
+     ],
+     "corr_E_weighted": 0.406,
+     "spearman_val_n3": 0.229
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -47.63,
+     "gain_boot95": [
+      -84.26,
+      -12.26
+     ],
+     "corr_E_weighted": 0.254,
+     "spearman_val_n3": 0.302
+    }
+   },
+   "validation_units": 293,
+   "position_specific_part_vs_leftover": -0.065,
+   "within_window_variance": {
+    "DEF": {
+     "sd": 0.335,
+     "tau2": 0.1122,
+     "ci": [
+      0.0529,
+      0.1968
+     ],
+     "rel20": [
+      0.19,
+      0.1,
+      0.29
+     ],
+     "nstar": [
+      87,
+      50,
+      185
+     ],
+     "units": 195
+    },
+    "OFF": {
+     "sd": 0.151,
+     "tau2": 0.0229,
+     "ci": [
+      0.0,
+      0.0921
+     ],
+     "rel20": [
+      0.04,
+      0.0,
+      0.15
+     ],
+     "nstar": [
+      447,
+      111,
+      null
+     ],
+     "units": 197
+    }
+   }
+  }
+ },
+ "pts | B 2017-2020": {
+  "position (9)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 9.75,
+     "gain_boot95": [
+      2.43,
+      17.32
+     ],
+     "corr_E_weighted": 0.348,
+     "spearman_val_n3": 0.185
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 2.04,
+     "gain_boot95": [
+      0.17,
+      4.01
+     ],
+     "corr_E_weighted": 0.158,
+     "spearman_val_n3": 0.096
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 9.75,
+     "gain_boot95": [
+      2.43,
+      17.32
+     ],
+     "corr_E_weighted": 0.348,
+     "spearman_val_n3": 0.185
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -71.23,
+     "gain_boot95": [
+      -115.86,
+      -30.77
+     ],
+     "corr_E_weighted": 0.182,
+     "spearman_val_n3": 0.145
+    }
+   },
+   "validation_units": 596,
+   "position_specific_part_vs_leftover": 0.15,
+   "within_window_variance": {
+    "DB": {
+     "sd": 0.235,
+     "tau2": 0.0553,
+     "ci": [
+      0.0,
+      0.2025
+     ],
+     "rel20": [
+      0.13,
+      0.0,
+      0.35
+     ],
+     "nstar": [
+      138,
+      38,
+      null
+     ],
+     "units": 161
+    },
+    "DL": {
+     "sd": 0.514,
+     "tau2": 0.264,
+     "ci": [
+      0.0407,
+      0.6463
+     ],
+     "rel20": [
+      0.49,
+      0.13,
+      0.7
+     ],
+     "nstar": [
+      21,
+      9,
+      137
+     ],
+     "units": 69
+    },
+    "EDGE": {
+     "sd": 0.368,
+     "tau2": 0.1358,
+     "ci": [
+      0.0,
+      0.3895
+     ],
+     "rel20": [
+      0.29,
+      0.0,
+      0.54
+     ],
+     "nstar": [
+      49,
+      17,
+      null
+     ],
+     "units": 112
+    },
+    "LB": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.0599
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.14
+     ],
+     "nstar": [
+      null,
+      126,
+      null
+     ],
+     "units": 125
+    },
+    "OL": {
+     "sd": 0.093,
+     "tau2": 0.0086,
+     "ci": [
+      0.0,
+      0.1292
+     ],
+     "rel20": [
+      0.02,
+      0.0,
+      0.25
+     ],
+     "nstar": [
+      913,
+      61,
+      null
+     ],
+     "units": 156
+    },
+    "QB": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.5672
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.52
+     ],
+     "nstar": [
+      null,
+      18,
+      null
+     ],
+     "units": 30
+    },
+    "RB": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.3511
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.45
+     ],
+     "nstar": [
+      null,
+      24,
+      null
+     ],
+     "units": 44
+    },
+    "TE": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.3804
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.51
+     ],
+     "nstar": [
+      null,
+      19,
+      null
+     ],
+     "units": 24
+    },
+    "WR": {
+     "sd": 0.748,
+     "tau2": 0.5589,
+     "ci": [
+      0.3157,
+      0.9086
+     ],
+     "rel20": [
+      0.62,
+      0.48,
+      0.73
+     ],
+     "nstar": [
+      12,
+      8,
+      22
+     ],
+     "units": 127
+    }
+   }
+  },
+  "interval": {
+   "shuffled_coverage": 0.977,
+   "real_units": 848,
+   "real_share_excluding_window_mean": 0.037,
+   "window_mean_ratio": {
+    "QB": 0.82,
+    "RB": 0.79,
+    "WR": 0.73,
+    "TE": 0.67,
+    "OL": 0.64,
+    "DL": 0.55,
+    "EDGE": 0.7,
+    "LB": 0.37,
+    "DB": 0.73
+   }
+  },
+  "side (2)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 13.3,
+     "gain_boot95": [
+      1.94,
+      23.85
+     ],
+     "corr_E_weighted": 0.441,
+     "spearman_val_n3": 0.23
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 11.25,
+     "gain_boot95": [
+      1.6,
+      19.89
+     ],
+     "corr_E_weighted": 0.399,
+     "spearman_val_n3": 0.169
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 13.09,
+     "gain_boot95": [
+      1.27,
+      23.44
+     ],
+     "corr_E_weighted": 0.427,
+     "spearman_val_n3": 0.212
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -72.21,
+     "gain_boot95": [
+      -153.09,
+      -12.61
+     ],
+     "corr_E_weighted": 0.139,
+     "spearman_val_n3": 0.174
+    }
+   },
+   "validation_units": 200,
+   "position_specific_part_vs_leftover": 0.014,
+   "within_window_variance": {
+    "DEF": {
+     "sd": 0.343,
+     "tau2": 0.1175,
+     "ci": [
+      0.0649,
+      0.1893
+     ],
+     "rel20": [
+      0.25,
+      0.16,
+      0.35
+     ],
+     "nstar": [
+      59,
+      37,
+      107
+     ],
+     "units": 210
+    },
+    "OFF": {
+     "sd": 0.417,
+     "tau2": 0.1743,
+     "ci": [
+      0.1094,
+      0.262
+     ],
+     "rel20": [
+      0.32,
+      0.23,
+      0.42
+     ],
+     "nstar": [
+      42,
+      28,
+      67
+     ],
+     "units": 203
+    }
+   }
+  }
+ },
+ "pts | B-mature 2017-2018": {
+  "position (9)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 7.74,
+     "gain_boot95": [
+      1.35,
+      14.2
+     ],
+     "corr_E_weighted": 0.305,
+     "spearman_val_n3": 0.14
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 1.71,
+     "gain_boot95": [
+      -0.11,
+      3.23
+     ],
+     "corr_E_weighted": 0.142,
+     "spearman_val_n3": 0.09
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 7.74,
+     "gain_boot95": [
+      1.35,
+      14.2
+     ],
+     "corr_E_weighted": 0.305,
+     "spearman_val_n3": 0.14
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -45.58,
+     "gain_boot95": [
+      -79.91,
+      -20.0
+     ],
+     "corr_E_weighted": 0.158,
+     "spearman_val_n3": 0.135
+    }
+   },
+   "validation_units": 576,
+   "position_specific_part_vs_leftover": 0.159,
+   "within_window_variance": {
+    "DB": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.1792
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.31
+     ],
+     "nstar": [
+      null,
+      44,
+      null
+     ],
+     "units": 106
+    },
+    "EDGE": {
+     "sd": 0.328,
+     "tau2": 0.1075,
+     "ci": [
+      0.0,
+      0.959
+     ],
+     "rel20": [
+      0.22,
+      0.0,
+      0.72
+     ],
+     "nstar": [
+      69,
+      8,
+      null
+     ],
+     "units": 35
+    },
+    "LB": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.2194
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "nstar": [
+      null,
+      33,
+      null
+     ],
+     "units": 55
+    },
+    "OL": {
+     "sd": 0.0,
+     "tau2": 0.0,
+     "ci": [
+      0.0,
+      0.1946
+     ],
+     "rel20": [
+      0.0,
+      0.0,
+      0.32
+     ],
+     "nstar": [
+      null,
+      42,
+      null
+     ],
+     "units": 110
+    },
+    "WR": {
+     "sd": 0.293,
+     "tau2": 0.0861,
+     "ci": [
+      0.0,
+      0.6002
+     ],
+     "rel20": [
+      0.18,
+      0.0,
+      0.61
+     ],
+     "nstar": [
+      91,
+      13,
+      null
+     ],
+     "units": 61
+    }
+   }
+  },
+  "interval": {
+   "shuffled_coverage": 0.981,
+   "real_units": 388,
+   "real_share_excluding_window_mean": 0.031,
+   "window_mean_ratio": {
+    "QB": 0.78,
+    "RB": 0.68,
+    "WR": 0.71,
+    "TE": 0.76,
+    "OL": 0.62,
+    "DL": 0.47,
+    "EDGE": 0.73,
+    "LB": 0.43,
+    "DB": 0.68
+   }
+  },
+  "side (2)": {
+   "chronological": {
+    "P0 average": {
+     "deviance_gain_pct": 0.0,
+     "gain_boot95": [
+      0.0,
+      0.0
+     ],
+     "corr_E_weighted": null,
+     "spearman_val_n3": null
+    },
+    "P1 coach overall": {
+     "deviance_gain_pct": 11.14,
+     "gain_boot95": [
+      2.07,
+      20.05
+     ],
+     "corr_E_weighted": 0.414,
+     "spearman_val_n3": 0.207
+    },
+    "P2 position only (shrunk)": {
+     "deviance_gain_pct": 8.97,
+     "gain_boot95": [
+      1.17,
+      16.92
+     ],
+     "corr_E_weighted": 0.359,
+     "spearman_val_n3": 0.16
+    },
+    "P3 hierarchical": {
+     "deviance_gain_pct": 11.09,
+     "gain_boot95": [
+      2.27,
+      19.92
+     ],
+     "corr_E_weighted": 0.403,
+     "spearman_val_n3": 0.199
+    },
+    "P4 position raw (today)": {
+     "deviance_gain_pct": -48.42,
+     "gain_boot95": [
+      -106.11,
+      -3.48
+     ],
+     "corr_E_weighted": 0.177,
+     "spearman_val_n3": 0.177
+    }
+   },
+   "validation_units": 196,
+   "position_specific_part_vs_leftover": 0.027,
+   "within_window_variance": {
+    "DEF": {
+     "sd": 0.274,
+     "tau2": 0.0752,
+     "ci": [
+      0.0029,
+      0.1797
+     ],
+     "rel20": [
+      0.17,
+      0.01,
+      0.33
+     ],
+     "nstar": [
+      96,
+      40,
+      2490
+     ],
+     "units": 175
+    },
+    "OFF": {
+     "sd": 0.431,
+     "tau2": 0.1857,
+     "ci": [
+      0.094,
+      0.3135
+     ],
+     "rel20": [
+      0.33,
+      0.2,
+      0.46
+     ],
+     "nstar": [
+      40,
+      24,
+      80
+     ],
+     "units": 171
+    }
+   }
+  }
+ }
+}

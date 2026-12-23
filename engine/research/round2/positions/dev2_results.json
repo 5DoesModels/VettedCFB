@@ -1,0 +1,111 @@
+{
+ "Q3_player_level": {
+  "pts": {
+   "validation_deviance": {
+    "pooled curve": 197990.9,
+    "position curves": 199923.4
+   },
+   "calibration_actual_over_expected": {
+    "pooled curve": {
+     "DB": 0.641,
+     "DL": 0.612,
+     "EDGE": 0.581,
+     "LB": 0.491,
+     "OL": 0.653,
+     "QB": 0.722,
+     "RB": 0.736,
+     "TE": 0.646,
+     "WR": 0.686
+    },
+    "position curves": {
+     "DB": 0.642,
+     "DL": 0.604,
+     "EDGE": 0.566,
+     "LB": 0.482,
+     "OL": 0.628,
+     "QB": 0.718,
+     "RB": 0.748,
+     "TE": 0.643,
+     "WR": 0.684
+    }
+   }
+  },
+  "drafted": {
+   "validation_deviance": {
+    "pooled curve": 7582.9,
+    "position curves": 7663.4
+   },
+   "calibration_actual_over_expected": {
+    "pooled curve": {
+     "DB": 0.662,
+     "DL": 0.621,
+     "EDGE": 0.574,
+     "LB": 0.503,
+     "OL": 0.607,
+     "QB": 0.726,
+     "RB": 0.75,
+     "TE": 0.606,
+     "WR": 0.677
+    },
+    "position curves": {
+     "DB": 0.662,
+     "DL": 0.61,
+     "EDGE": 0.568,
+     "LB": 0.493,
+     "OL": 0.587,
+     "QB": 0.714,
+     "RB": 0.759,
+     "TE": 0.597,
+     "WR": 0.681
+    }
+   }
+  }
+ },
+ "mixedlm_pearson": {
+  "rows": 23456,
+  "coaches": 311,
+  "coach_var": 0.04851852279435094,
+  "coach_x_position_var": 0.04036296126538926,
+  "residual_var": 0.9316205227286068,
+  "se_params_tail": [
+   NaN,
+   0.010198842083710082
+  ]
+ },
+ "interval_check_dev": {
+  "pts": {
+   "10-19": {
+    "shuffled_coverage": 0.981,
+    "real_units": 600,
+    "real_share_excluding_1": 0.018
+   },
+   "20+": {
+    "shuffled_coverage": 0.98,
+    "real_units": 228,
+    "real_share_excluding_1": 0.018
+   },
+   "5-9": {
+    "shuffled_coverage": 0.984,
+    "real_units": 678,
+    "real_share_excluding_1": 0.019
+   }
+  },
+  "drafted": {
+   "10-19": {
+    "shuffled_coverage": 0.985,
+    "real_units": 600,
+    "real_share_excluding_1": 0.022
+   },
+   "20+": {
+    "shuffled_coverage": 0.978,
+    "real_units": 228,
+    "real_share_excluding_1": 0.031
+   },
+   "5-9": {
+    "shuffled_coverage": 0.989,
+    "real_units": 678,
+    "real_share_excluding_1": 0.012
+   }
+  }
+ }
+}
