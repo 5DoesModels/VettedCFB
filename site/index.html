@@ -3443,7 +3443,10 @@ function boot(){
   auxReady=false;let failed=false;
   const optional=path=>readJSON(path).catch(()=>null);
   const aux=Promise.all([optional('season.json'),optional('portalwin.json'),optional('coachlvl.json')]).then(([sz,pw,cl])=>{SEAS=sz;PW=pw;CLV=cl;auxReady=true;if(D&&(location.hash||'#home')!=='#home')go()});
-  const core=Promise.all([readJSON('data.json'),optional('tags.json')]).then(([j,t])=>{D=j;TAGS=t;go()}).catch(()=>{failed=true;app.innerHTML='<p class="empty" role="status">The site data could not load. Finishing outstanding requests…</p>'});
+  const core=readJSON('data.json').then(j=>{D=j;go();
+    /* Performance (Dec. 23): player tags (1.3 MB) no longer block the first page. They load next; the page is redrawn with
+       tag chips only if the visitor is still at the top and not typing, so nothing jumps under them. */
+    optional('tags.json').then(t=>{if(!t)return;TAGS=t;const a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);if(!typing&&scrollY<120)go()})}).catch(()=>{failed=true;app.innerHTML='<p class="empty" role="status">The site data could not load. Finishing outstanding requests…</p>'});
   booting=Promise.all([core,aux]).finally(()=>{booting=null;if(failed)retryBox(app,'The site data could not load.',boot)});return booting;
 }
 boot();

@@ -1,2 +1,11 @@
 /*
   X-Robots-Tag: noindex, nofollow
+
+/*.json
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
+/cp/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
+/f/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
