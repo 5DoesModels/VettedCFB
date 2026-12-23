@@ -1,0 +1,69 @@
+{
+ "train": "2002-2012",
+ "test": "2013-2018",
+ "coaches": 130,
+ "movers": 59,
+ "K": {
+  "raw": 73,
+  "level-adjusted": 62
+ },
+ "level_factors_train": {
+  "(False, 0)": 0.98,
+  "(False, 2)": 0.75,
+  "(False, 3)": 0.52,
+  "(False, 4)": 0.61,
+  "(True, 0)": 1.01,
+  "(True, 2)": 1.71,
+  "(True, 3)": 1.16,
+  "(True, 4)": 1.01
+ },
+ "v1.5 per season": {
+  "r": 0.14,
+  "ci": [
+   -0.03,
+   0.3
+  ],
+  "spearman": 0.074,
+  "mse_vs_adjusted_target": 1.111,
+  "mse_vs_raw_target": 1.103,
+  "movers_r": 0.056
+ },
+ "level only": {
+  "r": 0.118,
+  "ci": [
+   -0.06,
+   0.28
+  ],
+  "spearman": 0.156,
+  "mse_vs_adjusted_target": 1.054,
+  "mse_vs_raw_target": 1.04,
+  "movers_r": -0.047
+ },
+ "shrink only": {
+  "r": 0.287,
+  "ci": [
+   0.12,
+   0.44
+  ],
+  "spearman": 0.072,
+  "mse_vs_adjusted_target": 1.019,
+  "mse_vs_raw_target": 1.005,
+  "movers_r": 0.069
+ },
+ "v1.6": {
+  "r": 0.295,
+  "ci": [
+   0.13,
+   0.44
+  ],
+  "spearman": 0.214,
+  "mse_vs_adjusted_target": 0.984,
+  "mse_vs_raw_target": 0.983,
+  "movers_r": 0.05
+ },
+ "v1.6 minus v1.5 r, 95% bootstrap": [
+  -0.028,
+  0.27
+ ],
+ "share of resamples where v1.6 wins": 0.943
+}

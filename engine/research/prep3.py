@@ -186,11 +186,20 @@ for c,rs in byc.items():
     car=CAREER.get(c,[]); stints=collections.OrderedDict()
     for s in sorted(car,key=lambda s:s['year']):
         x=stints.setdefault(s['school'],[s['year'],s['year'],0,0]); x[1]=s['year']; x[2]+=s['wins'] or 0; x[3]+=s['losses'] or 0
+    # Display-only (critique, Dec. 23): separate tenures at the same school were merged in 'st' (Petrino, Louisville 2003-2018).
+    # 'stx' lists each continuous stint [school, first, last, W, L, partial]; partial = some season he wasn't the main head coach.
+    # 'st' is unchanged because grade code reads it.
+    stx=[]
+    for s in sorted(car,key=lambda s:s['year']):
+        if stx and stx[-1][0]==s['school'] and s['year']==stx[-1][2]+1: x=stx[-1]; x[2]=s['year']
+        else: x=[s['school'],s['year'],s['year'],0,0,0]; stx.append(x)
+        x[3]+=s['wins'] or 0; x[4]+=s['losses'] or 0
+        if HC.get((s['school'],s['year']))!=c: x[5]=1
     sch=collections.defaultdict(list)
     for r in rs: sch[cred(r)].append(r)
     dr=[r for r in rs if r['draftYear']]
     CPOS[c]={g:sorted([[r['name'],r['year'],r['stars'] or 0,cred(r),r['draftYear'],r.get('round'),r.get('overall'),round(r['pts'],1),round(r['exp'],1),round(r.get('_w',1),2)] for r in rs if r['pg']==g],key=lambda x:-(x[7]-x[8])) for g in G}
-    coaches.append(dict(name=c,a=agg(rs),st=[[k]+v for k,v in stints.items()],sch=sorted([[k]+agg(v) for k,v in sch.items()],key=lambda x:-x[1]),
+    coaches.append(dict(name=c,a=agg(rs),st=[[k]+v for k,v in stints.items()],stx=[x[:5]+([1] if x[5] else []) for x in stx],sch=sorted([[k]+agg(v) for k,v in sch.items()],key=lambda x:-x[1]),
       pos={g:agg([r for r in rs if r['pg']==g]) for g in G},posn={g:[len({(x[0],x[1]) for x in v}),len({(x[0],x[1]) for x in v if x[4]}),len({(x[0],x[1]) for x in v if x[5]==1}),len({(x[0],x[1]) for x in v if x[4] and x[9]>=.25})] for g,v in CPOS[c].items()},best=[addtag(r) for r in sorted(dr,key=lambda r:-r['pae'])[:15]],miss=[addtag(r) for r in sorted([r for r in rs if r['k']==8 and not r['draftYear']],key=lambda r:r['pae'])[:12]],
       w=sum(v[2] for v in stints.values()),l=sum(v[3] for v in stints.values()),cur=car[-1]['school'] if car else '',active=any(s['year']==2026 for s in car)))
 coaches.sort(key=lambda c:-(c['a'][3]-c['a'][4]))
@@ -388,12 +397,14 @@ confs=[[k,len(v),round(sum(dpe(p['name'],byp[p['name']]) for p in v)/len(v),1),r
         round(sum(W[p['name']][0] for p in v)/max(1,sum(W[p['name']][0]+W[p['name']][1] for p in v)),3),[p['name'] for p in sorted(v,key=lambda p:-(p['a'][3]-p['a'][4]))]] for k,v in cf.items() if len(v)>=6]
 confs.sort(key=lambda x:-x[2])
 # coach portal lean (seasons 2021-2026)
+_VP={}
 for c in coaches:
     car=CAREER.get(c['name'],[]); ten=[(s_['school'],s_['year']) for s_ in car if s_['year']>=2021]
     tin=sum(1 for p_ in PO if p_['destination'] and (p_['destination'],p_['season']) in set(ten))
     sg=sum(1 for r in P if (r['committedTo'],r['year']-1) in set(ten) and r['recruitType']=='HighSchool')
     mine=[r for r in byc.get(c['name'],[])]
     vp=[r for r in mine if (into(r) if EXPERIMENTAL else (r['mv'] and cred(r)!=r['committedTo']))]; vs=[r for r in mine if r not in vp]
+    _VP[c['name']]=vp
     c['pl']=[tin,sg,len(vp),round(sum(r['pts'] for r in vp),1),round(sum(r['exp'] for r in vp),1),len(vs),round(sum(r['pts'] for r in vs),1),round(sum(r['exp'] for r in vs),1),len(set(ten))]
 open(O+'data.json','w').write(json.dumps(dict(states=states,meta=meta,progs=progs,coaches=coaches,tags=tags,lb=lb,stay=stayd,tx=txd,ana=ana,stats=stats,confs=confs),separators=(',',':')))
 print('STATS',stats)
@@ -537,6 +548,63 @@ for c in coaches:
             dv=(x[3]-x[4]) if (y<=2023 and x[4]>0) else None
             cls.append([y,s_['school'],x[0],round(tp),x[1],x[2],None if dv is None else round(dv,1),letter(tp),None if dv is None else letter(pctile(devy[y],dv))])
     c['cls']=sorted({(k[0],k[1]):k for k in cls}.values())
+# ---- Position development display (JC approved Dec. 23: no position letters; statistics with uncertainty) ----------------
+# Spec and evidence: engine/research/round2/positions/positions_spec.json and REPORT.md. Expected chance of being drafted uses
+# the same recruit groups as expected points (high school or not, stars, rating band; partial pooling toward the star level),
+# fitted on finished classes, then scaled like expected points (credit share x draft-timing x class factor = exp / full).
+from scipy.stats import chi2 as _chi2
+def _bk(r):
+    st_=r['stars'] or 0; return (r['recruitType']!='HighSchool',st_,9 if st_>=5 else max(0,min(9,int(((r.get('rating') or .70)-.70)*30))))
+_dr=collections.defaultdict(lambda:[0,0]); _ds=collections.defaultdict(lambda:[0,0])
+for r in P:
+    if r['k']<8 or r['exp'] is None: continue
+    for d_,k_ in ((_dr,_bk(r)),(_ds,_bk(r)[:2])): d_[k_][0]+=1 if r['draftYear'] else 0; d_[k_][1]+=1
+def p_draft(r):
+    k_=_bk(r); a_,n_=_dr[k_]; sa,sn=_ds[k_[:2]]; base=(sa+1)/(sn+2); return (a_+150*base)/(n_+150)
+# Draft-count timing: share of a group's eventual draftees already drafted k years after signing (finished classes), by
+# (high school or not, stars). Points timing runs ahead of counts (early picks carry more points), so counts get their own curve.
+_tc=collections.defaultdict(collections.Counter); _tt=collections.Counter()
+for r in P:
+    if r['k']>=8 and r['draftYear']:
+        g_=(r['recruitType']!='HighSchool',min(5,max(2,r['stars'] or 2))); _tc[g_][r['draftYear']-r['year']]+=1; _tt[r['draftYear']-r['year']]+=1
+_TT=sum(_tt.values()); _MALL=[sum(_tt[j] for j in range(1,k+1))/_TT for k in range(9)]
+_MD={g_:[(sum(o[j] for j in range(1,k+1))+50*_MALL[k])/(sum(o.values())+50) for k in range(9)] for g_,o in _tc.items()}
+def m_draft(r): return _MD.get((r['recruitType']!='HighSchool',min(5,max(2,r['stars'] or 2))),_MALL)[min(8,r['k'])]
+# Class factor for counts, as for points (model2): each class's expected draftees are scaled to its own actual count, because
+# coverage grew over time (more listed signees per class after 2016) while the number of picks didn't.
+_cfa=collections.defaultdict(lambda:[0.0,0.0])
+for r in P:
+    if r['exp'] is None: continue
+    x=_cfa[r['year']]; x[0]+=1 if r['draftYear'] else 0; x[1]+=p_draft(r)*m_draft(r)
+_CFD={y:(a_/e_ if e_>0 else 1.0) for y,(a_,e_) in _cfa.items()}
+_phi={}
+for g in G:
+    xs=[(r['pts']-r['full'])**2/r['full'] for r in P if r['k']>=8 and r['pg']==g and r.get('full')]
+    _phi[g]=sum(xs)/len(xs) if xs else 40.0
+TAU2={'QB':.049,'RB':.044,'WR':0.0,'TE':.032,'OL':.034,'DL':0.0,'EDGE':.038,'LB':.122,'DB':.038}   # REML, 2002-12 classes (spec)
+TAU2_ALL=.072
+def _garwood(A,E,k):
+    if E<=0 or k<=0: return None,None
+    x=A/k; lo=0 if x<=0 else _chi2.ppf(.025,2*x)/2; hi=_chi2.ppf(.975,2*x+2)/2; return lo*k/E,hi*k/E
+def posview(rs):
+    out={}
+    def unit(g_rows):
+        n_=sum(r.get('_w',1) for r in g_rows); Ad=Ed=V=Ap=Ep=Vp=0.0
+        for r in g_rows:
+            w_=r.get('_w',1); e=min(.99,_e0(r)*_lsf(r)*_WF.get(r['pg'],1.0))   # per-player expected chance of being drafted by now
+            Ad+=w_*(1 if r['draftYear'] else 0); Ed+=w_*e; V+=w_*w_*e*(1-e); Ap+=r['pts']; Ep+=r['exp']
+        return n_,Ad,Ed,V,Ap,Ep
+    for g in G:
+        gr=[r for r in rs if r['pg']==g and r['exp'] is not None]
+        if not gr: continue
+        n_,Ad,Ed,V,Ap,Ep=unit(gr); n_=round(n_,1); hc=len({(r['name'],r['year']) for r in gr})   # round first: the page tests the stored value
+        k=V/Ed if Ed>0 else 0; lo,hi=_garwood(Ad,Ed,k) if n_>=5 else (None,None)
+        rel=TAU2[g]/(TAU2[g]+k/Ed) if Ed>0 and k>0 and TAU2[g]>0 else 0.0
+        out[g]=[hc,round(n_,1),round(Ad,1),round(Ed,2),None if lo is None else round(lo,2),None if hi is None else round(hi,2),round(Ap,1),round(Ep,1),round(rel,2),len({(r['name'],r['year']) for r in gr if r.get('round')==1})]
+    al=[r for r in rs if r['exp'] is not None]; n_,Ad,Ed,V,Ap,Ep=unit(al)
+    R=Ad/Ed if Ed>0 else 1; Vo=(V/Ed)/Ed if Ed>0 else 1; B=TAU2_ALL/(TAU2_ALL+Vo) if Ed>0 else 0
+    return out,round(1+B*(R-1),2)
+print('position view: phi',{g:round(v,1) for g,v in _phi.items()})
 POOL=lambda f:[f(c) for c in coaches if not c.get('prov') and f(c) is not None]
 def devv(c):
     if DEV2: return c['dv2'] if c['ns']>=4 else None
@@ -569,6 +637,28 @@ def dev2(rs):
 if DEV2:
     for c in coaches: c['dv2']=round(dev2(byc[c['name']]),3)
 print('DEV2', DEV2, 'level factors', {k:round(v,2) for k,v in sorted(LF.items())})
+# Position view factors, fitted on the players they're applied to (every credited head-coach player, weighted by credit):
+#  1) level and stars, as the development grade does (LF): at the same rating, Power-school players are drafted more whoever
+#     coaches them, so without this every Group of Five coach reads about half of expected at every position;
+#  2) position: credit is split by snaps, and drafted players play more, so credit-weighted draftees run ahead of the per-player
+#     expectation. After both, all credited players together come out at 1.0 at each level, star group and position.
+def _e0(r): return min(.99,p_draft(r)*m_draft(r)*_CFD.get(r['year'],1.0))
+_lsa=collections.defaultdict(lambda:[0.0,0.0])
+for _rs in byc.values():
+    for r in _rs:
+        if r['exp'] is None: continue
+        w_=r.get('_w',1); x=_lsa[(_pw(cred(r),r['year']+1),min(4,r['stars'] or 0))]; x[0]+=w_*(1 if r['draftYear'] else 0); x[1]+=w_*_e0(r)
+_LSF={k:(a_+5)/(e_+5) for k,(a_,e_) in _lsa.items()}
+def _lsf(r): return _LSF.get((_pw(cred(r),r['year']+1),min(4,r['stars'] or 0)),1.0)
+_wf=collections.defaultdict(lambda:[0.0,0.0])
+for _rs in byc.values():
+    for r in _rs:
+        if r['exp'] is None: continue
+        w_=r.get('_w',1); x=_wf[r['pg']]; x[0]+=w_*(1 if r['draftYear'] else 0); x[1]+=w_*min(.99,_e0(r)*_lsf(r))
+_WF={g:(a_/e_ if e_>0 else 1.0) for g,(a_,e_) in _wf.items()}
+print('position view factors: level/stars',{k:round(v,2) for k,v in sorted(_LSF.items(),key=str)},'position',{g:round(v,3) for g,v in _WF.items()})
+for c in coaches:
+    c['pv'],c['pvf']=posview(byc[c['name']])
 RECLVL=_os.environ.get('RECLVL')=='1'   # grade-test switch: recruiting ranked within level (Power 4 vs Group of Five)
 def recv(c):
     if len(c['cls'])<2: return None
@@ -623,7 +713,17 @@ def retv(c):
     mine={x['school'] for x in CAREER.get(c['name'],[])}
     gone=[r for r in mysg(c) if mvd_(r) and r['exp'] is not None and r['year']<=2023 and not any(m[1] in mine for m in r['mv'] if m[1]!=r['committedTo'])]
     return (sum(r['pts'] for r in gone)+5)/(sum(r['exp'] for r in gone)+5) if len(gone)>=8 else None
-def portv(c): return c['pl'][3]/c['pl'][4] if c.get('pl') and c['pl'][2]>=10 and c['pl'][4]>=8 else None
+# Proposal switches from the Dec. 23 critique (all off = published v1.6). For the before-and-after report only; none is approved.
+P_HONW=_os.environ.get('P_HONW','1')!='0'   # 0: drop the 'started 10+ points below the previous 3 seasons' penalty
+P_TRLF=_os.environ.get('P_TRLF')=='1'       # 1: developing transfers judged with the same level factors as development
+P_STSRS=_os.environ.get('P_STSRS')=='1'     # 1: school (stint) grades use schedule-adjusted SRS like the overall grade
+P_DEVREQ=_os.environ.get('P_DEVREQ')=='1'   # 1: an overall letter needs a development grade
+def portv(c):
+    if not (c.get('pl') and c['pl'][2]>=10 and c['pl'][4]>=8): return None
+    if P_TRLF:
+        vp=[r for r in _VP.get(c['name'],[]) if r['exp'] is not None]; e_=sum(_aexp(r) for r in vp)
+        return sum(r['pts'] for r in vp)/e_ if e_>0 else None
+    return c['pl'][3]/c['pl'][4]
 # v1.39 (JC, Nov. 22-23): honors and penalties (engine/awards/build_coach_honors.py -> data/coach_honors.json).
 # Team results count most, player awards a little; penalties for being replaced mid-season, a job ending after a losing season,
 # starting 10+ points below the program's previous 3 seasons, and losing seasons from his third year at a school.
@@ -631,7 +731,7 @@ def portv(c): return c['pl'][3]/c['pl'][4] if c.get('pl') and c['pl'][2]>=10 and
 import math as _m
 HON=json.load(open(E+'/data/coach_honors.json'))['coaches']
 def honb(nm):
-    p=sum(x[4] for x in HON.get(nm,[])); return (6*(1-_m.exp(-p/10)) if p>=0 else -6*(1-_m.exp(p/10))),p
+    p=sum(x[4] for x in HON.get(nm,[]) if P_HONW or x[1]!='worse'); return (6*(1-_m.exp(-p/10)) if p>=0 else -6*(1-_m.exp(p/10))),p
 # v1.35 (JC, Nov. 22): 'Players who left' no longer counts toward the overall grade (shown as information only); its weight goes to Development and Developing transfers.
 # Developed for the Power 4 (JC Dec. 3, under test): G5 signees who moved to a Power 4 school and played there, vs expected.
 MUS=float(_os.environ.get('MUS','0'))   # share of the grade for coaches/programs that have it (0 = off)
@@ -660,7 +760,7 @@ for c in coaches:
         if k=='port' and _os.environ.get('PORTS')=='1' and c.get('pl'): w=.10+.10*min(1,max(0,(c['pl'][2]-10)/30))
         if p is not None and w>0: ps.append(p*w); ws+=w
     _hb,_hp=honb(c['name']); _hb+=mub(c['name'],MUC)
-    g['all']=[letter(max(0,min(100,sum(ps)/ws+_hb))),None] if ws>=.45 else None
+    g['all']=[letter(max(0,min(100,sum(ps)/ws+_hb))),None] if ws>=.45 and (not P_DEVREQ or g.get('dev')) else None
     c['raw']=round(max(0,sum(ps)/ws+_hb),2) if ws>=.45 else None
     c['hon']=[round(_hb,2),round(_hp,2),HON.get(c['name'],[])]; c['base']=round(sum(ps)/ws,1) if ws>=.45 else None
     _wt=watv(c); c['wat']=list(_wt) if _wt else None
@@ -676,6 +776,11 @@ for c in coaches:
 # v1.37 (JC, Nov. 22): grade at each school (program cards). Same blend as the overall grade (development 40, winning 25,
 # recruiting 15, recruits above the school's norm 10; developing transfers isn't split by school), using only his seasons
 # at that school, compared with every head coach stint since 2002. His career grade is unchanged.
+def _stsrs(nm,sch,y0,y1):
+    g=t=0
+    for x in CAREER.get(nm,[]):
+        if x['school']==sch and y0<=x['year']<=min(y1,2025) and x['year']>=2002 and x['games'] and x.get('srs') is not None: g+=x['games']; t+=x['srs']*x['games']
+    return t/g if g>=24 else None
 STW={'dev':.45,'win':.25,'rec':.075,'lift':.15}; STINT=[]   # v3 Dec. 16: recruiting 7.5%, same as the overall grade
 for c in coaches:
     for s_ in c['st']:
@@ -683,7 +788,7 @@ for c in coaches:
         ns=max(0,min(s_[2],2025)-max(s_[1],2004)+1); cl=[k for k in c['cls'] if k[1]==sch]
         _sd=(dev2([r for r in byc[c['name']] if cred(r)==sch]) if DEV2 else (a[4]-a[5])/ns) if a and ns>=3 and a[1]>=10 else None
         STINT.append(dict(c=c,sch=sch,dev=_sd,
-            win=s_[3]/(s_[3]+s_[4]) if s_[3]+s_[4]>=24 else None,
+            win=(_stsrs(c['name'],sch,s_[1],s_[2]) if P_STSRS else (s_[3]/(s_[3]+s_[4]) if s_[3]+s_[4]>=24 else None)),
             rec=sum(k[3] for k in cl)/len(cl) if len(cl)>=2 else None,
             lift=liftv(dict(cls=cl)) if len(cl)>=2 else None))
 _sv={k:[x[k] for x in STINT if x[k] is not None] for k in STW}

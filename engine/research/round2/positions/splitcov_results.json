@@ -1,0 +1,274 @@
+{
+ "pts | position (9) | DB": {
+  "units": 200,
+  "tau2_crosshalf": 0.0034,
+  "boot95": [
+   -0.165,
+   0.2168
+  ]
+ },
+ "pts | position (9) | DL": {
+  "units": 112,
+  "tau2_crosshalf": -0.088,
+  "boot95": [
+   -0.3337,
+   0.1514
+  ]
+ },
+ "pts | position (9) | EDGE": {
+  "units": 157,
+  "tau2_crosshalf": 0.2277,
+  "boot95": [
+   -0.0721,
+   0.6212
+  ]
+ },
+ "pts | position (9) | LB": {
+  "units": 182,
+  "tau2_crosshalf": 0.1944,
+  "boot95": [
+   -0.0169,
+   0.3971
+  ]
+ },
+ "pts | position (9) | OL": {
+  "units": 211,
+  "tau2_crosshalf": 0.0497,
+  "boot95": [
+   -0.1594,
+   0.3043
+  ]
+ },
+ "pts | position (9) | QB": {
+  "units": 101,
+  "tau2_crosshalf": -0.1507,
+  "boot95": [
+   -0.4883,
+   0.1673
+  ]
+ },
+ "pts | position (9) | RB": {
+  "units": 143,
+  "tau2_crosshalf": -0.0327,
+  "boot95": [
+   -0.3009,
+   0.2257
+  ]
+ },
+ "pts | position (9) | TE": {
+  "units": 81,
+  "tau2_crosshalf": -0.0259,
+  "boot95": [
+   -0.424,
+   0.4161
+  ]
+ },
+ "pts | position (9) | WR": {
+  "units": 173,
+  "tau2_crosshalf": 0.036,
+  "boot95": [
+   -0.2047,
+   0.3403
+  ]
+ },
+ "pts | unit (5) | DB": {
+  "units": 200,
+  "tau2_crosshalf": 0.0034,
+  "boot95": [
+   -0.1788,
+   0.2003
+  ]
+ },
+ "pts | unit (5) | FRONT": {
+  "units": 202,
+  "tau2_crosshalf": 0.2703,
+  "boot95": [
+   0.0164,
+   0.6358
+  ]
+ },
+ "pts | unit (5) | LB": {
+  "units": 182,
+  "tau2_crosshalf": 0.1944,
+  "boot95": [
+   -0.0254,
+   0.415
+  ]
+ },
+ "pts | unit (5) | OL": {
+  "units": 211,
+  "tau2_crosshalf": 0.0497,
+  "boot95": [
+   -0.1655,
+   0.2886
+  ]
+ },
+ "pts | unit (5) | SKILL": {
+  "units": 241,
+  "tau2_crosshalf": -0.0148,
+  "boot95": [
+   -0.105,
+   0.0813
+  ]
+ },
+ "pts | side (2) | DEF": {
+  "units": 256,
+  "tau2_crosshalf": 0.1658,
+  "boot95": [
+   0.0602,
+   0.2976
+  ]
+ },
+ "pts | side (2) | OFF": {
+  "units": 260,
+  "tau2_crosshalf": 0.0873,
+  "boot95": [
+   0.0234,
+   0.1495
+  ]
+ },
+ "pts | overall | ALL": {
+  "units": 280,
+  "tau2_crosshalf": 0.0737,
+  "boot95": [
+   0.0357,
+   0.1164
+  ]
+ },
+ "drafted | position (9) | DB": {
+  "units": 200,
+  "tau2_crosshalf": -0.0261,
+  "boot95": [
+   -0.1354,
+   0.0798
+  ]
+ },
+ "drafted | position (9) | DL": {
+  "units": 112,
+  "tau2_crosshalf": 0.1253,
+  "boot95": [
+   -0.0209,
+   0.3073
+  ]
+ },
+ "drafted | position (9) | EDGE": {
+  "units": 157,
+  "tau2_crosshalf": 0.1443,
+  "boot95": [
+   -0.0315,
+   0.3686
+  ]
+ },
+ "drafted | position (9) | LB": {
+  "units": 182,
+  "tau2_crosshalf": 0.2337,
+  "boot95": [
+   0.0317,
+   0.4663
+  ]
+ },
+ "drafted | position (9) | OL": {
+  "units": 211,
+  "tau2_crosshalf": 0.0184,
+  "boot95": [
+   -0.0979,
+   0.1633
+  ]
+ },
+ "drafted | position (9) | QB": {
+  "units": 101,
+  "tau2_crosshalf": -0.0861,
+  "boot95": [
+   -0.3769,
+   0.2365
+  ]
+ },
+ "drafted | position (9) | RB": {
+  "units": 143,
+  "tau2_crosshalf": 0.0003,
+  "boot95": [
+   -0.1338,
+   0.1461
+  ]
+ },
+ "drafted | position (9) | TE": {
+  "units": 81,
+  "tau2_crosshalf": -0.0634,
+  "boot95": [
+   -0.3433,
+   0.1901
+  ]
+ },
+ "drafted | position (9) | WR": {
+  "units": 173,
+  "tau2_crosshalf": 0.1129,
+  "boot95": [
+   -0.0195,
+   0.2647
+  ]
+ },
+ "drafted | unit (5) | DB": {
+  "units": 200,
+  "tau2_crosshalf": -0.0261,
+  "boot95": [
+   -0.1353,
+   0.0784
+  ]
+ },
+ "drafted | unit (5) | FRONT": {
+  "units": 202,
+  "tau2_crosshalf": 0.1001,
+  "boot95": [
+   0.0058,
+   0.2107
+  ]
+ },
+ "drafted | unit (5) | LB": {
+  "units": 182,
+  "tau2_crosshalf": 0.2337,
+  "boot95": [
+   0.0394,
+   0.4456
+  ]
+ },
+ "drafted | unit (5) | OL": {
+  "units": 211,
+  "tau2_crosshalf": 0.0184,
+  "boot95": [
+   -0.107,
+   0.1835
+  ]
+ },
+ "drafted | unit (5) | SKILL": {
+  "units": 241,
+  "tau2_crosshalf": 0.0189,
+  "boot95": [
+   -0.0372,
+   0.0747
+  ]
+ },
+ "drafted | side (2) | DEF": {
+  "units": 256,
+  "tau2_crosshalf": 0.0881,
+  "boot95": [
+   0.0355,
+   0.1477
+  ]
+ },
+ "drafted | side (2) | OFF": {
+  "units": 260,
+  "tau2_crosshalf": 0.078,
+  "boot95": [
+   0.0386,
+   0.122
+  ]
+ },
+ "drafted | overall | ALL": {
+  "units": 280,
+  "tau2_crosshalf": 0.0673,
+  "boot95": [
+   0.042,
+   0.0962
+  ]
+ }
+}

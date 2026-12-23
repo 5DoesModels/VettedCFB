@@ -24,8 +24,21 @@ def oracle_compare(teams):
 def check(c, html, text):
     k = c['kind']; v = text.split('\n')[0]
     if BAD.search(text): return 'bad text (NaN/undefined/null) in answer'
+    if k == 'coach':   # answer must show each named coach with his data.json letter; provisional coaches say so and are unranked
+        C = {c['name']: c for c in D['coaches']}; P = {c['name']: c for c in D.get('pcoaches', [])}
+        for n in c['coaches']:
+            x = C.get(n) or P.get(n)
+            if n not in text: return f'{n} missing from answer'
+            if n in P and 'Provisional grade' not in text: return f'{n} is provisional but not labeled'
+            if n in C and x['g'].get('all') and f"Official national grade" not in text: return f'{n} official grade missing'
+            if x['g'].get('all') and x['g']['all'][0] not in text: return f"expected letter {x['g']['all'][0]} for {n}"
+        for n in c.get('not', []):
+            if n in text.split('\n')[0] + ' ': return f'wrong extra coach {n.strip()} in answer'
+        return None
+    if k == 'notcoach':
+        return 'coach card shown for a non-coach question' if ('Official national grade' in text or 'Provisional grade' in text) else None
     if k == 'decline':
-        return None if not ANSWERED.search(text) else 'answered a question it should decline'
+        return None if not (ANSWERED.search(text) or 'Official national grade' in text or 'Provisional grade' in text) else 'answered a question it should decline'
     if not ANSWERED.search(text): return 'no answer (expected one)'
     if k in ('compare', 'alias'):
         want = oracle_compare(c['teams'])

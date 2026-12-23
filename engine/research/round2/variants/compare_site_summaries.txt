@@ -1,0 +1,34 @@
+== honw (P_HONW=0) exit 0
+progs: 127 -> 127 | letter changes 0 | score-only changes 0
+coaches: 349 -> 349 | letter changes 8 | score-only changes 115
+    ('Chip Kelly', ('B', 76.2), ('B+', 76.4))
+== trlf (P_TRLF=1) exit 0
+progs: 127 -> 127 | letter changes 0 | score-only changes 0
+coaches: 349 -> 349 | letter changes 3 | score-only changes 99
+    ('Eli Drinkwitz', ('A-', 85.8), ('A', 86.0))
+== stsrs (P_STSRS=1) exit 0
+progs: 127 -> 127 | letter changes 0 | score-only changes 0
+coaches: 349 -> 349 | letter changes 0 | score-only changes 0
+pcoaches: 56 -> 56 | letter changes 0 | score-only changes 0
+== devreq (P_DEVREQ=1) exit 0
+progs: 127 -> 127 | letter changes 0 | score-only changes 0
+coaches: 349 -> 349 | letter changes 47 | score-only changes 0
+    ('Kenny Dillingham', ('C+', 57.6), (None, None))
+== combo (P_HONW=0 P_TRLF=1 P_STSRS=1 P_DEVREQ=1) exit 0
+progs: 127 -> 127 | letter changes 0 | score-only changes 0
+coaches: 349 -> 349 | letter changes 56 | score-only changes 145
+    ('Chip Kelly', ('B', 76.2), ('B+', 76.5))
+ALLDONE
+== DEVK=25 exit 0
+progs: 127 -> 127 | letter changes 0 | score-only changes 0
+coaches: 349 -> 349 | letter changes 12 | score-only changes 275
+    ('Dave Doeren', ('B', 68.9), ('B-', 68.7))
+== DEVK=100 exit 0
+progs: 127 -> 127 | letter changes 0 | score-only changes 0
+coaches: 349 -> 349 | letter changes 14 | score-only changes 281
+    ('Jimbo Fisher', ('A', 91.2), ('A+', 91.6))
+== DEVK=405 exit 0
+progs: 127 -> 127 | letter changes 0 | score-only changes 0
+coaches: 349 -> 349 | letter changes 51 | score-only changes 260
+    ('Ryan Day', ('S', 94.7), ('A+', 94.3))
+ALLDONE

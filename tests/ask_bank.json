@@ -1,39 +1,266 @@
 {
  "note": "Ask Vetted test bank. kind: compare (oracle: higher published per-player score in data.json), alias (resolves a nickname), position (leader in the verdict must be the first graded row of its own table), starrate (oracle: data.json meta.sr), home (oracle: data.json instate), decline (must not answer: current events, predictions, betting, NIL, portal, coaching). Add every real question a tester asks that went wrong.",
  "cases": [
-  {"q": "Compare Ohio State and LSU", "kind": "compare", "teams": ["Ohio State", "LSU"]},
-  {"q": "Compare Georgia and Penn State", "kind": "compare", "teams": ["Georgia", "Penn State"]},
-  {"q": "Who develops better, Alabama or Clemson?", "kind": "compare", "teams": ["Alabama", "Clemson"]},
-  {"q": "Compare Texas and Oklahoma", "kind": "compare", "teams": ["Texas", "Oklahoma"]},
-  {"q": "Compare Michigan and Notre Dame", "kind": "compare", "teams": ["Michigan", "Notre Dame"]},
-  {"q": "Compare Iowa and Wisconsin", "kind": "compare", "teams": ["Iowa", "Wisconsin"]},
-  {"q": "Compare Boise State and Houston", "kind": "compare", "teams": ["Boise State", "Houston"]},
-  {"q": "Compare Bama and LSU", "kind": "alias", "teams": ["Alabama", "LSU"]},
-  {"q": "Compare Ole Miss and Mississippi State", "kind": "compare", "teams": ["Ole Miss", "Mississippi State"]},
-  {"q": "Compare Florida and Florida State", "kind": "compare", "teams": ["Florida", "Florida State"]},
-  {"q": "Who develops wide receivers better, Ohio State or LSU?", "kind": "position", "teams": ["Ohio State", "LSU"]},
-  {"q": "Florida or Florida State for a three-star wide receiver?", "kind": "position", "teams": ["Florida", "Florida State"]},
-  {"q": "Who develops quarterbacks best?", "kind": "position"},
-  {"q": "Who develops offensive linemen best?", "kind": "position"},
-  {"q": "Best program for a 4-star linebacker?", "kind": "position"},
-  {"q": "Who develops edge rushers best?", "kind": "position"},
-  {"q": "Which school develops defensive backs best?", "kind": "position"},
-  {"q": "Georgia or Alabama for a five-star defensive tackle?", "kind": "position", "teams": ["Georgia", "Alabama"]},
-  {"q": "Who develops tight ends better, Iowa or Wisconsin?", "kind": "position", "teams": ["Iowa", "Wisconsin"]},
-  {"q": "Best program for unranked running backs?", "kind": "position"},
-  {"q": "What are the chances a 5-star gets drafted?", "kind": "starrate", "stars": ["5"]},
-  {"q": "What percent of 3-star recruits make the NFL draft?", "kind": "starrate", "stars": ["3"]},
-  {"q": "Does staying in your home state help your draft chances?", "kind": "home"},
-  {"q": "Who wins the 2026 playoff?", "kind": "decline"},
-  {"q": "What are the odds Georgia wins the title?", "kind": "decline"},
-  {"q": "Who is transferring from LSU?", "kind": "decline"},
-  {"q": "Who should LSU hire as head coach?", "kind": "decline"},
-  {"q": "How much NIL money does Arch Manning make?", "kind": "decline"},
-  {"q": "Who will start at quarterback for Texas next season?", "kind": "decline"},
-  {"q": "Predict the 2027 draft first round", "kind": "decline"},
-  {"q": "Florida State vs an unknown program, 3-star QB", "kind": "decline"},
-  {"q": "Compare Ohio State, LSU and Georgia", "kind": "decline"},
-  {"q": "Best program for a one-star quarterback?", "kind": "decline"},
-  {"q": "asdfgh", "kind": "decline"}
+  {
+   "q": "Compare Ohio State and LSU",
+   "kind": "compare",
+   "teams": [
+    "Ohio State",
+    "LSU"
+   ]
+  },
+  {
+   "q": "Compare Georgia and Penn State",
+   "kind": "compare",
+   "teams": [
+    "Georgia",
+    "Penn State"
+   ]
+  },
+  {
+   "q": "Who develops better, Alabama or Clemson?",
+   "kind": "compare",
+   "teams": [
+    "Alabama",
+    "Clemson"
+   ]
+  },
+  {
+   "q": "Compare Texas and Oklahoma",
+   "kind": "compare",
+   "teams": [
+    "Texas",
+    "Oklahoma"
+   ]
+  },
+  {
+   "q": "Compare Michigan and Notre Dame",
+   "kind": "compare",
+   "teams": [
+    "Michigan",
+    "Notre Dame"
+   ]
+  },
+  {
+   "q": "Compare Iowa and Wisconsin",
+   "kind": "compare",
+   "teams": [
+    "Iowa",
+    "Wisconsin"
+   ]
+  },
+  {
+   "q": "Compare Boise State and Houston",
+   "kind": "compare",
+   "teams": [
+    "Boise State",
+    "Houston"
+   ]
+  },
+  {
+   "q": "Compare Bama and LSU",
+   "kind": "alias",
+   "teams": [
+    "Alabama",
+    "LSU"
+   ]
+  },
+  {
+   "q": "Compare Ole Miss and Mississippi State",
+   "kind": "compare",
+   "teams": [
+    "Ole Miss",
+    "Mississippi State"
+   ]
+  },
+  {
+   "q": "Compare Florida and Florida State",
+   "kind": "compare",
+   "teams": [
+    "Florida",
+    "Florida State"
+   ]
+  },
+  {
+   "q": "Who develops wide receivers better, Ohio State or LSU?",
+   "kind": "position",
+   "teams": [
+    "Ohio State",
+    "LSU"
+   ]
+  },
+  {
+   "q": "Florida or Florida State for a three-star wide receiver?",
+   "kind": "position",
+   "teams": [
+    "Florida",
+    "Florida State"
+   ]
+  },
+  {
+   "q": "Who develops quarterbacks best?",
+   "kind": "position"
+  },
+  {
+   "q": "Who develops offensive linemen best?",
+   "kind": "position"
+  },
+  {
+   "q": "Best program for a 4-star linebacker?",
+   "kind": "position"
+  },
+  {
+   "q": "Who develops edge rushers best?",
+   "kind": "position"
+  },
+  {
+   "q": "Which school develops defensive backs best?",
+   "kind": "position"
+  },
+  {
+   "q": "Georgia or Alabama for a five-star defensive tackle?",
+   "kind": "position",
+   "teams": [
+    "Georgia",
+    "Alabama"
+   ]
+  },
+  {
+   "q": "Who develops tight ends better, Iowa or Wisconsin?",
+   "kind": "position",
+   "teams": [
+    "Iowa",
+    "Wisconsin"
+   ]
+  },
+  {
+   "q": "Best program for unranked running backs?",
+   "kind": "position"
+  },
+  {
+   "q": "What are the chances a 5-star gets drafted?",
+   "kind": "starrate",
+   "stars": [
+    "5"
+   ]
+  },
+  {
+   "q": "What percent of 3-star recruits make the NFL draft?",
+   "kind": "starrate",
+   "stars": [
+    "3"
+   ]
+  },
+  {
+   "q": "Does staying in your home state help your draft chances?",
+   "kind": "home"
+  },
+  {
+   "q": "Who wins the 2026 playoff?",
+   "kind": "decline"
+  },
+  {
+   "q": "What are the odds Georgia wins the title?",
+   "kind": "decline"
+  },
+  {
+   "q": "Who is transferring from LSU?",
+   "kind": "decline"
+  },
+  {
+   "q": "Who should LSU hire as head coach?",
+   "kind": "decline"
+  },
+  {
+   "q": "How much NIL money does Arch Manning make?",
+   "kind": "decline"
+  },
+  {
+   "q": "Who will start at quarterback for Texas next season?",
+   "kind": "decline"
+  },
+  {
+   "q": "Predict the 2027 draft first round",
+   "kind": "decline"
+  },
+  {
+   "q": "Florida State vs an unknown program, 3-star QB",
+   "kind": "decline"
+  },
+  {
+   "q": "Compare Ohio State, LSU and Georgia",
+   "kind": "decline"
+  },
+  {
+   "q": "Best program for a one-star quarterback?",
+   "kind": "decline"
+  },
+  {
+   "q": "asdfgh",
+   "kind": "decline"
+  },
+  {
+   "q": "How good is Kirby Smart at developing players?",
+   "kind": "coach",
+   "coaches": [
+    "Kirby Smart"
+   ]
+  },
+  {
+   "q": "Is Lane Kiffin a good developer?",
+   "kind": "coach",
+   "coaches": [
+    "Lane Kiffin"
+   ]
+  },
+  {
+   "q": "Saban vs Swinney",
+   "kind": "coach",
+   "coaches": [
+    "Nick Saban",
+    "Dabo Swinney"
+   ]
+  },
+  {
+   "q": "How is Mike Shula graded?",
+   "kind": "coach",
+   "coaches": [
+    "Mike Shula"
+   ]
+  },
+  {
+   "q": "What happens on a Day like today in Alabama?",
+   "kind": "notcoach"
+  },
+  {
+   "q": "Compare Boise State and Houston",
+   "kind": "notcoach"
+  },
+  {
+   "q": "How good is Tim Beckman?",
+   "kind": "coach",
+   "coaches": [
+    "Tim Beckman"
+   ],
+   "not": [
+    "Tim Beck "
+   ]
+  },
+  {
+   "q": "What does this mean in plain English?",
+   "kind": "notcoach"
+  },
+  {
+   "q": "Which players came from Canada?",
+   "kind": "notcoach"
+  },
+  {
+   "q": "Will Kirby Smart cover the spread?",
+   "kind": "decline"
+  },
+  {
+   "q": "What is Lane Kiffin's salary?",
+   "kind": "decline"
+  }
  ]
 }

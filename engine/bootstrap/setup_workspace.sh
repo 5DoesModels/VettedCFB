@@ -11,6 +11,7 @@ ENGW=/home/claude/vetted-cfb/engine          # working copy of engine/ (model2.p
 CONCEPT=/home/claude/concept                 # where prep3/tpp/pred/tags/nfl/roster/rising run and write site files
 test -s ~/cfbd_key.txt || test -n "${CFBD_KEY:-}" || { echo "missing CFBD key: put it in ~/cfbd_key.txt"; exit 1; }
 python3 -c "import playwright" 2>/dev/null || pip install --break-system-packages -q playwright==1.63.0
+python3 -c "import scipy" 2>/dev/null || pip install --break-system-packages -q scipy==1.18.1   # position-view intervals (prep3)
 mkdir -p "$ENGW/data" "$CONCEPT/f" "$CONCEPT/cp" /home/claude/nfl /root/cfbd_pull /home/claude/foundation/raw_box
 
 python3 "$REPO/engine/bootstrap/pull_all.py"
