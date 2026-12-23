@@ -6,7 +6,9 @@ Usage: seo_pages.py SITE_DIR   env PUBLIC=1 (indexable; default 0 = noindex), BA
 import json, os, re, sys, html, shutil
 S = sys.argv[1]; PUBLIC = os.environ.get('PUBLIC') == '1'; BASE = os.environ.get('BASE', 'https://vettedcfb.5models.workers.dev').rstrip('/')
 D = json.load(open(f'{S}/data.json'))
-def slug(s): return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', s.lower())).strip('-')
+for d in ('coach', 'program'): shutil.rmtree(f'{S}/{d}', ignore_errors=True)   # no stale pages for coaches or programs that drop out
+import unicodedata
+def slug(s): return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower())).strip('-')   # San José -> san-jose
 def page(path, title, desc, body, app):
     robots = '' if PUBLIC else '<meta name="robots" content="noindex,nofollow">'
     os.makedirs(f'{S}/{path}', exist_ok=True)

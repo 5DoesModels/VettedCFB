@@ -160,6 +160,10 @@ const server=http.createServer((req,res)=>{
    await visit(q,'#home','#home-team');
    await q.goto(url+'#c/Kirby%20Smart');await q.getByText('Loading site data').first().waitFor();
    release();await q.locator('.pcard').first().waitFor();await slow.context.close();console.log('PASS home before player records; other pages wait for them')}
+  {// players.json fails: home stays, other pages offer a retry instead of loading forever
+   const bad=await newPage({width:390,height:844}),q=bad.page;await bad.context.route('**/players.json',r=>r.abort());
+   await visit(q,'#home','#home-team');await q.goto(url+'#c/Kirby%20Smart');await q.getByText('Player data could not load').first().waitFor();
+   await bad.context.close();console.log('PASS player data failure shows a retry; home unaffected')}
   assert.deepEqual(errors,[],'uncaught browser errors');console.log('PASS no uncaught browser errors');
   await desktop.context.close();await mobile.context.close();
  }finally{if(browser)await browser.close();server.close()}
