@@ -6,6 +6,8 @@
 const fs0=require('node:fs'),path0=require('node:path'),assert0=require('node:assert/strict'),vm0=require('node:vm');
 const SITE=path0.resolve(process.argv[2]||path0.join(__dirname,'..','site'));
 const read=name=>fs0.readFileSync(path0.join(SITE,name),'utf8');
+// data.json without player records (Dec. 23 split) plus players.json, as the page assembles them
+const readD=()=>{const d=JSON.parse(read('data.json'));if(!d.tags)d.tags=JSON.parse(read('players.json'));return d};
 const HTML=read('index.html');
 for(const m of HTML.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new vm0.Script(m[1]);
 console.log('PASS inline JavaScript syntax');
@@ -32,7 +34,7 @@ console.log('PASS inline JavaScript syntax');
 // reliable-layout-polish-test
 (()=>{
 const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
-const s=HTML,D=JSON.parse(read('data.json'));
+const s=HTML,D=readD();
 const esc=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const ward=Object.values(D.tags).find(t=>t.n==='Cam Ward'&&t.dy===2025),hunt=Object.values(D.tags).find(t=>t.n==='Margus Hunt');
 const context=vm.createContext({auxReady:true,countObserver:null,playerOpenSerial:0,D,esc,AZ:(a,b)=>a.localeCompare(b),yy:y=>'’'+String(y).slice(2),location:{hash:'#pl/Cam%20Ward|2020|QB'},IDX:null,POS:{QB:'QB'},enc:encodeURIComponent,console});
@@ -68,7 +70,7 @@ setImmediate(()=>{assert.equal(empty.innerHTML,'HOME');console.log('PASS: stale 
 // reliable-layout-test
 (()=>{
 const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
-const s=HTML,D=JSON.parse(read('data.json'));
+const s=HTML,D=readD();
 const esc=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const app={innerHTML:'',querySelectorAll:()=>[]},fields={};let calls=[];
 const doc={getElementById:id=>fields[id]??(fields[id]={innerHTML:'',value:'',insertAdjacentHTML(){}})};
@@ -115,7 +117,7 @@ setImmediate(()=>{assert.match(app.innerHTML,/Back to LSU report card/);assert.m
 (()=>{
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const source=HTML;
-const data=JSON.parse(read('data.json')),roster=JSON.parse(read('roster27.json')),coverage=JSON.parse(read('coverage.json'));
+const data=readD(),roster=JSON.parse(read('roster27.json')),coverage=JSON.parse(read('coverage.json'));
 const app={innerHTML:''},fields={};
 const context=vm.createContext({auxReady:true,countObserver:null,playerOpenSerial:0,D:data,app,Date,console,document:{getElementById:id=>fields[id]??(fields[id]={})},location:{hash:'#roster'},esc:s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),enc:encodeURIComponent,AZ:(a,b)=>String(a).localeCompare(String(b),'en',{sensitivity:'base'}),PLUR:{QB:'quarterbacks'},stars:n=>'★'.repeat(n),shareBar:()=>'',cellsHTML:a=>a.map(r=>r.join(': ')).join(' | '),window:{scrollTo:()=>{}},stopTour:()=>{},setNav:()=>{},subnav:()=>{},profPage:()=>{},rkMode:'programs',coView:'dev',rkAll:true,ALIAS:{},routes:{rankings(){context.ran=true}},home:()=>{},rosterData:roster});
 const block=source.slice(source.indexOf('let R27=null'),source.indexOf('/* ---------- v1.50 HUBS'));
@@ -180,7 +182,7 @@ run(s.slice(s.indexOf('function loadFin(){'),s.indexOf('const outcome=')));
 // new-test
 (()=>{
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
-const s=HTML,D=JSON.parse(read('data.json')),P=JSON.parse(read('playoff.json')),WR=JSON.parse(read('f/WR.json'));
+const s=HTML,D=readD(),P=JSON.parse(read('playoff.json')),WR=JSON.parse(read('f/WR.json'));
 let stored={};const context=vm.createContext({D,PLUR:{WR:'wide receivers',QB:'quarterbacks'},POS:{WR:'Wide receiver',QB:'Quarterback'},LS2:{get:k=>stored[k],set:(k,v)=>stored[k]=v},Date,Number,console,esc:x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),enc:encodeURIComponent,location:{hash:'#home'},document:{getElementById:()=>({})},app:{},P,WR});
 const run=q=>vm.runInContext(q,context);
 run(s.slice(s.indexOf('const searchNorm='),s.indexOf('function closeSearch()')));
@@ -263,7 +265,7 @@ console.log('PASS full position leaderboard and safe missing-report links');
 // and Finder route, not just the pure answer calculator.
 (async()=>{
  const vm=require('node:vm'),assert=require('node:assert/strict');
- const D=JSON.parse(read('data.json')),WR=JSON.parse(read('f/WR.json')),s=HTML;
+ const D=readD(),WR=JSON.parse(read('f/WR.json')),s=HTML;
  const handlers={},elements={},stored={};
  const el=id=>elements[id]??(elements[id]={hidden:id==='avpanel'||id==='avtoggle',value:'',innerHTML:'',textContent:'',attrs:{},listeners:{},setAttribute(k,v){this.attrs[k]=v},focus(){this.focused=true},addEventListener(k,f){this.listeners[k]=f}});
  const ctx=vm.createContext({D,PLUR:{WR:'wide receivers'},POS:{WR:'Wide receiver'},LS2:{get:k=>stored[k],set:(k,v)=>stored[k]=v},Date,Number,console,esc:x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'),enc:encodeURIComponent,location:{hash:'#home'},document:{getElementById:el},addEventListener(k,f){handlers[k]=f},getFin:async()=>WR,app:{innerHTML:''}});
@@ -293,7 +295,7 @@ console.log('PASS full position leaderboard and safe missing-report links');
 
 // Coach hire historical evidence from the committed source, not fabricated fixtures.
 (()=>{
- const D=JSON.parse(read('data.json')),H=JSON.parse(read('hires.json')),R=JSON.parse(read('rising.json'));
+ const D=readD(),H=JSON.parse(read('hires.json')),R=JSON.parse(read('rising.json'));
  const ctx=vm0.createContext({D,H,R,window:{},enc:encodeURIComponent,esc:x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'),gp:g=>g||'',f1:n=>(n>=0?'+':'')+n.toFixed(1),CATL:{dev:'Development',win:'Winning',rec:'Recruiting',lift:'Recruiting lift',port:'Transfers',ret:'Retention'}});
  const run=x=>vm0.runInContext(x,ctx);
  run(HTML.slice(HTML.indexOf('const findCoach='),HTML.indexOf('const isProv=')+HTML.slice(HTML.indexOf('const isProv=')).indexOf(';')+1));
@@ -360,3 +362,10 @@ console.log('PASS full position leaderboard and safe missing-report links');
  console.log('PASS evidence-first raw records, geography denominators, same-state vs cross-state analogs, coordinator evidence and Cal alias');
  console.log('PASS 20 verified hires, 3 open jobs, 6 grades, 14 ungraded, 28 complete historical moves, 19 grade pairs, comparable stint evidence');
 })();
+
+// class report cards (Dec. 23): class totals from search.json agree with the best-classes study (Alabama 2017: 13 drafted, 8 first-round)
+(()=>{const vm=require('vm'),assert=require('assert/strict');const D=readD(),X=JSON.parse(read('search.json')),S=JSON.parse(read('studies.json'));
+ const ctx=vm.createContext({D});vm.runInContext(HTML.slice(HTML.indexOf('let CLSX=null;'),HTML.indexOf('function clsCoaches(')),ctx);
+ const C=vm.runInContext('clsIndex',ctx)(X),o=C.m.get('2017|'+X.s.indexOf('Alabama')),b=S.best.find(r=>r[0]==='Alabama'&&r[1]===2017);
+ assert.equal(o.dr,b[3]);assert.equal(o.r1,b[4]);assert.ok(Object.keys(C.by).length>=20);
+ assert.equal(vm.runInContext('clsBand',ctx)(o),'top quarter');console.log('PASS class report card totals match the best-classes study')})();

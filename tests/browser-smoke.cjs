@@ -41,8 +41,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(await newsDialog.evaluate(e=>e.scrollTop),0);
   const dates=await newsDialog.locator('.newsl>li>time').evaluateAll(es=>es.map(e=>e.dateTime));
   assert.ok(dates.length>=3);assert.deepEqual(dates,[...new Set(dates)].sort().reverse());
-  assert.match(await newsDialog.locator('.newsl>li').first().innerText(),/Fairer coach grades[\s\S]*Research: Coach development now compares[\s\S]*New: Data refreshed/);
-  assert.match(await newsDialog.locator('.newsl>li').nth(1).innerText(),/Dec\. 16, 2026[\s\S]*Major update/);
+  assert.match(await newsDialog.locator('.newsl>li').first().innerText(),/Class report cards[\s\S]*New: Signing class report cards[\s\S]*Design: Faster home page/);
+  assert.match(await newsDialog.locator('.newsl>li').nth(1).innerText(),/Dec\. 23, 2026[\s\S]*Fairer coach grades/);
   assert.equal(await newsDialog.getByRole('button',{name:'Close',exact:true}).count(),1);
   await newsDialog.locator('#news-title').press('Tab');assert.equal(await newsDialog.getByRole('button',{name:'Close'}).evaluate(e=>document.activeElement===e),true);
   await newsDialog.getByRole('button',{name:'Close'}).press('Escape');assert.equal(await newsDialog.isVisible(),false);
@@ -154,6 +154,16 @@ const server=http.createServer((req,res)=>{
   const before=await m.locator('html').getAttribute('data-vt');await m.locator('#thm').click();assert.notEqual(await m.locator('html').getAttribute('data-vt'),before);
   await visit(m,'#playoff','.pcard2');assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile playoff overflow');
   console.log('PASS mobile home, assistant bounds and answer, roster, theme, playoff');
+  {// Dec. 23 split: with players.json held back, home still draws and other pages wait without an error
+   const slow=await newPage({width:390,height:844}),q=slow.page;let release;const held=new Promise(r=>release=r);
+   await slow.context.route('**/players.json',async route=>{await held;route.continue()});
+   await visit(q,'#home','#home-team');
+   await q.goto(url+'#c/Kirby%20Smart');await q.getByText('Loading site data').first().waitFor();
+   release();await q.locator('.pcard').first().waitFor();await slow.context.close();console.log('PASS home before player records; other pages wait for them')}
+  {// players.json fails: home stays, other pages offer a retry instead of loading forever
+   const bad=await newPage({width:390,height:844}),q=bad.page;await bad.context.route('**/players.json',r=>r.abort());
+   await visit(q,'#home','#home-team');await q.goto(url+'#c/Kirby%20Smart');await q.getByText('Player data could not load').first().waitFor();
+   await bad.context.close();console.log('PASS player data failure shows a retry; home unaffected')}
   assert.deepEqual(errors,[],'uncaught browser errors');console.log('PASS no uncaught browser errors');
   await desktop.context.close();await mobile.context.close();
  }finally{if(browser)await browser.close();server.close()}

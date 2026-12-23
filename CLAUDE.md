@@ -23,6 +23,7 @@ bash engine/bootstrap/build.sh                   # build into site/ once approve
 node tests/launch-regression.cjs && node tests/browser-smoke.cjs
 python3 -m http.server 8799 -d site &           # then:
 python3 tests/ask_bank.py && python3 tests/live_check.py http://localhost:8799/ && python3 tests/accuracy_audit.py
+(cd tests && npm install --no-save axe-core@4 && node a11y_check.cjs http://localhost:8799/)   # accessibility, day + night
 ```
 - Skills: `.claude/skills/vetted-release` and `.claude/skills/vetted-data-verify` are the saved copies (Claude Code loads them from the repo). If the account copies are lost, re-propose them from these files.
 - Release report: `engine/bootstrap/attribution_report.py OLD NEW --md --csv` (grades, scores, credit moves) and `position_grades_diff.cjs` (position letters).
