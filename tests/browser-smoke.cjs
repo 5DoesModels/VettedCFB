@@ -154,6 +154,12 @@ const server=http.createServer((req,res)=>{
   const before=await m.locator('html').getAttribute('data-vt');await m.locator('#thm').click();assert.notEqual(await m.locator('html').getAttribute('data-vt'),before);
   await visit(m,'#playoff','.pcard2');assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile playoff overflow');
   console.log('PASS mobile home, assistant bounds and answer, roster, theme, playoff');
+  {// Dec. 23 split: with players.json held back, home still draws and other pages wait without an error
+   const slow=await newPage({width:390,height:844}),q=slow.page;let release;const held=new Promise(r=>release=r);
+   await slow.context.route('**/players.json',async route=>{await held;route.continue()});
+   await visit(q,'#home','#home-team');
+   await q.goto(url+'#c/Kirby%20Smart');await q.getByText('Loading site data').first().waitFor();
+   release();await q.locator('.pcard').first().waitFor();await slow.context.close();console.log('PASS home before player records; other pages wait for them')}
   assert.deepEqual(errors,[],'uncaught browser errors');console.log('PASS no uncaught browser errors');
   await desktop.context.close();await mobile.context.close();
  }finally{if(browser)await browser.close();server.close()}

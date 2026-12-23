@@ -858,7 +858,8 @@ let D=null,MAP=null,IDX=null;const FIN={};
 const pendingJSON=new Map();
 function validJSON(path,j){
   if(!j||typeof j!=='object')return false;
-  if(path==='data.json')return !!(j.meta&&j.stats&&j.tags&&Array.isArray(j.progs)&&Array.isArray(j.coaches));
+  if(path==='data.json')return !!(j.meta&&j.stats&&Array.isArray(j.progs)&&Array.isArray(j.coaches));
+  if(path==='players.json')return !!j&&typeof j==='object'&&!Array.isArray(j)&&Object.keys(j).length>1000;
   if(path==='search.json')return Array.isArray(j.p)&&Array.isArray(j.s)&&Array.isArray(j.g);
   if(path.startsWith('f/')||path==='stay3.json')return Array.isArray(j);
   if(path==='roster27.json')return !!j.teams&&typeof j.teams==='object';
@@ -2495,10 +2496,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-hpop]');if
   else if(b.dataset.hpop==='next'){const m=popup(`<p class="eyebrow">Coming up</p><h2 style="margin:0 0 6px">What's next</h2><p class="small" style="margin:0 0 12px">Studies we're working on or planning. Each will get its own research page when it's ready.</p><div class="hotl">${NEXT.map(([st,t,d])=>`<div class="hotr nextr"><span><b>${esc(t)}</b><small>${esc(d)}</small></span><em class="nst ${st==='In progress'?'on':st==='Up next'?'up':''}">${esc(st)}</em></div>`).join('')}</div>`,"What's next");const bx=m&&m.querySelector('.box');if(bx)requestAnimationFrame(()=>bx.scrollTop=0)}
   else openNews(b)});
 document.addEventListener('click',e=>{if(e.target.closest('.ask.pop a[href^="#"]'))document.querySelectorAll('.ask.pop').forEach(p=>p.remove())});
+/* home card wall: 8 random overachievers; empty until players.json arrives, then filled in place (fillWall) */
+function wallTags(){if(!D.tags)return '';const pool=Object.values(D.tags).filter(t=>t.dy&&(t.pts||0)>=50&&(t.pae||0)>=30);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}return pool.slice(0,8).map(tag).join('')}
+function fillWall(){const w=document.getElementById('hwall');if(!w||w.querySelector('.set').children.length)return;const wt=wallTags();w.querySelectorAll('.set').forEach(x=>x.innerHTML=wt)}
 function home(){
   const m=D.meta,sr=m.sr;const ex3=sr[3][3],ex5=sr[5][3];
   const wallNames=['Khalil Mack','Kyle Pitts','DeVonta Smith','Justin Jefferson','Brock Purdy','Aaron Donald','Malik Nabers',"Ja'Marr Chase",'Joe Burrow','Travis Hunter'];
-  const pool=Object.values(D.tags).filter(t=>t.dy&&(t.pts||0)>=50&&(t.pae||0)>=30);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const wt=pool.slice(0,8).map(tag).join('');
+  const wt=wallTags();
   const nP=D.progs.filter(x=>x.g).length;
   app.innerHTML=`<div class="page home"><section class="hero"><div class="hfront"><div class="hbrand"><svg class="hbm" viewBox="0 0 54 54" aria-hidden="true"><use href="#mark"/></svg><div><span class="hbw">${BRAND}</span><span class="hbt">The college football development research platform</span></div></div><h1>Explore college football through a different lens.</h1>
   <p class="lede">Recruiting rankings tell you who a program signs. We track available FBS recruiting records since 2002 to see how players' NFL Draft outcomes compare with expectations. <a href="#coverage">See data coverage.</a></p>
@@ -3239,7 +3243,7 @@ function welcome(){const S=[
  </section></div>`}
 const routes={welcome,wat,hires,playoff,programs:programsHub,compare:programCompare,xferdraft,coverage,bestclasses,switches,fivestars,coaches:coachesHub,crank,c2027,roster,g5,research,data,recruiting,plus,adapt,portal,talent,moveup,recmap,home,everything,find,rankings,players,transfers,predictions,nfl,analytics,stayhome,about,contact,methods};
 const ALIAS={juco:'find',finder:'find',library:'research','war-room':'rankings','board-tags':'players','vetting-sheet':'methods'};
-function go(){if(!D)return;if(countObserver){countObserver.disconnect();countObserver=null}playerOpenSerial++;document.getElementById('teambar').hidden=true;let r=(location.hash||'#home').slice(1);if(!auxReady&&r!=='home'){app.innerHTML='<div class="page"><p class="empty" role="status">Loading site data…</p></div>';return}{const k=r.indexOf('/'),kind=k>0?r.slice(0,k):'';if(kind==='rankings'&&['programs','coaches','lean','conf','position','rising'].includes(r.slice(k+1))){const m=r.slice(k+1);rkMode=m==='lean'?'coaches':m;coView=m==='lean'?'lean':'dev';rkAll=false;r='rankings'}if(kind==='methods'){const sec=r.slice(k+1);r='methods';window._after=()=>requestAnimationFrame(()=>{const t=document.getElementById('m-'+sec);if(t)t.scrollIntoView({block:'start'})})}if(kind==='compare'){stopTour();setNav('compare');programCompare(r);subnav('compare');window.scrollTo(0,0);go.ran=1;return}if(kind==='find'){const parts=r.split('/');if(parts.length===3&&Object.keys(POS).includes(parts[1])&&/^(any|[02345])$/.test(parts[2])){fType='hs';fP=parts[1];fS=parts[2]==='any'?'':parts[2];fSt='';fFCS=false;fRk='prog';fAll=false;fY=[2002,2023];r='find'}}if(kind==='players'&&r.startsWith('players/school/')){let school=r.slice('players/school/'.length),year=null;const cl=school.match(/\/class\/(\d{4})$/);if(cl){year=+cl[1];school=school.slice(0,cl.index)}try{school=decodeURIComponent(school)}catch(e){}stopTour();setNav('players');players(school,year);subnav('players');window.scrollTo(0,0);go.ran=1;return}if(['p','c','pl','cmp','r'].includes(kind)){let arg=r.slice(k+1);try{arg=decodeURIComponent(arg)}catch(e){}stopTour();setNav({p:'programs',c:'coaches',pl:'players',cmp:'coaches',r:'recruiting'}[kind]);subnav({p:'programs',c:'coaches',pl:'players',cmp:'coaches',r:'roster'}[kind],true);if(kind==='r')rosterTeam(arg);else profPage(kind,arg);window.scrollTo(0,0);go.ran=1;return}}if(ALIAS[r]){if(r==='coaches')rkMode='coaches';if(r==='juco')fType='juco';r=ALIAS[r]}const f=routes[r]||home,navRoute=r==='rankings'&&['coaches','rising'].includes(rkMode)?'crank':routes[r]?r:'home';stopTour();setNav(navRoute);f();subnav(navRoute);if(go.ran)window.scrollTo(0,0);go.ran=1;if(window._after){const a=window._after;window._after=null;a()}}
+function go(){if(!D)return;if(countObserver){countObserver.disconnect();countObserver=null}playerOpenSerial++;document.getElementById('teambar').hidden=true;let r=(location.hash||'#home').slice(1);if((!auxReady||!D.tags)&&r!=='home'){app.innerHTML='<div class="page"><p class="empty" role="status">Loading site data…</p></div>';return}{const k=r.indexOf('/'),kind=k>0?r.slice(0,k):'';if(kind==='rankings'&&['programs','coaches','lean','conf','position','rising'].includes(r.slice(k+1))){const m=r.slice(k+1);rkMode=m==='lean'?'coaches':m;coView=m==='lean'?'lean':'dev';rkAll=false;r='rankings'}if(kind==='methods'){const sec=r.slice(k+1);r='methods';window._after=()=>requestAnimationFrame(()=>{const t=document.getElementById('m-'+sec);if(t)t.scrollIntoView({block:'start'})})}if(kind==='compare'){stopTour();setNav('compare');programCompare(r);subnav('compare');window.scrollTo(0,0);go.ran=1;return}if(kind==='find'){const parts=r.split('/');if(parts.length===3&&Object.keys(POS).includes(parts[1])&&/^(any|[02345])$/.test(parts[2])){fType='hs';fP=parts[1];fS=parts[2]==='any'?'':parts[2];fSt='';fFCS=false;fRk='prog';fAll=false;fY=[2002,2023];r='find'}}if(kind==='players'&&r.startsWith('players/school/')){let school=r.slice('players/school/'.length),year=null;const cl=school.match(/\/class\/(\d{4})$/);if(cl){year=+cl[1];school=school.slice(0,cl.index)}try{school=decodeURIComponent(school)}catch(e){}stopTour();setNav('players');players(school,year);subnav('players');window.scrollTo(0,0);go.ran=1;return}if(['p','c','pl','cmp','r'].includes(kind)){let arg=r.slice(k+1);try{arg=decodeURIComponent(arg)}catch(e){}stopTour();setNav({p:'programs',c:'coaches',pl:'players',cmp:'coaches',r:'recruiting'}[kind]);subnav({p:'programs',c:'coaches',pl:'players',cmp:'coaches',r:'roster'}[kind],true);if(kind==='r')rosterTeam(arg);else profPage(kind,arg);window.scrollTo(0,0);go.ran=1;return}}if(ALIAS[r]){if(r==='coaches')rkMode='coaches';if(r==='juco')fType='juco';r=ALIAS[r]}const f=routes[r]||home,navRoute=r==='rankings'&&['coaches','rising'].includes(rkMode)?'crank':routes[r]?r:'home';stopTour();setNav(navRoute);f();subnav(navRoute);if(go.ran)window.scrollTo(0,0);go.ran=1;if(window._after){const a=window._after;window._after=null;a()}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-possort]');if(!a)return;e.preventDefault();document.querySelectorAll('.ask.pop').forEach(p=>p.remove());rkMode='coaches';coView='dev';coQ='';coConf='';coSort='pos:'+a.dataset.possort;rkAll=false;goTo('rankings',()=>{})},true);
 app.addEventListener('click',e=>{const a=e.target.closest('a[data-coach]');if(a){e.preventDefault();document.querySelectorAll('.ask').forEach(p=>p.remove());location.hash='#c/'+enc(a.dataset.coach)}});
 
@@ -3440,7 +3444,7 @@ function askInit(){
   if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('hashchange',()=>{if(!panel.hidden)close(false)});   // UX audit Dec. 23: don't carry the panel across pages
   panel.addEventListener('click',e=>{const btn=e.target.closest('[data-av-example]');if(btn){input.value=btn.textContent;input.focus()}const link=e.target.closest('a[href^="#"]');if(link)close(link.hash===location.hash)});
   form.onsubmit=async e=>{
-    e.preventDefault();if(busy||!update())return;const q=input.value.trim();if(!q||!D){out.textContent=D?'Enter a question.':'The site data is still loading. Try again shortly.';return}
+    e.preventDefault();if(busy||!update())return;const q=input.value.trim();if(D&&!D.tags&&PLP){out.textContent='Loading player data…';try{await PLP}catch{}}if(!q){out.textContent='Enter a question.';return}if(!D||!D.tags){out.textContent='The site data is still loading. Try again shortly.';return}
     const coachAns=askCoach(q);const research=coachAns||askResearch(q);const spec=research?null:askResearchTopic(q)?{error:'Vetted does not have a reliable answer for that specific geography or high-school question.'}:askParse(q,D.progs);if(spec?.error){out.innerHTML='<p>'+esc(spec.error)+'</p>'+askReferral(q);return}
     if(!askConsume()){update();return}busy=true;update();out.textContent='Checking Vetted’s historical data…';
     try{if(research){out.innerHTML=research}else if(spec.pos){const rows=await getFin(spec.pos);out.innerHTML=askPosition(spec,rows)}else out.innerHTML=askOverall(spec)}
@@ -3461,15 +3465,19 @@ function backUI(){const r=(location.hash||'#home').slice(1),row=document.getElem
 addEventListener('hashchange',e=>{let o='';try{o=new URL(e.oldURL).hash}catch(_){}if(navBack){navBack=false;NAVST.pop()}else if(NAVST.length&&NAVST[NAVST.length-1]===location.hash){NAVST.pop()}else if(o&&o!==location.hash)NAVST.push(o);backUI()});
 document.getElementById('backbtn').onclick=()=>{if(NAVST.length){navBack=true;history.back()}else location.hash='#home'};
 backUI();;
+let PLP=null;
 function boot(){
   if(booting)return booting;
   auxReady=false;let failed=false;
   const optional=path=>readJSON(path).catch(()=>null);
   const aux=Promise.all([optional('season.json'),optional('portalwin.json'),optional('coachlvl.json')]).then(([sz,pw,cl])=>{SEAS=sz;PW=pw;CLV=cl;auxReady=true;if(D&&(location.hash||'#home')!=='#home')go()});
+  /* Performance (Dec. 23): one large file at a time, so the first page isn't competing for bandwidth: data.json (home draws), then
+     players.json (player records; other pages show "Loading" until it arrives), then tags.json (tag chips). The page is redrawn
+     for tag chips only if the visitor is still at the top and not typing, so nothing jumps under them. */
+  const here=()=>(location.hash||'#home')!=='#home';
   const core=readJSON('data.json').then(j=>{D=j;go();
-    /* Performance (Dec. 23): player tags (1.3 MB) no longer block the first page. They load next; the page is redrawn with
-       tag chips only if the visitor is still at the top and not typing, so nothing jumps under them. */
-    optional('tags.json').then(t=>{if(!t)return;TAGS=t;const a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);if(!typing&&scrollY<120&&!document.querySelector('[aria-expanded="true"],details[open],dialog[open]'))go()})}).catch(()=>{failed=true;app.innerHTML='<p class="empty" role="status">The site data could not load. Finishing outstanding requests…</p>'});
+    return PLP=readJSON('players.json').then(t=>{D.tags=t;if(here())go();else fillWall();
+      optional('tags.json').then(t=>{if(!t)return;TAGS=t;const a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);if(!typing&&scrollY<120&&!document.querySelector('[aria-expanded="true"],details[open],dialog[open]'))go()})})}).catch(e=>{console.error(e);failed=true;app.innerHTML='<p class="empty" role="status">The site data could not load. Finishing outstanding requests…</p>'});
   booting=Promise.all([core,aux]).finally(()=>{booting=null;if(failed)retryBox(app,'The site data could not load.',boot)});return booting;
 }
 boot();
