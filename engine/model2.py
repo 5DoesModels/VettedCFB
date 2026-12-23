@@ -355,8 +355,21 @@ off=collections.Counter()
 for r in mat:
     if r['d']: off[r['d']['year']-r['year']]+=r['pts']
 tot=sum(off.values()); M=[sum(off[j] for j in range(1,k+1))/tot for k in range(9)]
+# Methodology audit (Dec. 22, 2026), proposal behind MATS=1 (off = current). Draft timing by recruit group: after 3 draft years a
+# 5-star class has earned 58% of its draft value, a 2-star class 5% (one curve said 27% for everyone), so young classes
+# over-credited schools with top recruits. Each group (high school/other x stars) gets its own curve, pulled toward the overall
+# curve by 300 points of evidence.
+MS={}
+if _os1.environ.get('MATS')=='1':
+    offg=collections.defaultdict(collections.Counter)
+    for r in mat:
+        if r['d']: offg[(r['recruitType']!='HighSchool',min(5,max(2,r['stars'] or 2)))][r['d']['year']-r['year']]+=r['pts']
+    for g,o in offg.items():
+        T=sum(o.values()); MS[g]=[(sum(o[j] for j in range(1,k+1))+300*M[k])/(T+300) for k in range(9)]
+    print('MATS curves', {g:[round(x,2) for x in v[2:6]] for g,v in sorted(MS.items())})
 for r in pool:
-    r['full']=e0(r['bucket'])*PF.get((r['pg'],r['bucket'][1]),1); r['exp']=r['full']*M[r['k']]; r['pae']=r['pts']-r['exp']
+    _m=MS.get((r['recruitType']!='HighSchool',min(5,max(2,r['stars'] or 2))),M)
+    r['full']=e0(r['bucket'])*PF.get((r['pg'],r['bucket'][1]),1); r['exp']=r['full']*_m[r['k']]; r['pae']=r['pts']-r['exp']
 print('maturity by years observed',[round(m,3) for m in M])
 # Transfer portal -> recruit links (name + origin school, transfer after signing)
 def nn(s):

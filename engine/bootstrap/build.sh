@@ -9,6 +9,11 @@ SITE="${1:-$REPO/site}"
 E=/home/claude/vetted-cfb/engine
 C=/home/claude/concept
 R="$REPO/engine/research"
+# Always run the repository's scripts: copy them over the workspace copies made by setup_workspace.sh, so an edit in the repo
+# can never be silently ignored by a build (methodology audit, Dec. 22: model2.py edits had no effect without this).
+cp "$REPO/engine/model2.py" "$E/model2.py"
+for f in prep3 tpp tags pred; do cp "$R/$f.py" "$C/$f.py"; done
+for f in nfl roster rising schoolstate; do cp "$REPO/engine/$f.py" "$C/$f.py"; done
 
 # engine: expected/actual draft points per signee
 (cd "$E" && python3 model2.py > /tmp/b_model2.log)

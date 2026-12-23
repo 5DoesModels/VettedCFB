@@ -538,7 +538,9 @@ for c in coaches:
             cls.append([y,s_['school'],x[0],round(tp),x[1],x[2],None if dv is None else round(dv,1),letter(tp),None if dv is None else letter(pctile(devy[y],dv))])
     c['cls']=sorted({(k[0],k[1]):k for k in cls}.values())
 POOL=lambda f:[f(c) for c in coaches if not c.get('prov') and f(c) is not None]
-def devv(c): return (c['ps']+(MUV*MUC[c['name']][2]/max(1,c['ns']) if MUV and c['name'] in MUC else 0)) if c['ns']>=4 else None
+def devv(c):
+    if DEV2: return c['dv2'] if c['ns']>=4 else None
+    return (c['ps']+(MUV*MUC[c['name']][2]/max(1,c['ns']) if MUV and c['name'] in MUC else 0)) if c['ns']>=4 else None
 _PWC=('SEC','Big Ten','Big 12','ACC')
 def _pw(sch,y):
     cf=CONF.get((sch,y-1)) or CONF.get((sch,y)) or ''
@@ -546,6 +548,24 @@ def _pw(sch,y):
 _byyl=collections.defaultdict(list)
 for (s_,y),v in ct.items(): _byyl[(y,_pw(s_,y))].append(v)
 def tlpct(s_,y): return pctile(_byyl[(y,_pw(s_,y))],ct.get((s_,y),0))
+# Methodology audit (Dec. 22, 2026), proposal behind DEV2=1 (off = current formula). Development for COACHES:
+#  (1) expectations adjusted for the level of the school (Power vs Group of Five): at the same star rating, Power-school recruits
+#      produce more draft value whoever coaches them (3-stars: 1.25x vs 0.62x expected), so that gap is the level, not the coach;
+#  (2) per graded player, shrunk toward average with DEVK (default 50, the empirical-Bayes value: player variance 142.5 / true coach variance 2.9) average players, so small samples aren't extreme and
+#      seasons whose players aren't graded yet don't dilute recent coaches. Program grades are unchanged.
+DEV2=_os.environ.get('DEV2')=='1'; DEVK=float(_os.environ.get('DEVK','50'))
+_lfa=collections.defaultdict(lambda:[0.0,0.0])
+for r in P:
+    if r['exp'] is None or r['k']<8: continue
+    x=_lfa[(_pw(r['committedTo'],r['year']+1),min(4,r['stars'] or 0))]; x[0]+=r['pts']; x[1]+=r['exp']
+LF={k:(v[0]+20)/(v[1]+20) for k,v in _lfa.items()}
+def _aexp(r): return r['exp']*LF.get((_pw(cred(r),r['year']+1),min(4,r['stars'] or 0)),1)
+def dev2(rs):
+    g=[r for r in rs if r['exp'] is not None]
+    return sum(r['pts']-_aexp(r) for r in g)/(sum(r.get('_w',1) for r in g)+DEVK)
+if DEV2:
+    for c in coaches: c['dv2']=round(dev2(byc[c['name']]),3)
+print('DEV2', DEV2, 'level factors', {k:round(v,2) for k,v in sorted(LF.items())})
 RECLVL=_os.environ.get('RECLVL')=='1'   # grade-test switch: recruiting ranked within level (Power 4 vs Group of Five)
 def recv(c):
     if len(c['cls'])<2: return None
@@ -658,7 +678,8 @@ for c in coaches:
     for s_ in c['st']:
         sch=s_[0]; a=next((x for x in c['sch'] if x[0]==sch),None)
         ns=max(0,min(s_[2],2025)-max(s_[1],2004)+1); cl=[k for k in c['cls'] if k[1]==sch]
-        STINT.append(dict(c=c,sch=sch,dev=(a[4]-a[5])/ns if a and ns>=3 and a[1]>=10 else None,
+        _sd=(dev2([r for r in byc[c['name']] if cred(r)==sch]) if DEV2 else (a[4]-a[5])/ns) if a and ns>=3 and a[1]>=10 else None
+        STINT.append(dict(c=c,sch=sch,dev=_sd,
             win=s_[3]/(s_[3]+s_[4]) if s_[3]+s_[4]>=24 else None,
             rec=sum(k[3] for k in cl)/len(cl) if len(cl)>=2 else None,
             lift=liftv(dict(cls=cl)) if len(cl)>=2 else None))
