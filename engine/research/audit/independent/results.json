@@ -1,0 +1,1293 @@
+{
+ "sanity": {
+  "coaches": 126,
+  "per_season_r_leaky": 0.362
+ },
+ "runs": [
+  {
+   "label": "MAIN strict: test 2013-18, test class factor = mean 2010-12 (forecastable)",
+   "test": [
+    2013,
+    2018
+   ],
+   "class_factor_mode": "last3",
+   "coaches": 130,
+   "K": {
+    "False": {
+     "K": 71.3,
+     "s2": 110.9,
+     "tau2": 1.56,
+     "coaches": 253
+    },
+    "True": {
+     "K": 85.7,
+     "s2": 110.1,
+     "tau2": 1.29,
+     "coaches": 253
+    }
+   },
+   "LF": {
+    "G0": 0.802,
+    "G2": 0.696,
+    "G3": 0.581,
+    "G4": 0.608,
+    "P0": 0.853,
+    "P2": 1.486,
+    "P3": 1.262,
+    "P4": 1.005
+   },
+   "train_class_factors": {
+    "2008": 0.877,
+    "2009": 0.859,
+    "2010": 0.74,
+    "2011": 0.872,
+    "2012": 0.744,
+    "2002": 1.381,
+    "2003": 1.48,
+    "2004": 1.31,
+    "2005": 1.201,
+    "2006": 1.101,
+    "2007": 1.071
+   },
+   "measures": {
+    "v1.5 career-ns": {
+     "pearson": 0.418,
+     "pearson_ci": [
+      0.158,
+      0.623
+     ],
+     "spearman": 0.229,
+     "loo_mse_std": 0.888,
+     "common_target_mse": {
+      "raw per-player": 6.63,
+      "level-adj per-player": 6.16
+     },
+     "common_target_r": {
+      "raw per-player": 0.454,
+      "level-adj per-player": 0.435
+     }
+    },
+    "v1.5 period-seasons": {
+     "pearson": 0.434,
+     "pearson_ci": [
+      0.198,
+      0.629
+     ],
+     "spearman": 0.239,
+     "loo_mse_std": 0.874,
+     "common_target_mse": {
+      "raw per-player": 6.82,
+      "level-adj per-player": 6.31
+     },
+     "common_target_r": {
+      "raw per-player": 0.461,
+      "level-adj per-player": 0.451
+     }
+    },
+    "v1.5 per-player": {
+     "pearson": 0.47,
+     "pearson_ci": [
+      0.247,
+      0.655
+     ],
+     "spearman": 0.236,
+     "loo_mse_std": 0.838,
+     "common_target_mse": {
+      "raw per-player": 6.72,
+      "level-adj per-player": 6.24
+     },
+     "common_target_r": {
+      "raw per-player": 0.47,
+      "level-adj per-player": 0.459
+     }
+    },
+    "level only": {
+     "pearson": 0.438,
+     "pearson_ci": [
+      0.168,
+      0.646
+     ],
+     "spearman": 0.277,
+     "loo_mse_std": 0.872,
+     "common_target_mse": {
+      "raw per-player": 6.59,
+      "level-adj per-player": 5.92
+     },
+     "common_target_r": {
+      "raw per-player": 0.473,
+      "level-adj per-player": 0.482
+     }
+    },
+    "level per-player": {
+     "pearson": 0.485,
+     "pearson_ci": [
+      0.266,
+      0.659
+     ],
+     "spearman": 0.343,
+     "loo_mse_std": 0.822,
+     "common_target_mse": {
+      "raw per-player": 6.96,
+      "level-adj per-player": 6.23
+     },
+     "common_target_r": {
+      "raw per-player": 0.469,
+      "level-adj per-player": 0.485
+     }
+    },
+    "shrink only": {
+     "pearson": 0.545,
+     "pearson_ci": [
+      0.256,
+      0.737
+     ],
+     "spearman": 0.25,
+     "loo_mse_std": 0.778,
+     "common_target_mse": {
+      "raw per-player": 6.12,
+      "level-adj per-player": 5.68
+     },
+     "common_target_r": {
+      "raw per-player": 0.514,
+      "level-adj per-player": 0.502
+     }
+    },
+    "v1.6": {
+     "pearson": 0.567,
+     "pearson_ci": [
+      0.262,
+      0.753
+     ],
+     "spearman": 0.322,
+     "loo_mse_std": 0.755,
+     "common_target_mse": {
+      "raw per-player": 6.1,
+      "level-adj per-player": 5.46
+     },
+     "common_target_r": {
+      "raw per-player": 0.531,
+      "level-adj per-player": 0.542
+     }
+    }
+   },
+   "diffs": {
+    "v1.6 - v1.5 career-ns": {
+     "point": 0.149,
+     "ci": [
+      0.059,
+      0.214
+     ],
+     "p_le_0": 0.001
+    },
+    "v1.6 - v1.5 period-seasons": {
+     "point": 0.133,
+     "ci": [
+      0.021,
+      0.203
+     ],
+     "p_le_0": 0.0145
+    },
+    "v1.6 - v1.5 per-player": {
+     "point": 0.097,
+     "ci": [
+      -0.018,
+      0.169
+     ],
+     "p_le_0": 0.049
+    },
+    "shrink only - v1.5 per-player": {
+     "point": 0.075,
+     "ci": [
+      -0.016,
+      0.128
+     ],
+     "p_le_0": 0.0555
+    },
+    "level per-player - v1.5 per-player": {
+     "point": 0.015,
+     "ci": [
+      -0.027,
+      0.063
+     ],
+     "p_le_0": 0.2465
+    },
+    "v1.6 - shrink only": {
+     "point": 0.022,
+     "ci": [
+      -0.02,
+      0.064
+     ],
+     "p_le_0": 0.15
+    },
+    "level only - v1.5 career-ns": {
+     "point": 0.02,
+     "ci": [
+      -0.021,
+      0.063
+     ],
+     "p_le_0": 0.173
+    },
+    "MSE v1.6 - v1.5 career-ns, target raw per-player": {
+     "ci": [
+      -1.01,
+      0.08
+     ]
+    },
+    "MSE v1.6 - v1.5 career-ns, target level-adj per-player": {
+     "ci": [
+      -1.14,
+      -0.08
+     ]
+    }
+   },
+   "movers": {
+    "n": 57,
+    "v1.5 career-ns": 0.281,
+    "v1.5 period-seasons": 0.289,
+    "v1.5 per-player": 0.353,
+    "level only": 0.326,
+    "level per-player": 0.397,
+    "shrink only": 0.354,
+    "v1.6": 0.401,
+    "stayers_n": 73,
+    "stayers": {
+     "v1.5 career-ns": 0.56,
+     "v1.5 period-seasons": 0.672,
+     "v1.5 per-player": 0.602,
+     "level only": 0.566,
+     "level per-player": 0.583,
+     "shrink only": 0.733,
+     "v1.6": 0.73
+    }
+   }
+  },
+  {
+   "label": "strict: test 2013-18, no class factor on test",
+   "test": [
+    2013,
+    2018
+   ],
+   "class_factor_mode": "none",
+   "coaches": 130,
+   "K": {
+    "False": {
+     "K": 71.3,
+     "s2": 110.9,
+     "tau2": 1.56,
+     "coaches": 253
+    },
+    "True": {
+     "K": 85.7,
+     "s2": 110.1,
+     "tau2": 1.29,
+     "coaches": 253
+    }
+   },
+   "LF": {
+    "G0": 0.802,
+    "G2": 0.696,
+    "G3": 0.581,
+    "G4": 0.608,
+    "P0": 0.853,
+    "P2": 1.486,
+    "P3": 1.262,
+    "P4": 1.005
+   },
+   "train_class_factors": {
+    "2008": 0.877,
+    "2009": 0.859,
+    "2010": 0.74,
+    "2011": 0.872,
+    "2012": 0.744,
+    "2002": 1.381,
+    "2003": 1.48,
+    "2004": 1.31,
+    "2005": 1.201,
+    "2006": 1.101,
+    "2007": 1.071
+   },
+   "measures": {
+    "v1.5 career-ns": {
+     "pearson": 0.35,
+     "pearson_ci": [
+      0.069,
+      0.566
+     ],
+     "spearman": 0.124,
+     "loo_mse_std": 0.941,
+     "common_target_mse": {
+      "raw per-player": 6.08,
+      "level-adj per-player": 5.72
+     },
+     "common_target_r": {
+      "raw per-player": 0.388,
+      "level-adj per-player": 0.353
+     }
+    },
+    "v1.5 period-seasons": {
+     "pearson": 0.372,
+     "pearson_ci": [
+      0.112,
+      0.57
+     ],
+     "spearman": 0.168,
+     "loo_mse_std": 0.921,
+     "common_target_mse": {
+      "raw per-player": 6.18,
+      "level-adj per-player": 5.77
+     },
+     "common_target_r": {
+      "raw per-player": 0.398,
+      "level-adj per-player": 0.375
+     }
+    },
+    "v1.5 per-player": {
+     "pearson": 0.405,
+     "pearson_ci": [
+      0.155,
+      0.595
+     ],
+     "spearman": 0.19,
+     "loo_mse_std": 0.895,
+     "common_target_mse": {
+      "raw per-player": 6.09,
+      "level-adj per-player": 5.72
+     },
+     "common_target_r": {
+      "raw per-player": 0.405,
+      "level-adj per-player": 0.379
+     }
+    },
+    "level only": {
+     "pearson": 0.375,
+     "pearson_ci": [
+      0.084,
+      0.594
+     ],
+     "spearman": 0.191,
+     "loo_mse_std": 0.925,
+     "common_target_mse": {
+      "raw per-player": 5.94,
+      "level-adj per-player": 5.37
+     },
+     "common_target_r": {
+      "raw per-player": 0.424,
+      "level-adj per-player": 0.427
+     }
+    },
+    "level per-player": {
+     "pearson": 0.433,
+     "pearson_ci": [
+      0.197,
+      0.614
+     ],
+     "spearman": 0.275,
+     "loo_mse_std": 0.867,
+     "common_target_mse": {
+      "raw per-player": 6.16,
+      "level-adj per-player": 5.53
+     },
+     "common_target_r": {
+      "raw per-player": 0.421,
+      "level-adj per-player": 0.433
+     }
+    },
+    "shrink only": {
+     "pearson": 0.482,
+     "pearson_ci": [
+      0.15,
+      0.695
+     ],
+     "spearman": 0.152,
+     "loo_mse_std": 0.848,
+     "common_target_mse": {
+      "raw per-player": 5.66,
+      "level-adj per-player": 5.34
+     },
+     "common_target_r": {
+      "raw per-player": 0.445,
+      "level-adj per-player": 0.419
+     }
+    },
+    "v1.6": {
+     "pearson": 0.509,
+     "pearson_ci": [
+      0.176,
+      0.717
+     ],
+     "spearman": 0.227,
+     "loo_mse_std": 0.821,
+     "common_target_mse": {
+      "raw per-player": 5.54,
+      "level-adj per-player": 5.01
+     },
+     "common_target_r": {
+      "raw per-player": 0.477,
+      "level-adj per-player": 0.481
+     }
+    }
+   },
+   "diffs": {
+    "v1.6 - v1.5 career-ns": {
+     "point": 0.159,
+     "ci": [
+      0.051,
+      0.246
+     ],
+     "p_le_0": 0.0015
+    },
+    "v1.6 - v1.5 period-seasons": {
+     "point": 0.137,
+     "ci": [
+      -0.008,
+      0.22
+     ],
+     "p_le_0": 0.0315
+    },
+    "v1.6 - v1.5 per-player": {
+     "point": 0.104,
+     "ci": [
+      -0.027,
+      0.186
+     ],
+     "p_le_0": 0.0565
+    },
+    "shrink only - v1.5 per-player": {
+     "point": 0.077,
+     "ci": [
+      -0.029,
+      0.143
+     ],
+     "p_le_0": 0.074
+    },
+    "level per-player - v1.5 per-player": {
+     "point": 0.028,
+     "ci": [
+      -0.023,
+      0.084
+     ],
+     "p_le_0": 0.1345
+    },
+    "v1.6 - shrink only": {
+     "point": 0.027,
+     "ci": [
+      -0.024,
+      0.08
+     ],
+     "p_le_0": 0.1645
+    },
+    "level only - v1.5 career-ns": {
+     "point": 0.025,
+     "ci": [
+      -0.027,
+      0.078
+     ],
+     "p_le_0": 0.176
+    },
+    "MSE v1.6 - v1.5 career-ns, target raw per-player": {
+     "ci": [
+      -0.86,
+      -0.02
+     ]
+    },
+    "MSE v1.6 - v1.5 career-ns, target level-adj per-player": {
+     "ci": [
+      -1.01,
+      -0.11
+     ]
+    }
+   },
+   "movers": {
+    "n": 57,
+    "v1.5 career-ns": 0.244,
+    "v1.5 period-seasons": 0.263,
+    "v1.5 per-player": 0.32,
+    "level only": 0.289,
+    "level per-player": 0.377,
+    "shrink only": 0.317,
+    "v1.6": 0.368,
+    "stayers_n": 73,
+    "stayers": {
+     "v1.5 career-ns": 0.454,
+     "v1.5 period-seasons": 0.596,
+     "v1.5 per-player": 0.513,
+     "level only": 0.467,
+     "level per-player": 0.501,
+     "shrink only": 0.655,
+     "v1.6": 0.654
+    }
+   }
+  },
+  {
+   "label": "semi-strict: test 2013-18, each test class scaled to its own total (uses test totals)",
+   "test": [
+    2013,
+    2018
+   ],
+   "class_factor_mode": "leak",
+   "coaches": 130,
+   "K": {
+    "False": {
+     "K": 71.3,
+     "s2": 110.9,
+     "tau2": 1.56,
+     "coaches": 253
+    },
+    "True": {
+     "K": 85.7,
+     "s2": 110.1,
+     "tau2": 1.29,
+     "coaches": 253
+    }
+   },
+   "LF": {
+    "G0": 0.802,
+    "G2": 0.696,
+    "G3": 0.581,
+    "G4": 0.608,
+    "P0": 0.853,
+    "P2": 1.486,
+    "P3": 1.262,
+    "P4": 1.005
+   },
+   "train_class_factors": {
+    "2008": 0.877,
+    "2009": 0.859,
+    "2010": 0.74,
+    "2011": 0.872,
+    "2012": 0.744,
+    "2002": 1.381,
+    "2003": 1.48,
+    "2004": 1.31,
+    "2005": 1.201,
+    "2006": 1.101,
+    "2007": 1.071
+   },
+   "measures": {
+    "v1.5 career-ns": {
+     "pearson": 0.454,
+     "pearson_ci": [
+      0.207,
+      0.665
+     ],
+     "spearman": 0.291,
+     "loo_mse_std": 0.85,
+     "common_target_mse": {
+      "raw per-player": 7.47,
+      "level-adj per-player": 7.18
+     },
+     "common_target_r": {
+      "raw per-player": 0.491,
+      "level-adj per-player": 0.471
+     }
+    },
+    "v1.5 period-seasons": {
+     "pearson": 0.484,
+     "pearson_ci": [
+      0.247,
+      0.676
+     ],
+     "spearman": 0.312,
+     "loo_mse_std": 0.826,
+     "common_target_mse": {
+      "raw per-player": 7.7,
+      "level-adj per-player": 7.36
+     },
+     "common_target_r": {
+      "raw per-player": 0.5,
+      "level-adj per-player": 0.487
+     }
+    },
+    "v1.5 per-player": {
+     "pearson": 0.513,
+     "pearson_ci": [
+      0.292,
+      0.684
+     ],
+     "spearman": 0.304,
+     "loo_mse_std": 0.794,
+     "common_target_mse": {
+      "raw per-player": 7.59,
+      "level-adj per-player": 7.27
+     },
+     "common_target_r": {
+      "raw per-player": 0.513,
+      "level-adj per-player": 0.499
+     }
+    },
+    "level only": {
+     "pearson": 0.461,
+     "pearson_ci": [
+      0.217,
+      0.669
+     ],
+     "spearman": 0.325,
+     "loo_mse_std": 0.843,
+     "common_target_mse": {
+      "raw per-player": 7.53,
+      "level-adj per-player": 7.04
+     },
+     "common_target_r": {
+      "raw per-player": 0.495,
+      "level-adj per-player": 0.5
+     }
+    },
+    "level per-player": {
+     "pearson": 0.507,
+     "pearson_ci": [
+      0.288,
+      0.683
+     ],
+     "spearman": 0.362,
+     "loo_mse_std": 0.798,
+     "common_target_mse": {
+      "raw per-player": 7.98,
+      "level-adj per-player": 7.43
+     },
+     "common_target_r": {
+      "raw per-player": 0.498,
+      "level-adj per-player": 0.507
+     }
+    },
+    "shrink only": {
+     "pearson": 0.576,
+     "pearson_ci": [
+      0.294,
+      0.757
+     ],
+     "spearman": 0.269,
+     "loo_mse_std": 0.736,
+     "common_target_mse": {
+      "raw per-player": 6.85,
+      "level-adj per-player": 6.57
+     },
+     "common_target_r": {
+      "raw per-player": 0.554,
+      "level-adj per-player": 0.539
+     }
+    },
+    "v1.6": {
+     "pearson": 0.586,
+     "pearson_ci": [
+      0.308,
+      0.768
+     ],
+     "spearman": 0.344,
+     "loo_mse_std": 0.724,
+     "common_target_mse": {
+      "raw per-player": 6.93,
+      "level-adj per-player": 6.46
+     },
+     "common_target_r": {
+      "raw per-player": 0.559,
+      "level-adj per-player": 0.563
+     }
+    }
+   },
+   "diffs": {
+    "v1.6 - v1.5 career-ns": {
+     "point": 0.132,
+     "ci": [
+      0.052,
+      0.181
+     ],
+     "p_le_0": 0.0005
+    },
+    "v1.6 - v1.5 period-seasons": {
+     "point": 0.102,
+     "ci": [
+      0.013,
+      0.165
+     ],
+     "p_le_0": 0.016
+    },
+    "v1.6 - v1.5 per-player": {
+     "point": 0.073,
+     "ci": [
+      -0.028,
+      0.138
+     ],
+     "p_le_0": 0.075
+    },
+    "shrink only - v1.5 per-player": {
+     "point": 0.063,
+     "ci": [
+      -0.014,
+      0.114
+     ],
+     "p_le_0": 0.064
+    },
+    "level per-player - v1.5 per-player": {
+     "point": -0.006,
+     "ci": [
+      -0.043,
+      0.034
+     ],
+     "p_le_0": 0.599
+    },
+    "v1.6 - shrink only": {
+     "point": 0.01,
+     "ci": [
+      -0.028,
+      0.044
+     ],
+     "p_le_0": 0.2755
+    },
+    "level only - v1.5 career-ns": {
+     "point": 0.007,
+     "ci": [
+      -0.028,
+      0.043
+     ],
+     "p_le_0": 0.3205
+    },
+    "MSE v1.6 - v1.5 career-ns, target raw per-player": {
+     "ci": [
+      -1.04,
+      0.19
+     ]
+    },
+    "MSE v1.6 - v1.5 career-ns, target level-adj per-player": {
+     "ci": [
+      -1.18,
+      -0.0
+     ]
+    }
+   },
+   "movers": {
+    "n": 57,
+    "v1.5 career-ns": 0.3,
+    "v1.5 period-seasons": 0.31,
+    "v1.5 per-player": 0.376,
+    "level only": 0.339,
+    "level per-player": 0.401,
+    "shrink only": 0.374,
+    "v1.6": 0.41,
+    "stayers_n": 73,
+    "stayers": {
+     "v1.5 career-ns": 0.615,
+     "v1.5 period-seasons": 0.703,
+     "v1.5 per-player": 0.642,
+     "level only": 0.602,
+     "level per-player": 0.614,
+     "shrink only": 0.762,
+     "v1.6": 0.749
+    }
+   }
+  },
+  {
+   "label": "sensitivity: test 2013-20 (2019-20 not fully observed; training maturity curve)",
+   "test": [
+    2013,
+    2020
+   ],
+   "class_factor_mode": "last3",
+   "coaches": 130,
+   "K": {
+    "False": {
+     "K": 71.3,
+     "s2": 110.9,
+     "tau2": 1.56,
+     "coaches": 253
+    },
+    "True": {
+     "K": 85.7,
+     "s2": 110.1,
+     "tau2": 1.29,
+     "coaches": 253
+    }
+   },
+   "LF": {
+    "G0": 0.802,
+    "G2": 0.696,
+    "G3": 0.581,
+    "G4": 0.608,
+    "P0": 0.853,
+    "P2": 1.486,
+    "P3": 1.262,
+    "P4": 1.005
+   },
+   "train_class_factors": {
+    "2008": 0.877,
+    "2009": 0.859,
+    "2010": 0.74,
+    "2011": 0.872,
+    "2012": 0.744,
+    "2002": 1.381,
+    "2003": 1.48,
+    "2004": 1.31,
+    "2005": 1.201,
+    "2006": 1.101,
+    "2007": 1.071
+   },
+   "measures": {
+    "v1.5 career-ns": {
+     "pearson": 0.424,
+     "pearson_ci": [
+      0.155,
+      0.623
+     ],
+     "spearman": 0.229,
+     "loo_mse_std": 0.886,
+     "common_target_mse": {
+      "raw per-player": 6.47,
+      "level-adj per-player": 5.94
+     },
+     "common_target_r": {
+      "raw per-player": 0.481,
+      "level-adj per-player": 0.463
+     }
+    },
+    "v1.5 period-seasons": {
+     "pearson": 0.454,
+     "pearson_ci": [
+      0.198,
+      0.643
+     ],
+     "spearman": 0.244,
+     "loo_mse_std": 0.86,
+     "common_target_mse": {
+      "raw per-player": 6.74,
+      "level-adj per-player": 6.17
+     },
+     "common_target_r": {
+      "raw per-player": 0.487,
+      "level-adj per-player": 0.476
+     }
+    },
+    "v1.5 per-player": {
+     "pearson": 0.486,
+     "pearson_ci": [
+      0.25,
+      0.648
+     ],
+     "spearman": 0.253,
+     "loo_mse_std": 0.822,
+     "common_target_mse": {
+      "raw per-player": 6.65,
+      "level-adj per-player": 6.12
+     },
+     "common_target_r": {
+      "raw per-player": 0.486,
+      "level-adj per-player": 0.473
+     }
+    },
+    "level only": {
+     "pearson": 0.438,
+     "pearson_ci": [
+      0.165,
+      0.636
+     ],
+     "spearman": 0.283,
+     "loo_mse_std": 0.877,
+     "common_target_mse": {
+      "raw per-player": 6.51,
+      "level-adj per-player": 5.79
+     },
+     "common_target_r": {
+      "raw per-player": 0.49,
+      "level-adj per-player": 0.5
+     }
+    },
+    "level per-player": {
+     "pearson": 0.488,
+     "pearson_ci": [
+      0.257,
+      0.645
+     ],
+     "spearman": 0.346,
+     "loo_mse_std": 0.819,
+     "common_target_mse": {
+      "raw per-player": 7.0,
+      "level-adj per-player": 6.25
+     },
+     "common_target_r": {
+      "raw per-player": 0.474,
+      "level-adj per-player": 0.488
+     }
+    },
+    "shrink only": {
+     "pearson": 0.557,
+     "pearson_ci": [
+      0.255,
+      0.737
+     ],
+     "spearman": 0.261,
+     "loo_mse_std": 0.764,
+     "common_target_mse": {
+      "raw per-player": 5.98,
+      "level-adj per-player": 5.49
+     },
+     "common_target_r": {
+      "raw per-player": 0.536,
+      "level-adj per-player": 0.524
+     }
+    },
+    "v1.6": {
+     "pearson": 0.57,
+     "pearson_ci": [
+      0.261,
+      0.749
+     ],
+     "spearman": 0.33,
+     "loo_mse_std": 0.752,
+     "common_target_mse": {
+      "raw per-player": 6.06,
+      "level-adj per-player": 5.4
+     },
+     "common_target_r": {
+      "raw per-player": 0.543,
+      "level-adj per-player": 0.553
+     }
+    }
+   },
+   "diffs": {
+    "v1.6 - v1.5 career-ns": {
+     "point": 0.146,
+     "ci": [
+      0.065,
+      0.205
+     ],
+     "p_le_0": 0.0
+    },
+    "v1.6 - v1.5 period-seasons": {
+     "point": 0.116,
+     "ci": [
+      0.003,
+      0.19
+     ],
+     "p_le_0": 0.0215
+    },
+    "v1.6 - v1.5 per-player": {
+     "point": 0.084,
+     "ci": [
+      -0.039,
+      0.154
+     ],
+     "p_le_0": 0.0895
+    },
+    "shrink only - v1.5 per-player": {
+     "point": 0.071,
+     "ci": [
+      -0.021,
+      0.125
+     ],
+     "p_le_0": 0.0735
+    },
+    "level per-player - v1.5 per-player": {
+     "point": 0.002,
+     "ci": [
+      -0.043,
+      0.05
+     ],
+     "p_le_0": 0.4785
+    },
+    "v1.6 - shrink only": {
+     "point": 0.013,
+     "ci": [
+      -0.034,
+      0.056
+     ],
+     "p_le_0": 0.315
+    },
+    "level only - v1.5 career-ns": {
+     "point": 0.014,
+     "ci": [
+      -0.03,
+      0.059
+     ],
+     "p_le_0": 0.2835
+    },
+    "MSE v1.6 - v1.5 career-ns, target raw per-player": {
+     "ci": [
+      -0.8,
+      0.11
+     ]
+    },
+    "MSE v1.6 - v1.5 career-ns, target level-adj per-player": {
+     "ci": [
+      -0.91,
+      -0.03
+     ]
+    }
+   },
+   "movers": {
+    "n": 61,
+    "v1.5 career-ns": 0.291,
+    "v1.5 period-seasons": 0.311,
+    "v1.5 per-player": 0.38,
+    "level only": 0.313,
+    "level per-player": 0.394,
+    "shrink only": 0.38,
+    "v1.6": 0.397,
+    "stayers_n": 69,
+    "stayers": {
+     "v1.5 career-ns": 0.567,
+     "v1.5 period-seasons": 0.711,
+     "v1.5 per-player": 0.627,
+     "level only": 0.585,
+     "level per-player": 0.611,
+     "shrink only": 0.761,
+     "v1.6": 0.764
+    }
+   }
+  },
+  {
+   "label": "sensitivity: test 2013-20 with own-class factors (closest to original setup)",
+   "test": [
+    2013,
+    2020
+   ],
+   "class_factor_mode": "leak",
+   "coaches": 130,
+   "K": {
+    "False": {
+     "K": 71.3,
+     "s2": 110.9,
+     "tau2": 1.56,
+     "coaches": 253
+    },
+    "True": {
+     "K": 85.7,
+     "s2": 110.1,
+     "tau2": 1.29,
+     "coaches": 253
+    }
+   },
+   "LF": {
+    "G0": 0.802,
+    "G2": 0.696,
+    "G3": 0.581,
+    "G4": 0.608,
+    "P0": 0.853,
+    "P2": 1.486,
+    "P3": 1.262,
+    "P4": 1.005
+   },
+   "train_class_factors": {
+    "2008": 0.877,
+    "2009": 0.859,
+    "2010": 0.74,
+    "2011": 0.872,
+    "2012": 0.744,
+    "2002": 1.381,
+    "2003": 1.48,
+    "2004": 1.31,
+    "2005": 1.201,
+    "2006": 1.101,
+    "2007": 1.071
+   },
+   "measures": {
+    "v1.5 career-ns": {
+     "pearson": 0.459,
+     "pearson_ci": [
+      0.222,
+      0.658
+     ],
+     "spearman": 0.293,
+     "loo_mse_std": 0.847,
+     "common_target_mse": {
+      "raw per-player": 7.87,
+      "level-adj per-player": 7.52
+     },
+     "common_target_r": {
+      "raw per-player": 0.509,
+      "level-adj per-player": 0.49
+     }
+    },
+    "v1.5 period-seasons": {
+     "pearson": 0.5,
+     "pearson_ci": [
+      0.259,
+      0.687
+     ],
+     "spearman": 0.323,
+     "loo_mse_std": 0.813,
+     "common_target_mse": {
+      "raw per-player": 8.2,
+      "level-adj per-player": 7.8
+     },
+     "common_target_r": {
+      "raw per-player": 0.517,
+      "level-adj per-player": 0.506
+     }
+    },
+    "v1.5 per-player": {
+     "pearson": 0.521,
+     "pearson_ci": [
+      0.303,
+      0.681
+     ],
+     "spearman": 0.324,
+     "loo_mse_std": 0.782,
+     "common_target_mse": {
+      "raw per-player": 8.08,
+      "level-adj per-player": 7.71
+     },
+     "common_target_r": {
+      "raw per-player": 0.521,
+      "level-adj per-player": 0.508
+     }
+    },
+    "level only": {
+     "pearson": 0.458,
+     "pearson_ci": [
+      0.21,
+      0.66
+     ],
+     "spearman": 0.309,
+     "loo_mse_std": 0.849,
+     "common_target_mse": {
+      "raw per-player": 8.05,
+      "level-adj per-player": 7.52
+     },
+     "common_target_r": {
+      "raw per-player": 0.503,
+      "level-adj per-player": 0.507
+     }
+    },
+    "level per-player": {
+     "pearson": 0.503,
+     "pearson_ci": [
+      0.281,
+      0.668
+     ],
+     "spearman": 0.345,
+     "loo_mse_std": 0.8,
+     "common_target_mse": {
+      "raw per-player": 8.65,
+      "level-adj per-player": 8.07
+     },
+     "common_target_r": {
+      "raw per-player": 0.496,
+      "level-adj per-player": 0.503
+     }
+    },
+    "shrink only": {
+     "pearson": 0.583,
+     "pearson_ci": [
+      0.316,
+      0.756
+     ],
+     "spearman": 0.277,
+     "loo_mse_std": 0.725,
+     "common_target_mse": {
+      "raw per-player": 7.23,
+      "level-adj per-player": 6.91
+     },
+     "common_target_r": {
+      "raw per-player": 0.566,
+      "level-adj per-player": 0.552
+     }
+    },
+    "v1.6": {
+     "pearson": 0.583,
+     "pearson_ci": [
+      0.301,
+      0.758
+     ],
+     "spearman": 0.32,
+     "loo_mse_std": 0.727,
+     "common_target_mse": {
+      "raw per-player": 7.47,
+      "level-adj per-player": 6.98
+     },
+     "common_target_r": {
+      "raw per-player": 0.561,
+      "level-adj per-player": 0.564
+     }
+    }
+   },
+   "diffs": {
+    "v1.6 - v1.5 career-ns": {
+     "point": 0.124,
+     "ci": [
+      0.05,
+      0.169
+     ],
+     "p_le_0": 0.0015
+    },
+    "v1.6 - v1.5 period-seasons": {
+     "point": 0.083,
+     "ci": [
+      -0.01,
+      0.147
+     ],
+     "p_le_0": 0.0415
+    },
+    "v1.6 - v1.5 per-player": {
+     "point": 0.062,
+     "ci": [
+      -0.05,
+      0.131
+     ],
+     "p_le_0": 0.136
+    },
+    "shrink only - v1.5 per-player": {
+     "point": 0.062,
+     "ci": [
+      -0.025,
+      0.116
+     ],
+     "p_le_0": 0.078
+    },
+    "level per-player - v1.5 per-player": {
+     "point": -0.018,
+     "ci": [
+      -0.057,
+      0.018
+     ],
+     "p_le_0": 0.827
+    },
+    "v1.6 - shrink only": {
+     "point": 0.0,
+     "ci": [
+      -0.041,
+      0.031
+     ],
+     "p_le_0": 0.5145
+    },
+    "level only - v1.5 career-ns": {
+     "point": -0.001,
+     "ci": [
+      -0.037,
+      0.029
+     ],
+     "p_le_0": 0.5505
+    },
+    "MSE v1.6 - v1.5 career-ns, target raw per-player": {
+     "ci": [
+      -0.85,
+      0.29
+     ]
+    },
+    "MSE v1.6 - v1.5 career-ns, target level-adj per-player": {
+     "ci": [
+      -1.0,
+      0.11
+     ]
+    }
+   },
+   "movers": {
+    "n": 61,
+    "v1.5 career-ns": 0.302,
+    "v1.5 period-seasons": 0.323,
+    "v1.5 per-player": 0.392,
+    "level only": 0.319,
+    "level per-player": 0.389,
+    "shrink only": 0.387,
+    "v1.6": 0.396,
+    "stayers_n": 69,
+    "stayers": {
+     "v1.5 career-ns": 0.629,
+     "v1.5 period-seasons": 0.741,
+     "v1.5 per-player": 0.661,
+     "level only": 0.62,
+     "level per-player": 0.636,
+     "shrink only": 0.79,
+     "v1.6": 0.779
+    }
+   }
+  }
+ ]
+}

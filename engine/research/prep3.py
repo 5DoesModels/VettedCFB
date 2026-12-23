@@ -557,6 +557,9 @@ DEV2=_os.environ.get('DEV2')=='1'; DEVK=float(_os.environ.get('DEVK','50'))
 _lfa=collections.defaultdict(lambda:[0.0,0.0])
 for r in P:
     if r['exp'] is None or r['k']<8: continue
+    # fit on the population the factor is applied to (code review, Dec. 23): FBS signees only (school in FBS that season),
+    # no service academies (never graded)
+    if r['committedTo'] in SA_SCH or not (CONF.get((r['committedTo'],r['year'])) or CONF.get((r['committedTo'],r['year']+1))): continue
     x=_lfa[(_pw(r['committedTo'],r['year']+1),min(4,r['stars'] or 0))]; x[0]+=r['pts']; x[1]+=r['exp']
 LF={k:(v[0]+20)/(v[1]+20) for k,v in _lfa.items()}
 def _aexp(r): return r['exp']*LF.get((_pw(cred(r),r['year']+1),min(4,r['stars'] or 0)),1)

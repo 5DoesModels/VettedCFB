@@ -50,4 +50,5 @@ if [ "${REFRESH_SEASON:-0}" = "1" ]; then
   python3 "$R/hire_fit_grades.py" "$SITE" > /tmp/b_hfg.log
 fi
 python3 "$R/apply_hires.py" "$SITE" > /tmp/b_hires.log          # must stay last: current head coaches from hires.json
+python3 "$R/prev_version.py" "$SITE" > /tmp/b_prev.log            # v1.5 letters for comparison on cards (adds fields only)
 echo "BUILD OK -> $SITE"
