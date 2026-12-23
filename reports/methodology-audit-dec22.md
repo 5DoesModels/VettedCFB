@@ -1,6 +1,6 @@
 # Vetted CFB methodology audit (Dec. 22–23, 2026)
 
-**Status:** approved by JC Dec. 23, 2026 after a strict validation (below); published as methodology v1.6. Scripts: `engine/research/audit/`. Previous grades: git tag `methodology-v1.5` and `engine/research/archive/v15_grades.json`.
+**Status:** approved by JC Dec. 23, 2026 after a strict validation (below); published as methodology v1.6. Scripts: `engine/research/audit/`. Previous grades: branch `archive/methodology-v1.5` and `engine/research/archive/v15_grades.json`.
 
 ## Verdict in one paragraph
 Most of the method holds up under testing: expected draft points are well calibrated by star level and position, each class is
