@@ -3,8 +3,8 @@ then every internal link found on those pages.
 Fails on: page errors / console errors, 'undefined', 'NaN', 'null', '[object', 'Infinity' in visible text,
 a blank page, horizontal overflow on a phone, and internal links that land on a "not found" page.
 Usage:  python3 tests/live_check.py [BASE_URL] [--links N]
-        BASE_URL defaults to the live site; for a local copy run  python3 -m http.server 8799 -d site  and pass
-        http://localhost:8799/ . Exit code 1 if anything fails. Needs: pip install playwright && playwright install chromium"""
+        BASE_URL defaults to the live site; for a local copy run the Worker (npx --yes wrangler@4 dev --port 8797 --local) and pass
+        http://localhost:8797/ . Exit code 1 if anything fails. Needs: pip install playwright && playwright install chromium"""
 import json, re, sys
 from playwright.sync_api import sync_playwright
 

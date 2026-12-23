@@ -1,7 +1,7 @@
 // Accessibility check (axe-core, WCAG 2.2 AA) on key pages, day and night, desktop and phone. Exits 1 on any violation.
-// Needs: npm install --no-save axe-core@4 playwright. Usage: node tests/a11y_check.cjs http://localhost:8799/
+// Needs: npm install --no-save axe-core@4 playwright. Usage: node tests/a11y_check.cjs http://localhost:8797/ (the local Worker)
 const {chromium}=require('playwright');const fs=require('fs');
-const AXE=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8'),BASE=process.argv[2]||'http://localhost:8799/';
+const AXE=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8'),BASE=process.argv[2]||'http://localhost:8797/';
 const routes=['#home','#c/Kirby%20Smart','#p/Alabama','#rankings/coaches','#rankings/programs','#methods','#class/Iowa/2015','#pl/Cam%20Ward|2020|QB','#players','#compare'];
 (async()=>{const b=await chromium.launch();let bad=0;
  for(const theme of ['light','dark'])for(const w of [1366,390]){

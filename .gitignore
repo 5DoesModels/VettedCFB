@@ -12,3 +12,5 @@ node_modules/
 .wrangler/
 engine/research/round2/*/out/
 engine/research/round2/expectations/oof_*.csv
+# local Worker secrets (DATA_KEY)
+.dev.vars

@@ -1,9 +1,14 @@
-// Vetted CFB Worker: serves the static site (./site) and three small server routes.
+// Vetted CFB Worker: serves the static site (./site), the player-data API (lib/api.mjs) and three small server routes.
+//   GET  /api/...      - player-level data, one view at a time (lib/api.mjs); the full files live encrypted in site/_private/
+//   /_private/*        - never served to the public (404); the Worker reads those shards itself (lib/store.mjs)
 //   POST /api/contact  - contact form (validated, spam-checked, stored in Cloudflare D1)
 //   POST /api/role     - anonymous "who are you?" choice (recruit / fan / coach), counts only
 //   GET  /inbox        - private page to read messages and role counts (needs the INBOX_KEY secret)
 // Setup needed in the Cloudflare dashboard: a D1 database bound as DB, and a secret named INBOX_KEY.
 // Until both exist, the routes answer "not configured" and the site shows the X link instead.
+
+import { makeStore } from './lib/store.mjs';
+import { ROUTES } from './lib/api.mjs';
 
 const ROLES = new Set(['recruit', 'fan', 'coach', 'skip']);
 const SOURCES = new Set(['popup', 'home', 'contact']);
@@ -76,9 +81,33 @@ async function inbox(req, env) {
   <h2>Messages (${msgs.length})</h2><table><tr><th>When (UTC)</th><th>From</th><th>Role</th><th>Message</th></tr>${msgs.map((m) => `<tr><td>${esc(m.at)}</td><td>${esc(m.name || '(no name)')}<br>${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : '(no email)'}</td><td>${esc(m.role)}</td><td class="m">${esc(m.msg)}</td></tr>`).join('')}</table>`);
 }
 
+// Per-visitor limit for the data API: 120 requests a minute.
+// shortcut: in-memory per isolate, so it is best effort (each Cloudflare location and isolate counts separately); a KV or
+// Durable Object counter would be exact, upgrade if scraping shows up in the analytics.
+const LIMIT = 120, WINDOW = 60_000, HITS = new Map();
+function limited(iph) {
+  const now = Date.now(), h = HITS.get(iph);
+  if (!h || now - h.t >= WINDOW) { HITS.set(iph, { t: now, n: 1 }); if (HITS.size > 5000) for (const [k, v] of HITS) if (now - v.t >= WINDOW) HITS.delete(k); return false; }
+  return ++h.n > LIMIT;
+}
+const apiJSON = (body, status = 200) => new Response(JSON.stringify(body), {
+  status, headers: { 'content-type': 'application/json', 'cache-control': status === 200 ? 'public, max-age=300' : 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+let STORE = null;
+async function dataApi(req, env, route) {
+  if (req.method !== 'GET') return apiJSON({ ok: false }, 405);
+  if (limited(await ipHash(req))) return apiJSON({ ok: false, reason: 'rate_limited' }, 429);
+  if (!STORE) STORE = makeStore(env);
+  try { return apiJSON({ ok: true, ...(await route(STORE, env, new URL(req.url).searchParams)) }); }
+  catch (e) { return e.status === 400 ? apiJSON({ ok: false, reason: 'bad_request' }, 400) : apiJSON({ ok: false, reason: 'server_error' }, 500); }
+}
+
 export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
+    // case-insensitive and encoded spellings too: nothing under _private is ever served to the public
+    let dp = pathname; try { dp = decodeURIComponent(pathname); } catch { /* keep raw */ }
+    if (/^\/+_private(\/|$)/i.test(dp)) return new Response('Not found', { status: 404, headers: { 'x-robots-tag': 'noindex, nofollow' } });
+    if (ROUTES[pathname]) return dataApi(req, env, ROUTES[pathname]);
     try {
       if (pathname === '/api/contact') return req.method === 'POST' ? await contact(req, env) : json({ ok: false }, 405);
       if (pathname === '/api/role') return req.method === 'POST' ? await role(req, env) : json({ ok: false }, 405);

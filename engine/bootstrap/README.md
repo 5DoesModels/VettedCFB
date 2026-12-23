@@ -38,6 +38,25 @@ Canonical script copies: `engine/model2.py`, `engine/research/{prep3,tpp,tags,pr
 - **nflverse** draft picks: downloaded fresh from the public nflverse-data release. Not committed.
 - Keep a private snapshot of the raw inputs for exact rebuilds (see below); never in a public place.
 
+## Data exposure rules (Dec. 23, 2026)
+Public site files carry aggregates only. Player-level rows (a player's name with his class, school, stars, rating, hometown,
+position, route, roster or commit lists, NFL career figures) never sit in a public file.
+- `privatize.py SITE` (last step of `build.sh`, after `seo_pages.py`) moves them into `SITE/_private/` as shards of at most
+  150 KB, each encrypted with AES-256-GCM (key: `~/vetted_data_key.txt`, never committed). GitHub and the static file server hold
+  only ciphertext. It also drops fields no page shows (transfer lists in `talent26.json`, drafted lists in `playoff.json`).
+  Idempotent: a rerun with the same inputs writes byte-identical files; a site with no source files is left as is.
+- `worker.js` answers 404 for `/_private/*` and serves `GET /api/...` (`lib/api.mjs`): one view at a time, at most 200 player
+  rows and 60 player records per answer, 120 requests a minute per visitor (best effort, per isolate). `wrangler.jsonc` has
+  `preview_urls: false`, so old version and preview URLs (which still hold the older public files) are off.
+- The Worker needs the secret `DATA_KEY` (same value as the key file) in Cloudflare; CI needs `VETTED_DATA_KEY` in GitHub.
+- `tests/exposure_check.py SITE [URL]` fails on any public file with more than 300 player names or bulk ratings/hometowns,
+  a served `/_private` path, an oversized API answer, or a missing rate limit.
+- Shard map: `t/search` and `t/search_ord` (signee index, binary columns), `t/f_<POS>` (Find a Program), `t/lb` (leaderboard
+  cells), `pl/<id % 256>` (player records), `tg/<name hash>` (player tags), `pn/<name hash>` (name index), `cp/<coach>`,
+  `r27/<team>`, `pred/<class>_<i>`, `juco/`, `tr/`, `nfl/`, `studies/sw`, `dp4`, `wall`, `cls_by`, `names/` (tests only).
+- Tools that read player rows use `privatize.read_json()` / `read_table()` (Python) or `tests/private.cjs` (Node).
+- Earlier commits on GitHub still contain the old public files; removing them needs a history rewrite (JC's decision).
+
 ## Exact reproduction and source drift
 CFBD and nflverse update their data over time: name corrections, late portal entries, interim coaches, NFL career stats. A fresh pull therefore reproduces the pipeline exactly, but not always yesterday's inputs. The Dec. 22, 2026 rebuild check, against the site published Dec. 16–17:
 - **Official letter grades:** 0 changes among 127 programs, 349 coaches and 56 provisional coaches.

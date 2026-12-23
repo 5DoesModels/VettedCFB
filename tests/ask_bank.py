@@ -1,11 +1,11 @@
 """Ask Vetted test bank: asks every question in tests/ask_bank.json through the real Ask box in a browser and checks
 the answer against an oracle computed straight from the data files (not from the site's own answer code where possible).
-Usage: python3 tests/ask_bank.py [BASE_URL]   (default: local copy, run  python3 -m http.server 8799 -d site  first)
+Usage: python3 tests/ask_bank.py [BASE_URL]   (default: the local Worker, run  npx --yes wrangler@4 dev --port 8797 --local  first)
 Exit code 1 on any failure. A failure prints the question, what Ask said and what was expected."""
 import json, os, re, sys, urllib.request
 from playwright.sync_api import sync_playwright
 
-BASE = next((a for a in sys.argv[1:] if a.startswith('http')), 'http://localhost:8799/')
+BASE = next((a for a in sys.argv[1:] if a.startswith('http')), 'http://localhost:8797/')
 BASE = BASE if BASE.endswith('/') else BASE + '/'
 BANK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ask_bank.json')))['cases']
 D = json.load(urllib.request.urlopen(BASE + 'data.json', timeout=60))
