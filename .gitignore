@@ -10,3 +10,5 @@ __pycache__/
 .DS_Store
 node_modules/
 .wrangler/
+engine/research/round2/*/out/
+engine/research/round2/expectations/oof_*.csv
