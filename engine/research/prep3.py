@@ -186,11 +186,20 @@ for c,rs in byc.items():
     car=CAREER.get(c,[]); stints=collections.OrderedDict()
     for s in sorted(car,key=lambda s:s['year']):
         x=stints.setdefault(s['school'],[s['year'],s['year'],0,0]); x[1]=s['year']; x[2]+=s['wins'] or 0; x[3]+=s['losses'] or 0
+    # Display-only (critique, Dec. 23): separate tenures at the same school were merged in 'st' (Petrino, Louisville 2003-2018).
+    # 'stx' lists each continuous stint [school, first, last, W, L, partial]; partial = some season he wasn't the main head coach.
+    # 'st' is unchanged because grade code reads it.
+    stx=[]
+    for s in sorted(car,key=lambda s:s['year']):
+        if stx and stx[-1][0]==s['school'] and s['year']==stx[-1][2]+1: x=stx[-1]; x[2]=s['year']
+        else: x=[s['school'],s['year'],s['year'],0,0,0]; stx.append(x)
+        x[3]+=s['wins'] or 0; x[4]+=s['losses'] or 0
+        if HC.get((s['school'],s['year']))!=c: x[5]=1
     sch=collections.defaultdict(list)
     for r in rs: sch[cred(r)].append(r)
     dr=[r for r in rs if r['draftYear']]
     CPOS[c]={g:sorted([[r['name'],r['year'],r['stars'] or 0,cred(r),r['draftYear'],r.get('round'),r.get('overall'),round(r['pts'],1),round(r['exp'],1),round(r.get('_w',1),2)] for r in rs if r['pg']==g],key=lambda x:-(x[7]-x[8])) for g in G}
-    coaches.append(dict(name=c,a=agg(rs),st=[[k]+v for k,v in stints.items()],sch=sorted([[k]+agg(v) for k,v in sch.items()],key=lambda x:-x[1]),
+    coaches.append(dict(name=c,a=agg(rs),st=[[k]+v for k,v in stints.items()],stx=[x[:5]+([1] if x[5] else []) for x in stx],sch=sorted([[k]+agg(v) for k,v in sch.items()],key=lambda x:-x[1]),
       pos={g:agg([r for r in rs if r['pg']==g]) for g in G},posn={g:[len({(x[0],x[1]) for x in v}),len({(x[0],x[1]) for x in v if x[4]}),len({(x[0],x[1]) for x in v if x[5]==1}),len({(x[0],x[1]) for x in v if x[4] and x[9]>=.25})] for g,v in CPOS[c].items()},best=[addtag(r) for r in sorted(dr,key=lambda r:-r['pae'])[:15]],miss=[addtag(r) for r in sorted([r for r in rs if r['k']==8 and not r['draftYear']],key=lambda r:r['pae'])[:12]],
       w=sum(v[2] for v in stints.values()),l=sum(v[3] for v in stints.values()),cur=car[-1]['school'] if car else '',active=any(s['year']==2026 for s in car)))
 coaches.sort(key=lambda c:-(c['a'][3]-c['a'][4]))

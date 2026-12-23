@@ -98,6 +98,17 @@ for a, b in zip(cs, cs[1:]):
         prob.append(f"{a['name']} {a['g']['all']} ranked above {b['name']} {b['g']['all']}")
 add('letter grades consistent', prob, len(pr) + len(D['coaches']))
 
+# 5b. coach stints (display) agree with the coach's records: same schools, same wins/losses, inside the overall span
+prob = []; n = 0
+for c in D['coaches'] + D.get('pcoaches', []):
+    if 'stx' not in c: continue
+    for s_ in c['st']:
+        n += 1; xs = [x for x in c['stx'] if x[0] == s_[0]]
+        if not xs: prob.append(f"{c['name']}: {s_[0]} missing from stints"); continue
+        if (sum(x[3] for x in xs), sum(x[4] for x in xs)) != (s_[3], s_[4]): prob.append(f"{c['name']} {s_[0]}: stints {sum(x[3] for x in xs)}-{sum(x[4] for x in xs)} vs record {s_[3]}-{s_[4]}")
+        if min(x[1] for x in xs) != s_[1] or max(x[2] for x in xs) != s_[2]: prob.append(f"{c['name']} {s_[0]}: stint years outside {s_[1]}-{s_[2]}")
+add('coach stints match records', prob, n)
+
 # 6. freshness
 today = datetime.date.today(); prob = []
 src = open(f'{SITE}/index.html', encoding='utf-8').read()
