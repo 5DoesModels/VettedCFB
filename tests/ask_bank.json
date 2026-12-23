@@ -235,6 +235,32 @@
   {
    "q": "Compare Boise State and Houston",
    "kind": "notcoach"
+  },
+  {
+   "q": "How good is Tim Beckman?",
+   "kind": "coach",
+   "coaches": [
+    "Tim Beckman"
+   ],
+   "not": [
+    "Tim Beck "
+   ]
+  },
+  {
+   "q": "What does this mean in plain English?",
+   "kind": "notcoach"
+  },
+  {
+   "q": "Which players came from Canada?",
+   "kind": "notcoach"
+  },
+  {
+   "q": "Will Kirby Smart cover the spread?",
+   "kind": "decline"
+  },
+  {
+   "q": "What is Lane Kiffin's salary?",
+   "kind": "decline"
   }
  ]
 }

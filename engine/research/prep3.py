@@ -397,12 +397,14 @@ confs=[[k,len(v),round(sum(dpe(p['name'],byp[p['name']]) for p in v)/len(v),1),r
         round(sum(W[p['name']][0] for p in v)/max(1,sum(W[p['name']][0]+W[p['name']][1] for p in v)),3),[p['name'] for p in sorted(v,key=lambda p:-(p['a'][3]-p['a'][4]))]] for k,v in cf.items() if len(v)>=6]
 confs.sort(key=lambda x:-x[2])
 # coach portal lean (seasons 2021-2026)
+_VP={}
 for c in coaches:
     car=CAREER.get(c['name'],[]); ten=[(s_['school'],s_['year']) for s_ in car if s_['year']>=2021]
     tin=sum(1 for p_ in PO if p_['destination'] and (p_['destination'],p_['season']) in set(ten))
     sg=sum(1 for r in P if (r['committedTo'],r['year']-1) in set(ten) and r['recruitType']=='HighSchool')
     mine=[r for r in byc.get(c['name'],[])]
     vp=[r for r in mine if (into(r) if EXPERIMENTAL else (r['mv'] and cred(r)!=r['committedTo']))]; vs=[r for r in mine if r not in vp]
+    _VP[c['name']]=vp
     c['pl']=[tin,sg,len(vp),round(sum(r['pts'] for r in vp),1),round(sum(r['exp'] for r in vp),1),len(vs),round(sum(r['pts'] for r in vs),1),round(sum(r['exp'] for r in vs),1),len(set(ten))]
 open(O+'data.json','w').write(json.dumps(dict(states=states,meta=meta,progs=progs,coaches=coaches,tags=tags,lb=lb,stay=stayd,tx=txd,ana=ana,stats=stats,confs=confs),separators=(',',':')))
 print('STATS',stats)
@@ -595,7 +597,7 @@ def posview(rs):
     for g in G:
         gr=[r for r in rs if r['pg']==g and r['exp'] is not None]
         if not gr: continue
-        n_,Ad,Ed,V,Ap,Ep=unit(gr); hc=len({(r['name'],r['year']) for r in gr})
+        n_,Ad,Ed,V,Ap,Ep=unit(gr); n_=round(n_,1); hc=len({(r['name'],r['year']) for r in gr})   # round first: the page tests the stored value
         k=V/Ed if Ed>0 else 0; lo,hi=_garwood(Ad,Ed,k) if n_>=5 else (None,None)
         rel=TAU2[g]/(TAU2[g]+k/Ed) if Ed>0 and k>0 and TAU2[g]>0 else 0.0
         out[g]=[hc,round(n_,1),round(Ad,1),round(Ed,2),None if lo is None else round(lo,2),None if hi is None else round(hi,2),round(Ap,1),round(Ep,1),round(rel,2),len({(r['name'],r['year']) for r in gr if r.get('round')==1})]
@@ -711,7 +713,17 @@ def retv(c):
     mine={x['school'] for x in CAREER.get(c['name'],[])}
     gone=[r for r in mysg(c) if mvd_(r) and r['exp'] is not None and r['year']<=2023 and not any(m[1] in mine for m in r['mv'] if m[1]!=r['committedTo'])]
     return (sum(r['pts'] for r in gone)+5)/(sum(r['exp'] for r in gone)+5) if len(gone)>=8 else None
-def portv(c): return c['pl'][3]/c['pl'][4] if c.get('pl') and c['pl'][2]>=10 and c['pl'][4]>=8 else None
+# Proposal switches from the Dec. 23 critique (all off = published v1.6). For the before-and-after report only; none is approved.
+P_HONW=_os.environ.get('P_HONW','1')!='0'   # 0: drop the 'started 10+ points below the previous 3 seasons' penalty
+P_TRLF=_os.environ.get('P_TRLF')=='1'       # 1: developing transfers judged with the same level factors as development
+P_STSRS=_os.environ.get('P_STSRS')=='1'     # 1: school (stint) grades use schedule-adjusted SRS like the overall grade
+P_DEVREQ=_os.environ.get('P_DEVREQ')=='1'   # 1: an overall letter needs a development grade
+def portv(c):
+    if not (c.get('pl') and c['pl'][2]>=10 and c['pl'][4]>=8): return None
+    if P_TRLF:
+        vp=[r for r in _VP.get(c['name'],[]) if r['exp'] is not None]; e_=sum(_aexp(r) for r in vp)
+        return sum(r['pts'] for r in vp)/e_ if e_>0 else None
+    return c['pl'][3]/c['pl'][4]
 # v1.39 (JC, Nov. 22-23): honors and penalties (engine/awards/build_coach_honors.py -> data/coach_honors.json).
 # Team results count most, player awards a little; penalties for being replaced mid-season, a job ending after a losing season,
 # starting 10+ points below the program's previous 3 seasons, and losing seasons from his third year at a school.
@@ -719,7 +731,7 @@ def portv(c): return c['pl'][3]/c['pl'][4] if c.get('pl') and c['pl'][2]>=10 and
 import math as _m
 HON=json.load(open(E+'/data/coach_honors.json'))['coaches']
 def honb(nm):
-    p=sum(x[4] for x in HON.get(nm,[])); return (6*(1-_m.exp(-p/10)) if p>=0 else -6*(1-_m.exp(p/10))),p
+    p=sum(x[4] for x in HON.get(nm,[]) if P_HONW or x[1]!='worse'); return (6*(1-_m.exp(-p/10)) if p>=0 else -6*(1-_m.exp(p/10))),p
 # v1.35 (JC, Nov. 22): 'Players who left' no longer counts toward the overall grade (shown as information only); its weight goes to Development and Developing transfers.
 # Developed for the Power 4 (JC Dec. 3, under test): G5 signees who moved to a Power 4 school and played there, vs expected.
 MUS=float(_os.environ.get('MUS','0'))   # share of the grade for coaches/programs that have it (0 = off)
@@ -748,7 +760,7 @@ for c in coaches:
         if k=='port' and _os.environ.get('PORTS')=='1' and c.get('pl'): w=.10+.10*min(1,max(0,(c['pl'][2]-10)/30))
         if p is not None and w>0: ps.append(p*w); ws+=w
     _hb,_hp=honb(c['name']); _hb+=mub(c['name'],MUC)
-    g['all']=[letter(max(0,min(100,sum(ps)/ws+_hb))),None] if ws>=.45 else None
+    g['all']=[letter(max(0,min(100,sum(ps)/ws+_hb))),None] if ws>=.45 and (not P_DEVREQ or g.get('dev')) else None
     c['raw']=round(max(0,sum(ps)/ws+_hb),2) if ws>=.45 else None
     c['hon']=[round(_hb,2),round(_hp,2),HON.get(c['name'],[])]; c['base']=round(sum(ps)/ws,1) if ws>=.45 else None
     _wt=watv(c); c['wat']=list(_wt) if _wt else None
@@ -764,6 +776,11 @@ for c in coaches:
 # v1.37 (JC, Nov. 22): grade at each school (program cards). Same blend as the overall grade (development 40, winning 25,
 # recruiting 15, recruits above the school's norm 10; developing transfers isn't split by school), using only his seasons
 # at that school, compared with every head coach stint since 2002. His career grade is unchanged.
+def _stsrs(nm,sch,y0,y1):
+    g=t=0
+    for x in CAREER.get(nm,[]):
+        if x['school']==sch and y0<=x['year']<=min(y1,2025) and x['year']>=2002 and x['games'] and x.get('srs') is not None: g+=x['games']; t+=x['srs']*x['games']
+    return t/g if g>=24 else None
 STW={'dev':.45,'win':.25,'rec':.075,'lift':.15}; STINT=[]   # v3 Dec. 16: recruiting 7.5%, same as the overall grade
 for c in coaches:
     for s_ in c['st']:
@@ -771,7 +788,7 @@ for c in coaches:
         ns=max(0,min(s_[2],2025)-max(s_[1],2004)+1); cl=[k for k in c['cls'] if k[1]==sch]
         _sd=(dev2([r for r in byc[c['name']] if cred(r)==sch]) if DEV2 else (a[4]-a[5])/ns) if a and ns>=3 and a[1]>=10 else None
         STINT.append(dict(c=c,sch=sch,dev=_sd,
-            win=s_[3]/(s_[3]+s_[4]) if s_[3]+s_[4]>=24 else None,
+            win=(_stsrs(c['name'],sch,s_[1],s_[2]) if P_STSRS else (s_[3]/(s_[3]+s_[4]) if s_[3]+s_[4]>=24 else None)),
             rec=sum(k[3] for k in cl)/len(cl) if len(cl)>=2 else None,
             lift=liftv(dict(cls=cl)) if len(cl)>=2 else None))
 _sv={k:[x[k] for x in STINT if x[k] is not None] for k in STW}
