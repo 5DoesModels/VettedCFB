@@ -40,7 +40,7 @@ python3 tests/ask_bank.py && python3 tests/live_check.py http://localhost:8799/ 
 - `site/index.html` is the whole front end: plain JS, no framework. The JSON next to it is generated; don't hand-edit it except `hires.json` (the coaching carousel, researched by hand).
 - `engine/model2.py` computes expected vs. actual draft points. `engine/research/prep3.py` produces grades and most site files. `engine/research/tpp.py` computes transfer and coach shares by playing time.
 - `engine/fixes/` holds the hand-verified corrections with sources. `engine/research/lookup/` holds the 783 hand-checked draft picks.
-- The method version lives in Methods on the site (now v1.6; Version history at #methods/history). What's new is features only, in plain words, max 140 characters per item.
+- The method version lives in Methods on the site (now v1.7; Version history at #methods/history). What's new is features only, in plain words, max 140 characters per item.
 
 ## Using tools without waste
 - Small fix: edit, test, push. No plugins, no agents.
