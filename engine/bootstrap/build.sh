@@ -4,6 +4,7 @@
 # Requires engine/bootstrap/setup_workspace.sh first. Logs go to /tmp/b_*.log. Stops on the first error.
 set -euo pipefail
 export PYTHONHASHSEED=0     # identical output on every run (set and dict order)
+export MATS="${MATS:-1}" DEV2="${DEV2:-1}"   # methodology v1.6 (JC approval pending): draft timing by group; coach development within level, per player, shrunk
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 SITE="${1:-$REPO/site}"
 E=/home/claude/vetted-cfb/engine
@@ -49,4 +50,5 @@ if [ "${REFRESH_SEASON:-0}" = "1" ]; then
   python3 "$R/hire_fit_grades.py" "$SITE" > /tmp/b_hfg.log
 fi
 python3 "$R/apply_hires.py" "$SITE" > /tmp/b_hires.log          # must stay last: current head coaches from hires.json
+python3 "$R/prev_version.py" "$SITE" > /tmp/b_prev.log            # v1.5 letters for comparison on cards (adds fields only)
 echo "BUILD OK -> $SITE"

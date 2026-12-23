@@ -1,0 +1,139 @@
+{
+ "K fitted on training (71/86)": {
+  "pearson": {
+   "v1.5 career-ns": 0.418,
+   "shrink only": 0.545,
+   "v1.6": 0.567
+  },
+  "spearman": {
+   "v1.5 career-ns": 0.229,
+   "v1.5 per-player": 0.236,
+   "shrink only": 0.25,
+   "level per-player": 0.343,
+   "v1.6": 0.322
+  },
+  "spearman_diff_v16_v15": {
+   "point": 0.093,
+   "ci": [
+    -0.014,
+    0.206
+   ]
+  },
+  "talent_spearman_train": {
+   "v1.5 career-ns": 0.439,
+   "v1.5 per-player": 0.383,
+   "shrink only": 0.405,
+   "v1.6": 0.269
+  },
+  "drop_top5_influential": {
+   "v1.5 career-ns": {
+    "dropped": [
+     "Nick Saban",
+     "Urban Meyer",
+     "Dabo Swinney",
+     "Chris Petersen",
+     "Turner Gill"
+    ],
+    "r": 0.12
+   },
+   "v1.6": {
+    "dropped": [
+     "Nick Saban",
+     "Urban Meyer",
+     "Dabo Swinney",
+     "Chris Petersen",
+     "Jim Harbaugh"
+    ],
+    "r": 0.209
+   }
+  },
+  "drop_union": {
+   "v1.5 career-ns": 0.092,
+   "v1.5 per-player": 0.172,
+   "shrink only": 0.17,
+   "v1.6": 0.19
+  },
+  "drop_union_n": 124
+ },
+ "K=50 as shipped (fitted on all data)": {
+  "pearson": {
+   "v1.5 career-ns": 0.418,
+   "shrink only": 0.536,
+   "v1.6": 0.554
+  },
+  "spearman": {
+   "v1.5 career-ns": 0.229,
+   "v1.5 per-player": 0.236,
+   "shrink only": 0.244,
+   "level per-player": 0.343,
+   "v1.6": 0.325
+  },
+  "spearman_diff_v16_v15": {
+   "point": 0.096,
+   "ci": [
+    -0.018,
+    0.212
+   ]
+  },
+  "talent_spearman_train": {
+   "v1.5 career-ns": 0.439,
+   "v1.5 per-player": 0.383,
+   "shrink only": 0.401,
+   "v1.6": 0.265
+  }
+ },
+ "K=25": {
+  "pearson": {
+   "v1.5 career-ns": 0.418,
+   "shrink only": 0.519,
+   "v1.6": 0.535
+  },
+  "spearman": {
+   "v1.5 career-ns": 0.229,
+   "v1.5 per-player": 0.236,
+   "shrink only": 0.24,
+   "level per-player": 0.343,
+   "v1.6": 0.333
+  },
+  "spearman_diff_v16_v15": {
+   "point": 0.104,
+   "ci": [
+    -0.014,
+    0.223
+   ]
+  },
+  "talent_spearman_train": {
+   "v1.5 career-ns": 0.439,
+   "v1.5 per-player": 0.383,
+   "shrink only": 0.395,
+   "v1.6": 0.26
+  }
+ },
+ "K=150": {
+  "pearson": {
+   "v1.5 career-ns": 0.418,
+   "shrink only": 0.562,
+   "v1.6": 0.58
+  },
+  "spearman": {
+   "v1.5 career-ns": 0.229,
+   "v1.5 per-player": 0.236,
+   "shrink only": 0.262,
+   "level per-player": 0.343,
+   "v1.6": 0.322
+  },
+  "spearman_diff_v16_v15": {
+   "point": 0.094,
+   "ci": [
+    -0.016,
+    0.21
+   ]
+  },
+  "talent_spearman_train": {
+   "v1.5 career-ns": 0.439,
+   "v1.5 per-player": 0.383,
+   "shrink only": 0.415,
+   "v1.6": 0.271
+  }
+ }
+}

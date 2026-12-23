@@ -41,8 +41,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(await newsDialog.evaluate(e=>e.scrollTop),0);
   const dates=await newsDialog.locator('.newsl>li>time').evaluateAll(es=>es.map(e=>e.dateTime));
   assert.ok(dates.length>=3);assert.deepEqual(dates,[...new Set(dates)].sort().reverse());
-  assert.match(await newsDialog.locator('.newsl>li').first().innerText(),/Major update[\s\S]*Research: Draft points now match[\s\S]*New: Transfers now count/);
-  assert.match(await newsDialog.locator('.newsl>li').nth(1).innerText(),/Dec\. 3, 2026/);
+  assert.match(await newsDialog.locator('.newsl>li').first().innerText(),/Fairer coach grades[\s\S]*Research: Coach development now compares[\s\S]*New: Data refreshed/);
+  assert.match(await newsDialog.locator('.newsl>li').nth(1).innerText(),/Dec\. 16, 2026[\s\S]*Major update/);
   assert.equal(await newsDialog.getByRole('button',{name:'Close',exact:true}).count(),1);
   await newsDialog.locator('#news-title').press('Tab');assert.equal(await newsDialog.getByRole('button',{name:'Close'}).evaluate(e=>document.activeElement===e),true);
   await newsDialog.getByRole('button',{name:'Close'}).press('Escape');assert.equal(await newsDialog.isVisible(),false);
