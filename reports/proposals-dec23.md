@@ -84,3 +84,20 @@ Full letter lists: `engine/research/round2/variants/*.json`. Build summaries: `c
 3. The 765 hand-added picks: exclude from fitting expectations?
 4. K1: publish with disclosure, or wait for a fresh test (my recommendation)?
 5. Add the likely range to coach cards?
+
+---
+## Outcome (JC decisions, Dec. 23, evening) → PR #13
+- **Approved and built (v1.7):** proposals 1, 2 and 3 on by default. Effect vs live: 11 coach overall letters (one step each), 52 transfer letters, 177 school letters, 0 program letters.
+- **Proposal 4:** a "Record-based" label, no grade change (47 official and 35 provisional letters).
+- **Shrinkage (DEVK=50), five-star and prep methods:** unchanged.
+- **765 drafted-only lookup records**, documented. They are tagged `lk` in pool2. Every 2002–12 "unrated" signee is one, and they hold 19% of mature 3-star draft points.
+  - First attempt: compare them only with each other. Rejected, because it zeroes their credit (154 coach and 64 program letters moved).
+  - Chosen rule, decided before seeing results: they keep their own expectation and credit, but are left out of every expectation fit (`LKSEP=1`).
+  - Effect vs v1.7: 150 coach letters (22 move 2+ steps) and 45 program letters (USC B+→C, Florida State C→F). It moves credit away from talent-heavy programs.
+  - Not validated on fresh classes, so it ships **off**. Re-test with the next finished draft classes; don't re-tune on the 2013–20 holdouts.
+- **Position ranges and labels, checked per unit (not just on average):**
+  - Real results vary 1.76–2.04× more than independent players would. The ranges were too narrow, so they are now widened by that factor (quasi-Poisson).
+  - Odd- vs even-class split-half: units labeled "Limited/Moderate" repeated at 0.19 against a stated 0.39. The label was dropped.
+  - The build now checks the ranges every time. Null false-flag rate: 0.16%. Real flag rate: 1.35%, so almost no coach is distinguishable at a single position.
+- **Public explanation:** Methods version history v1.7 and What's new. Cards show the v1.6 letter where it changed. Archives: v1.5 and v1.6.
+- **Side finding:** with school grades on SRS, coaches who moved up from Group of Five grade higher at their new school in 10 of 19 cases (median +5). Under raw win %, 12 of 19 graded lower. The old drop was largely the harder schedule.

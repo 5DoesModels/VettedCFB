@@ -340,6 +340,10 @@ for r in pool:
     if r.get('wo'): r['bucket']=(False,'WO',0)   # v1.56 staged: walk-ons get their own expectation group   # v1.49: 2,112 two-stars sit at exactly 0.7000, a placeholder floor; they get their own bucket, which falls back to the 2-star average
 # Fit expected points on MATURE classes only (all 8 draft years observed: 2008-2018)
 mat=[r for r in pool if r['k']==8]
+# v1.7 (JC Dec. 23): records that exist only because the player was drafted (hand lookup of missing picks, r['lk']: 765, every
+# 2002-12 'unrated' signee) keep their facts, their own expectation and their credit, but are left out when expectations are
+# fitted: a group made only of draftees would teach the model that such recruits are drafted far more often than they are.
+if _os1.environ.get('LKSEP')=='1': mat=[r for r in mat if not r.get('lk')]
 def mean(xs): return sum(xs)/len(xs) if xs else 0
 by=collections.defaultdict(list); bys=collections.defaultdict(list)
 for r in mat: by[r['bucket']].append(r['pts']); bys[r['bucket'][:2]].append(r['pts'])

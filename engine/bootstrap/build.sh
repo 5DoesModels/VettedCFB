@@ -4,7 +4,9 @@
 # Requires engine/bootstrap/setup_workspace.sh first. Logs go to /tmp/b_*.log. Stops on the first error.
 set -euo pipefail
 export PYTHONHASHSEED=0     # identical output on every run (set and dict order)
-export MATS="${MATS:-1}" DEV2="${DEV2:-1}"   # methodology v1.6 (JC approval pending): draft timing by group; coach development within level, per player, shrunk
+export MATS="${MATS:-1}" DEV2="${DEV2:-1}"   # methodology v1.6: draft timing by group; coach development within level, per player, shrunk
+# methodology v1.7 (JC Dec. 23): no predecessor penalty; transfers within level; school grades on SRS
+export LKSEP="${LKSEP:-0}" P_HONW="${P_HONW:-0}" P_TRLF="${P_TRLF:-1}" P_STSRS="${P_STSRS:-1}"   # LKSEP=1 (drafted-only lookup records left out of expectation fits) awaits JC's OK of its letter list
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 SITE="${1:-$REPO/site}"
 E=/home/claude/vetted-cfb/engine

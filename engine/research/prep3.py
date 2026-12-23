@@ -553,11 +553,14 @@ for c in coaches:
 # the same recruit groups as expected points (high school or not, stars, rating band; partial pooling toward the star level),
 # fitted on finished classes, then scaled like expected points (credit share x draft-timing x class factor = exp / full).
 from scipy.stats import chi2 as _chi2
+_LKX=_os.environ.get('LKSEP')=='1'   # v1.7: drafted-only lookup records (r['lk']) are left out of every expectation fit
+def _fit(r): return not (_LKX and r.get('lk'))
 def _bk(r):
-    st_=r['stars'] or 0; return (r['recruitType']!='HighSchool',st_,9 if st_>=5 else max(0,min(9,int(((r.get('rating') or .70)-.70)*30))))
+    st_=r['stars'] or 0
+    return (r['recruitType']!='HighSchool',st_,9 if st_>=5 else max(0,min(9,int(((r.get('rating') or .70)-.70)*30))))
 _dr=collections.defaultdict(lambda:[0,0]); _ds=collections.defaultdict(lambda:[0,0])
 for r in P:
-    if r['k']<8 or r['exp'] is None: continue
+    if r['k']<8 or r['exp'] is None or not _fit(r): continue
     for d_,k_ in ((_dr,_bk(r)),(_ds,_bk(r)[:2])): d_[k_][0]+=1 if r['draftYear'] else 0; d_[k_][1]+=1
 def p_draft(r):
     k_=_bk(r); a_,n_=_dr[k_]; sa,sn=_ds[k_[:2]]; base=(sa+1)/(sn+2); return (a_+150*base)/(n_+150)
@@ -565,7 +568,7 @@ def p_draft(r):
 # (high school or not, stars). Points timing runs ahead of counts (early picks carry more points), so counts get their own curve.
 _tc=collections.defaultdict(collections.Counter); _tt=collections.Counter()
 for r in P:
-    if r['k']>=8 and r['draftYear']:
+    if r['k']>=8 and r['draftYear'] and _fit(r):
         g_=(r['recruitType']!='HighSchool',min(5,max(2,r['stars'] or 2))); _tc[g_][r['draftYear']-r['year']]+=1; _tt[r['draftYear']-r['year']]+=1
 _TT=sum(_tt.values()); _MALL=[sum(_tt[j] for j in range(1,k+1))/_TT for k in range(9)]
 _MD={g_:[(sum(o[j] for j in range(1,k+1))+50*_MALL[k])/(sum(o.values())+50) for k in range(9)] for g_,o in _tc.items()}
@@ -598,7 +601,7 @@ def posview(rs):
         gr=[r for r in rs if r['pg']==g and r['exp'] is not None]
         if not gr: continue
         n_,Ad,Ed,V,Ap,Ep=unit(gr); n_=round(n_,1); hc=len({(r['name'],r['year']) for r in gr})   # round first: the page tests the stored value
-        k=V/Ed if Ed>0 else 0; lo,hi=_garwood(Ad,Ed,k) if n_>=5 else (None,None)
+        k=_PHI*V/Ed if Ed>0 else 0; lo,hi=_garwood(Ad,Ed,k) if n_>=5 else (None,None)   # widened by over-dispersion
         rel=TAU2[g]/(TAU2[g]+k/Ed) if Ed>0 and k>0 and TAU2[g]>0 else 0.0
         out[g]=[hc,round(n_,1),round(Ad,1),round(Ed,2),None if lo is None else round(lo,2),None if hi is None else round(hi,2),round(Ap,1),round(Ep,1),round(rel,2),len({(r['name'],r['year']) for r in gr if r.get('round')==1})]
     al=[r for r in rs if r['exp'] is not None]; n_,Ad,Ed,V,Ap,Ep=unit(al)
@@ -624,7 +627,7 @@ def tlpct(s_,y): return pctile(_byyl[(y,_pw(s_,y))],ct.get((s_,y),0))
 DEV2=_os.environ.get('DEV2')=='1'; DEVK=float(_os.environ.get('DEVK','50'))
 _lfa=collections.defaultdict(lambda:[0.0,0.0])
 for r in P:
-    if r['exp'] is None or r['k']<8: continue
+    if r['exp'] is None or r['k']<8 or not _fit(r): continue
     # fit on the population the factor is applied to (code review, Dec. 23): FBS signees only (school in FBS that season),
     # no service academies (never graded)
     if r['committedTo'] in SA_SCH or not (CONF.get((r['committedTo'],r['year'])) or CONF.get((r['committedTo'],r['year']+1))): continue
@@ -646,19 +649,45 @@ def _e0(r): return min(.99,p_draft(r)*m_draft(r)*_CFD.get(r['year'],1.0))
 _lsa=collections.defaultdict(lambda:[0.0,0.0])
 for _rs in byc.values():
     for r in _rs:
-        if r['exp'] is None: continue
+        if r['exp'] is None or not _fit(r): continue
         w_=r.get('_w',1); x=_lsa[(_pw(cred(r),r['year']+1),min(4,r['stars'] or 0))]; x[0]+=w_*(1 if r['draftYear'] else 0); x[1]+=w_*_e0(r)
 _LSF={k:(a_+5)/(e_+5) for k,(a_,e_) in _lsa.items()}
 def _lsf(r): return _LSF.get((_pw(cred(r),r['year']+1),min(4,r['stars'] or 0)),1.0)
 _wf=collections.defaultdict(lambda:[0.0,0.0])
 for _rs in byc.values():
     for r in _rs:
-        if r['exp'] is None: continue
+        if r['exp'] is None or not _fit(r): continue
         w_=r.get('_w',1); x=_wf[r['pg']]; x[0]+=w_*(1 if r['draftYear'] else 0); x[1]+=w_*min(.99,_e0(r)*_lsf(r))
 _WF={g:(a_/e_ if e_>0 else 1.0) for g,(a_,e_) in _wf.items()}
 print('position view factors: level/stars',{k:round(v,2) for k,v in sorted(_LSF.items(),key=str)},'position',{g:round(v,3) for g,v in _WF.items()})
+# Over-dispersion (JC Dec. 23 check): players of one coach, class and team share outcomes, so real results vary more than
+# independent draws. phi = sum (A-E)^2 / sum V over every coach-position with 5+ players (quasi-Poisson); ranges are widened by it.
+def _units():
+    out=[]
+    for c in coaches:
+        rs=[r for r in byc[c['name']] if r['exp'] is not None]
+        for g in G:
+            es=[(r.get('_w',1),min(.99,_e0(r)*_lsf(r)*_WF.get(g,1.0)),1 if r['draftYear'] else 0,r['year']) for r in rs if r['pg']==g]
+            if round(sum(x[0] for x in es),1)>=5: out.append((g,es))
+    return out
+_U=_units()
+_PHI=max(1.0,sum((sum(w*(d-e) for w,e,d,_ in es))**2 for _,es in _U)/sum(sum(w*w*e*(1-e) for w,e,_,_ in es) for _,es in _U))
+print('position view dispersion phi',round(_PHI,3))
 for c in coaches:
     c['pv'],c['pvf']=posview(byc[c['name']])
+# Check each build: null false-flag rate (each player's draft drawn from his own chance; must be <= 5%), and the real flag rate.
+import random as _rnd
+_rnd.seed(20261223)
+def _ivl(es,A):
+    E=sum(w*e for w,e,_,_ in es); V=sum(w*w*e*(1-e) for w,e,_,_ in es); return _garwood(A,E,_PHI*V/E)
+def _out(lo,hi): return (lo is not None and lo>1) or (hi is not None and hi<1)
+_fl=_nt=0
+for g,es in _U:
+    for _ in range(40):
+        lo,hi=_ivl(es,sum(w for w,e,_,_ in es if _rnd.random()<e)); _nt+=1; _fl+=_out(lo,hi)
+PVCHECK=dict(units=len(_U),phi=round(_PHI,3),null_false_flag_rate=round(_fl/_nt,4),real_flag_rate=round(sum(_out(*_ivl(es,sum(w*d for w,e,d,_ in es))) for _,es in _U)/len(_U),4))
+print('POSITION VIEW CHECK',json.dumps(PVCHECK))
+json.dump(PVCHECK,open(E+'/data/pv_check.json','w'))   # workspace only
 RECLVL=_os.environ.get('RECLVL')=='1'   # grade-test switch: recruiting ranked within level (Power 4 vs Group of Five)
 def recv(c):
     if len(c['cls'])<2: return None
@@ -762,7 +791,7 @@ for c in coaches:
     _hb,_hp=honb(c['name']); _hb+=mub(c['name'],MUC)
     g['all']=[letter(max(0,min(100,sum(ps)/ws+_hb))),None] if ws>=.45 and (not P_DEVREQ or g.get('dev')) else None
     c['raw']=round(max(0,sum(ps)/ws+_hb),2) if ws>=.45 else None
-    c['hon']=[round(_hb,2),round(_hp,2),HON.get(c['name'],[])]; c['base']=round(sum(ps)/ws,1) if ws>=.45 else None
+    c['hon']=[round(_hb,2),round(_hp,2),[x for x in HON.get(c['name'],[]) if P_HONW or x[1]!='worse']]; c['base']=round(sum(ps)/ws,1) if ws>=.45 else None
     _wt=watv(c); c['wat']=list(_wt) if _wt else None
     c['g']=g; sg_=mysg(c); c['turn']=[sum(1 for r in sg_ if mvd_(r)),len(sg_)]
 # v1.58 (JC Dec. 9): weights development 45, winning 25, recruiting 5 (was 15), above his school's norm 15 (was 10), developing
