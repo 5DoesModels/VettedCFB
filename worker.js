@@ -16,9 +16,16 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// IPv6 visitors usually hold a whole /64 block, so they are counted by that prefix (security review Dec. 24)
+export function ipKey(ip) {
+  if (!ip.includes(':')) return ip;
+  const [h, t] = ip.toLowerCase().split('::'), a = h ? h.split(':') : [], b = t ? t.split(':') : [];
+  const g = t === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b];
+  return g.slice(0, 4).map((x) => parseInt(x || '0', 16).toString(16)).join(':') + '::/64';
+}
 async function ipHash(req) {
   // Only a one-way hash of the visitor's IP is kept, for rate limiting. The IP itself is never stored.
-  const ip = req.headers.get('cf-connecting-ip') || '';
+  const ip = ipKey(req.headers.get('cf-connecting-ip') || '');
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('vettedcfb:' + ip));
   return [...new Uint8Array(d)].slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -91,42 +98,50 @@ function limited(iph) {
   return ++h.n > LIMIT;
 }
 // Daily allowance per visitor (JC Dec. 24: stop bulk extraction without affecting normal visitors). Free: uses the existing D1
-// database. Views that return up to 200 rows cost 5 units, single lookups and search 1. 3,000 units a UTC day is far above a
-// heavy browsing day (about 100 class or coach pages is 500 units) while copying every signing class (about 3,200 class
-// views) would take one visitor more than 5 days. Counts are batched per isolate (one D1 write per 25 units or per minute);
-// if D1 is unavailable the limiter fails open so visitors never lose the site.
-const DAILY = 3000, HEAVY = new Set(['/api/class', '/api/cp', '/api/plist', '/api/finder/rows', '/api/sw', '/api/nfl/school', '/api/r27', '/api/dp4', '/api/heat']);
+// database. Each answer costs 1 unit plus 1 per 10 rows returned (1 per 5 full player records), charged after the answer.
+// A heavy browsing session (36 views, security review) is about 10% of the allowance; copying the 78,495-row signee list
+// takes one visitor more than a week. Counts are batched per isolate (one D1 write per 25 units or per minute); if D1 is
+// unavailable the limiter fails open so visitors never lose the site.
+const DAILY = 1000, PER_RECORD = new Set(['/api/players', '/api/wall']);
 const QUOTA = new Map();   // iph -> {day, known, pending, t}
-async function overDaily(env, iph, path) {
+export function unitCost(path, body) {
+  const p = body && body.p, rows = Array.isArray(p) ? p.length : p && typeof p === 'object' ? Object.keys(p).length : 0;
+  return 1 + Math.floor(rows / (PER_RECORD.has(path) ? 5 : 10));
+}
+async function overDaily(env, iph, cost) {   // cost 0: only check; otherwise record the cost
   if (!env.DB) return false;
-  const day = new Date().toISOString().slice(0, 10), cost = HEAVY.has(path) ? 5 : 1, now = Date.now();
+  const day = new Date().toISOString().slice(0, 10), now = Date.now();
   let q = QUOTA.get(iph);
   if (!q || q.day !== day) { q = { day, known: 0, pending: 0, t: 0 }; QUOTA.set(iph, q); if (QUOTA.size > 5000) QUOTA.clear(); }
   const max = Number(env.DAILY_UNITS) || DAILY;   // DAILY_UNITS only for tests
-  if (q.known + q.pending + cost > max) return true;
+  if (!cost) return q.known + q.pending >= max;
   q.pending += cost;
   if (q.pending >= 25 || now - q.t > 60_000) {
     const add = q.pending; q.pending = 0; q.t = now;
     try {
-      await env.DB.prepare('CREATE TABLE IF NOT EXISTS quota (day TEXT NOT NULL, iph TEXT NOT NULL, units INTEGER NOT NULL, PRIMARY KEY (day, iph))').run();
+      if (!overDaily.ready) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS quota (day TEXT NOT NULL, iph TEXT NOT NULL, units INTEGER NOT NULL, PRIMARY KEY (day, iph))').run(); overDaily.ready = 1; }
       const r = await env.DB.prepare('INSERT INTO quota (day, iph, units) VALUES (?, ?, ?) ON CONFLICT(day, iph) DO UPDATE SET units = units + excluded.units RETURNING units').bind(day, iph, add).first();
       if (r) q.known = r.units;
-    } catch { q.known += add; }   // fail open: keep counting locally
+    } catch (e) { q.known += add; console.log('quota write failed', String(e)); }   // fail open: keep counting locally
   }
-  return q.known + q.pending > max;
+  return false;
 }
 const apiJSON = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json', 'cache-control': status === 200 ? 'public, max-age=300' : 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
 let STORE = null;
 async function dataApi(req, env, route) {
   if (req.method !== 'GET') return apiJSON({ ok: false }, 405);
+  const iph = await ipHash(req);
+  if (limited(iph)) return apiJSON({ ok: false, reason: 'rate_limited' }, 429);   // first, so rejected requests count too
   // the site's own pages send this header; plain copying scripts that don't are turned away (cheap filter, not security)
   if (req.headers.get('x-vetted') !== '1') return apiJSON({ ok: false, reason: 'forbidden' }, 403);
-  const iph = await ipHash(req);
-  if (limited(iph)) return apiJSON({ ok: false, reason: 'rate_limited' }, 429);
-  if (await overDaily(env, iph, new URL(req.url).pathname)) return apiJSON({ ok: false, reason: 'daily_limit' }, 429);
+  if (await overDaily(env, iph, 0)) return apiJSON({ ok: false, reason: 'daily_limit' }, 429);
   if (!STORE) STORE = makeStore(env);
-  try { return apiJSON({ ok: true, ...(await route(STORE, env, new URL(req.url).searchParams)) }); }
+  try {
+    const path = new URL(req.url).pathname, body = await route(STORE, env, new URL(req.url).searchParams), cost = unitCost(path, body);
+    await overDaily(env, iph, cost);
+    const r = apiJSON({ ok: true, ...body }); r.headers.set('x-units', String(cost)); return r;
+  }
   catch (e) { return e.status === 400 ? apiJSON({ ok: false, reason: 'bad_request' }, 400) : apiJSON({ ok: false, reason: 'server_error' }, 500); }
 }
 

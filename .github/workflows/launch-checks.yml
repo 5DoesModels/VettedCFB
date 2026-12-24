@@ -37,7 +37,7 @@ jobs:
       - name: Start the site in the real Worker (local mode, no Cloudflare login, local D1 only)
         run: |
           printf 'DATA_KEY=%s\n' "$VETTED_DATA_KEY" > .dev.vars
-          (npx --yes wrangler@4 dev --port 8797 --local > /tmp/wrangler.log 2>&1 &)
+          (npx --yes wrangler@4 dev --port 8797 --local --var DAILY_UNITS:1000000 > /tmp/wrangler.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8797/idx.json > /dev/null && break; sleep 2; done
       - name: Desktop and mobile smoke tests (local Worker)
         run: node tests/browser-smoke.cjs http://127.0.0.1:8797/

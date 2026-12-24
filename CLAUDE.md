@@ -22,11 +22,11 @@ cp -r site /tmp/site_new && bash engine/bootstrap/build.sh /tmp/site_new
 python3 engine/bootstrap/compare_site.py site /tmp/site_new   # letter changes need JC's OK; exits 1 if any
 bash engine/bootstrap/build.sh                   # build into site/ once approved
 echo "DATA_KEY=$(cat ~/vetted_data_key.txt)" > .dev.vars   # once per workspace (git-ignored)
-npx --yes wrangler@4 dev --port 8797 --local &   # the real Worker locally (player data comes from its API; http.server can't serve it)
+npx --yes wrangler@4 dev --port 8797 --local --var DAILY_UNITS:1000000 &   # the real Worker (big allowance: the tests all come from one address) locally (player data comes from its API; http.server can't serve it)
 node tests/launch-regression.cjs && node tests/browser-smoke.cjs http://localhost:8797/
 python3 tests/ask_bank.py http://localhost:8797/ && python3 tests/live_check.py http://localhost:8797/ && python3 tests/accuracy_audit.py && python3 tests/rank_consistency.py
 python3 tests/exposure_check.py site http://localhost:8797/   # no bulk player data public; /_private 404; API caps; rate limit
-# daily allowance (3,000 units/visitor/UTC day, D1): a second Worker with a tiny allowance, then the daily-only check
+# daily allowance (1,000 units/visitor/UTC day, D1; 1 unit per answer + 1 per 10 rows): a second Worker with a tiny allowance, then the daily-only check
 # npx --yes wrangler@4 dev --port 8795 --local --var DAILY_UNITS:40 --inspector-port 9231 --persist-to /tmp/wr2 & DAILY_TEST=1 python3 tests/exposure_check.py site http://localhost:8795/
 (cd tests && npm install --no-save axe-core@4 && node a11y_check.cjs http://localhost:8797/)   # accessibility, day + night
 ```

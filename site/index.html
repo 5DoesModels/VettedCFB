@@ -1006,7 +1006,8 @@ function rowsList(el,items,fmtVal,base,open,total){if(total)items.forEach(it=>{i
 function fillSlot(sl,make){const v=make();if(!v||typeof v.then!=='function'){sl.innerHTML=v;return}
   sl.innerHTML='<p class="small" role="status">Loading…</p>';v.then(h=>{if(sl.isConnected)sl.innerHTML=h},()=>{if(sl.isConnected)retryBox(sl,'This list could not load.',()=>fillSlot(sl,make))})}
 /* a list page from the API (at most 200 rows per request) */
-async function apiRows(path,params,n){let out=[],j;for(let off=0;off<n;off+=200){j=await api(path,{...params,off,n:Math.min(200,n-off)});out=out.concat(j.p);if(off+200>=j.total)break}return {...j,p:out}}
+// pages of 50 at fixed offsets, so "Show more" reuses the pages already fetched (the daily allowance charges by rows)
+async function apiRows(path,params,n){let out=[],j;for(let off=0;off<n;off+=50){j=await api(path,{...params,off,n:50});out=out.concat(j.p);if(off+50>=j.total)break}return {...j,p:out.slice(0,n)}}
 function openRow(key){let d=[...app.querySelectorAll('details.row')].find(x=>x.dataset.k===key);if(!d&&!rkAll&&location.hash.startsWith('#rankings')){rkAll=true;if(rkMode==='programs')drawProgs();else if(rkMode==='coaches'&&coView==='dev')drawCoaches();d=[...app.querySelectorAll('details.row')].find(x=>x.dataset.k===key)}if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'}),60)}}
 let countObserver=null;
 function countUp(root){if(countObserver){countObserver.disconnect();countObserver=null}
