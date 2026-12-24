@@ -81,10 +81,10 @@ async function inbox(req, env) {
   <h2>Messages (${msgs.length})</h2><table><tr><th>When (UTC)</th><th>From</th><th>Role</th><th>Message</th></tr>${msgs.map((m) => `<tr><td>${esc(m.at)}</td><td>${esc(m.name || '(no name)')}<br>${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : '(no email)'}</td><td>${esc(m.role)}</td><td class="m">${esc(m.msg)}</td></tr>`).join('')}</table>`);
 }
 
-// Per-visitor limit for the data API: 120 requests a minute.
+// Per-visitor limit for the data API: 300 requests a minute (above any person browsing, far below bulk copying).
 // shortcut: in-memory per isolate, so it is best effort (each Cloudflare location and isolate counts separately); a KV or
 // Durable Object counter would be exact, upgrade if scraping shows up in the analytics.
-const LIMIT = 120, WINDOW = 60_000, HITS = new Map();
+const LIMIT = 300, WINDOW = 60_000, HITS = new Map();
 function limited(iph) {
   const now = Date.now(), h = HITS.get(iph);
   if (!h || now - h.t >= WINDOW) { HITS.set(iph, { t: now, n: 1 }); if (HITS.size > 5000) for (const [k, v] of HITS) if (now - v.t >= WINDOW) HITS.delete(k); return false; }

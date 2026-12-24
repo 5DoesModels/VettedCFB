@@ -4,7 +4,7 @@ Usage: python3 tests/exposure_check.py SITE_DIR [URL]
   Static part: every file outside SITE_DIR/_private (the generated coach/ and program/ SEO pages and index.html excepted)
     must have at most 300 distinct player names, and no bulk composite ratings or hometowns.
   With URL (the local or live Worker): /_private/ paths must not be served, no API answer may exceed 200 player rows or return a
-    whole shard of unrelated rows, and 150 rapid requests must trip the rate limit (429).
+    whole shard of unrelated rows, and 400 rapid requests must trip the rate limit (429).
 Player names come from the encrypted SITE_DIR/_private/names/ list (engine/bootstrap/privatize.py; needs the data key)."""
 import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -109,12 +109,12 @@ if URL:
     if st == 200 and j and any(r[1] != 2015 for r in j.get('p', [])): bad.append('/api/class returned rows from other classes')
     st, j, _ = get('api/players?ids=' + ','.join(str(i) for i in range(1000)))
     if st == 200 and j and len(j.get('p', {})) > 60: bad.append('/api/players returned more than 60 records')
-    # limiter: 150 rapid requests must produce a 429
+    # limiter: 400 rapid requests must produce a 429
     hit = False
-    for i in range(150):
+    for i in range(400):
         st, _, _ = get(f'api/search?q=smi{i % 7}')
         if st == 429: hit = True; break
-    if not hit: bad.append('150 rapid requests did not produce a 429')
+    if not hit: bad.append('400 rapid requests did not produce a 429')
     else: print(f'limiter: 429 after {i + 1} rapid requests')
     time.sleep(0)
 
