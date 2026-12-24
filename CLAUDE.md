@@ -26,6 +26,8 @@ npx --yes wrangler@4 dev --port 8797 --local &   # the real Worker locally (play
 node tests/launch-regression.cjs && node tests/browser-smoke.cjs http://localhost:8797/
 python3 tests/ask_bank.py http://localhost:8797/ && python3 tests/live_check.py http://localhost:8797/ && python3 tests/accuracy_audit.py && python3 tests/rank_consistency.py
 python3 tests/exposure_check.py site http://localhost:8797/   # no bulk player data public; /_private 404; API caps; rate limit
+# daily allowance (3,000 units/visitor/UTC day, D1): a second Worker with a tiny allowance, then the daily-only check
+# npx --yes wrangler@4 dev --port 8795 --local --var DAILY_UNITS:40 --inspector-port 9231 --persist-to /tmp/wr2 & DAILY_TEST=1 python3 tests/exposure_check.py site http://localhost:8795/
 (cd tests && npm install --no-save axe-core@4 && node a11y_check.cjs http://localhost:8797/)   # accessibility, day + night
 ```
 - Skills: `.claude/skills/vetted-release` and `.claude/skills/vetted-data-verify` are the saved copies (Claude Code loads them from the repo). If the account copies are lost, re-propose them from these files.

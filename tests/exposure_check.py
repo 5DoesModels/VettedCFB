@@ -6,7 +6,7 @@ Usage: python3 tests/exposure_check.py SITE_DIR [URL]
   With URL (the local or live Worker): /_private/ paths must not be served, no API answer may exceed 200 player rows or return a
     whole shard of unrelated rows, and 400 rapid requests must trip the rate limit (429).
 Player names come from the encrypted SITE_DIR/_private/names/ list (engine/bootstrap/privatize.py; needs the data key)."""
-import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import os, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else 'site'
 URL = (sys.argv[2].rstrip('/') + '/') if len(sys.argv) > 2 else None
@@ -56,14 +56,17 @@ for root, dirs, files in os.walk(SITE):
         if h > MAXN: bad.append(f'{name}: {h} hometown values')
 print(f'static: {checked} public files checked against {len(NAMES):,} player names')
 
-def get(path, raw=False):
-    req = urllib.request.Request(URL + path.lstrip('/'), headers={'user-agent': 'vetted-exposure-check'})
+def get(path, raw=False, site=True):
+    hd = {'user-agent': 'vetted-exposure-check', **({'x-vetted': '1'} if site else {})}   # the site's pages send x-vetted
+    req = urllib.request.Request(URL + path.lstrip('/'), headers=hd)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             b = r.read()
             return r.status, (b if raw else json.loads(b or b'null')), dict(r.headers)
     except urllib.error.HTTPError as e:
-        return e.code, None, dict(e.headers)
+        try: body = json.loads(e.read() or b'null')
+        except ValueError: body = None
+        return e.code, body, dict(e.headers)
 
 def rows_of(j):
     """Largest list (or id-keyed map) of player rows anywhere in an API answer. A player row is a list or object that
@@ -82,7 +85,17 @@ def rows_of(j):
             [walk(v) for v in o.values()]
     walk(j); return best
 
-if URL:
+if URL and os.environ.get('DAILY_TEST') == '1':
+    # only this check: the Worker runs with a tiny allowance (wrangler dev --var DAILY_UNITS:40 --persist-to <tmp>)
+    # daily allowance: only against a Worker started with a tiny allowance (wrangler dev --var DAILY_UNITS:40), DAILY_TEST=1
+    if True:
+        reasons = []
+        for i in range(30):
+            st, j, _ = get(f'api/class?s=Iowa&y={2002 + i % 20}')
+            if st == 429: reasons.append((j or {}).get('reason')); break
+        if 'daily_limit' not in reasons: bad.append('daily allowance did not trip (expected daily_limit within 30 heavy requests)')
+        else: print(f'daily allowance: daily_limit after {i + 1} heavy requests')
+elif URL:
     for p in ['_private/names/0.txt', '_private/t/search/h.json', '_private/pl/0.json', '_private/', '_private/../_private/names/0.txt', '%5Fprivate/names/0.txt', '_PRIVATE/pl/0.json',
               'search.json', 'players.json', 'tags.json', 'f/QB.json', 'cp/kirby-smart.json', 'pred.json', 'tr.json', 'juco.json', 'lb.json', 'dp4.json']:
         st, j, _ = get(p, raw=True)
@@ -109,6 +122,9 @@ if URL:
     if st == 200 and j and any(r[1] != 2015 for r in j.get('p', [])): bad.append('/api/class returned rows from other classes')
     st, j, _ = get('api/players?ids=' + ','.join(str(i) for i in range(1000)))
     if st == 200 and j and len(j.get('p', {})) > 60: bad.append('/api/players returned more than 60 records')
+    # without the site's header the data API refuses (403)
+    st, _, _ = get('api/search?q=smith', site=False)
+    if st != 403: bad.append(f'/api/search without x-vetted: HTTP {st} (expected 403)')
     # limiter: 400 rapid requests must produce a 429
     hit = False
     for i in range(400):

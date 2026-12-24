@@ -122,6 +122,7 @@ section+section{margin-top:56px}
 .cells .v{font-family:var(--fd);font-size:16px;padding:2px 6px;display:block;white-space:nowrap}
 .gold .cells .k{color:var(--ink)}   /* grey on gold was 4.1-4.4:1 (axe, Dec. 23) */
 summary{min-height:24px}
+.notice{margin:0;padding:10px 16px;background:var(--goldbg);color:var(--ink);text-align:center;font-weight:600}
 h1[tabindex="-1"]:focus{outline:none}
 html[data-vt=dark] select{background-color:var(--card);color:var(--ink)}
 .tag .cor{padding:10px 14px;text-align:right;font-family:var(--fd);line-height:1.05;display:flex;flex-direction:column;justify-content:center;gap:2px;border-left:1px dashed rgba(20,33,61,.25);border-left:1px dashed color-mix(in srgb,currentColor 25%,transparent)}
@@ -866,7 +867,7 @@ function api(path,params={}){
   const q=new URLSearchParams(Object.entries(params).filter(([,v])=>v!==undefined&&v!==null).map(([k,v])=>[k,String(v)])).toString(),u='/api/'+path+(q?'?'+q:'');
   if(APIC.has(u))return APIC.get(u);
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
-  const p=fetch(u,{signal:controller.signal}).then(res=>{if(!res.ok)throw Error('Data unavailable: '+u);return res.json()}).then(j=>{if(!j||j.ok!==true)throw Error('Unexpected data: '+u);if(j.tags)Object.assign(TAGP,j.tags);if(j.p&&!Array.isArray(j.p)&&D)Object.assign(D.tags,j.p);return j}).finally(()=>clearTimeout(timer));
+  const p=fetch(u,{signal:controller.signal,headers:{'x-vetted':'1'}}).then(async res=>{if(res.status===429&&!api.told){const j=await res.clone().json().catch(()=>({}));if(j.reason==='daily_limit'){api.told=1;const n=document.createElement('p');n.className='notice';n.setAttribute('role','status');n.textContent='You have reached today\'s limit for player data on Vetted. It resets at midnight UTC.';document.body.prepend(n)}}if(!res.ok)throw Error('Data unavailable: '+u);return res.json()}).then(j=>{if(!j||j.ok!==true)throw Error('Unexpected data: '+u);if(j.tags)Object.assign(TAGP,j.tags);if(j.p&&!Array.isArray(j.p)&&D)Object.assign(D.tags,j.p);return j}).finally(()=>clearTimeout(timer));
   APIC.set(u,p);p.catch(()=>APIC.delete(u));if(APIC.size>400)APIC.delete(APIC.keys().next().value);return p}
 /* every page of a list (each answer holds at most 200 rows) */
 async function apiAll(path,params){let off=0,out=[],j;do{j=await api(path,{...params,off,n:200});out=out.concat(j.p);off+=200}while(off<j.total);return {...j,p:out}}
