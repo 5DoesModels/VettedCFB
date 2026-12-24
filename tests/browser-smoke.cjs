@@ -1,25 +1,16 @@
-// Isolated desktop/mobile browser smoke test. Requires Playwright and Chromium.
-// No requests reach production, no data is written to the repository.
-// Run: node tests/browser-smoke.cjs [static site directory]
+// Isolated desktop/mobile browser smoke test. Requires Playwright and Chromium, and the site running in the real Worker
+// (player data comes from its API since Dec. 23, 2026): `npx --yes wrangler@4 dev --port 8797 --local` in the repo.
+// Run: node tests/browser-smoke.cjs [Worker URL, default http://127.0.0.1:8797/]
+// No requests reach production; the local Worker writes contact/role test rows to its local D1 only.
 const {chromium}=require('playwright');
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
-const site=path.resolve(process.argv[2]||path.join(__dirname,'..','site'));
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const site=path.join(__dirname,'..','site');
 const fixture=JSON.parse(fs.readFileSync(path.join(site,'roster27.json'),'utf8'));
-const server=http.createServer((req,res)=>{
- try{
-  const u=new URL(req.url,'http://127.0.0.1');
-  if(u.pathname.startsWith('/api/')){res.writeHead(200,{'content-type':'application/json'});return res.end('{"ok":true}')}
-  const target=path.resolve(site,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));
-  if(!target.startsWith(site+path.sep)||!fs.statSync(target).isFile())throw Error('not found');
-  const ext=path.extname(target);res.setHeader('content-type',({'.html':'text/html; charset=utf-8','.json':'application/json','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'})[ext]||'application/octet-stream');
-  fs.createReadStream(target).pipe(res);
- }catch{res.writeHead(404);res.end('Not part of static fixture')}
-});
+const url=(process.argv[2]||'http://127.0.0.1:8797/').replace(/\/?$/,'/');
+const server={close(){}};
 (async()=>{
  let browser;
  try{
-  await new Promise((r,j)=>{server.once('error',j);server.listen(0,'127.0.0.1',r)});
-  const url='http://127.0.0.1:'+server.address().port+'/';
   browser=await chromium.launch({headless:true});
   const errors=[];
   async function newPage(viewport){
@@ -41,8 +32,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(await newsDialog.evaluate(e=>e.scrollTop),0);
   const dates=await newsDialog.locator('.newsl>li>time').evaluateAll(es=>es.map(e=>e.dateTime));
   assert.ok(dates.length>=3);assert.deepEqual(dates,[...new Set(dates)].sort().reverse());
-  assert.match(await newsDialog.locator('.newsl>li').first().innerText(),/Fairer coach grades[\s\S]*Research: Coach development now compares[\s\S]*New: Data refreshed/);
-  assert.match(await newsDialog.locator('.newsl>li').nth(1).innerText(),/Dec\. 16, 2026[\s\S]*Major update/);
+  assert.match(await newsDialog.locator('.newsl>li').first().innerText(),/Class report cards[\s\S]*New: Signing class report cards[\s\S]*Design: Faster home page/);
+  assert.match(await newsDialog.locator('.newsl>li').nth(1).innerText(),/Dec\. 23, 2026[\s\S]*Fairer coach grades/);
   assert.equal(await newsDialog.getByRole('button',{name:'Close',exact:true}).count(),1);
   await newsDialog.locator('#news-title').press('Tab');assert.equal(await newsDialog.getByRole('button',{name:'Close'}).evaluate(e=>document.activeElement===e),true);
   await newsDialog.getByRole('button',{name:'Close'}).press('Escape');assert.equal(await newsDialog.isVisible(),false);
@@ -57,7 +48,7 @@ const server=http.createServer((req,res)=>{
   await p.locator('#r27sort').selectOption('avg');await p.locator('#r27sort').selectOption('coverage');await p.locator('#r27q').fill('LSU');assert.equal(await p.locator('main table tr').count(),2);
   await p.locator('#r27c').selectOption('Big Ten');assert.equal(await p.locator('main table tr').count(),1);
   await p.locator('#r27c').selectOption('SEC');assert.equal(await p.locator('main table tr').count(),2);
-  await p.getByRole('link',{name:'LSU',exact:true}).last().click();await p.waitForURL('**/#r/LSU');await p.locator('main h1').filter({hasText:'LSU'}).waitFor();assert.match(await content(),/Rating coverage/);
+  await p.getByRole('link',{name:'LSU',exact:true}).last().click();await p.waitForURL('**/#r/LSU');await p.locator('main h1').filter({hasText:'LSU'}).waitFor();await p.getByText('Rating coverage',{exact:false}).first().waitFor();   // the team's lists load from /api/r27
   await visit(p,'#r/Air%20Force','main h1');await p.getByText('Historical development grade unavailable',{exact:false}).first().waitFor();
   console.log('PASS roster sort/filter, links and unavailable historical grade');
   await visit(p,'#playoff','.pcard2');
@@ -154,7 +145,47 @@ const server=http.createServer((req,res)=>{
   const before=await m.locator('html').getAttribute('data-vt');await m.locator('#thm').click();assert.notEqual(await m.locator('html').getAttribute('data-vt'),before);
   await visit(m,'#playoff','.pcard2');assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile playoff overflow');
   console.log('PASS mobile home, assistant bounds and answer, roster, theme, playoff');
+  {// player cards come from /api/players: held back, the coach page draws with placeholders that fill in place
+   const slow=await newPage({width:390,height:844}),q=slow.page;let release;const held=new Promise(r=>release=r);
+   await slow.context.route('**/api/players?*',async route=>{await held;route.continue()});
+   await q.goto(url+'#c/Kirby%20Smart');await q.locator('.pcard').first().waitFor();await q.getByText('Loading player card',{exact:false}).first().waitFor();
+   release();await q.locator('.hml .tag .nm').first().waitFor();assert.equal(await q.locator('[data-pid]').count(),0);await slow.context.close();console.log('PASS coach page draws before player cards; placeholders fill in place')}
+  {// the data API fails: pages offer a retry or say the card could not load, never load forever; home unaffected
+   const bad=await newPage({width:390,height:844}),q=bad.page;await bad.context.route('**/api/**',r=>r.request().method()==='GET'?r.abort():r.continue());
+   await visit(q,'#home','#home-team');await q.goto(url+'#class/Iowa/2015');await q.getByText('The class could not load',{exact:false}).first().waitFor();
+   await q.goto(url+'#c/Kirby%20Smart');await q.getByText('This player card could not load',{exact:false}).first().waitFor();
+   await bad.context.close();console.log('PASS data API failure shows a retry or a clear message; home unaffected')}
+  {// Dec. 23 private data: every view whose data moved behind the Worker shows the same names and numbers as before
+   const {page:d,context:dc}=await newPage({width:1280,height:900});const txt=sel=>d.locator(sel).first().innerText();
+   await d.goto(url+'#home');await d.waitForFunction(()=>document.querySelectorAll('#hwall .set:first-child .tag').length===8);console.log('PASS home wall: 8 overachiever cards from the API');
+   await d.locator('#hq').fill('Smith');const sr=d.locator('#hr');await sr.getByText('Alex Smith').waitFor();assert.match(await sr.innerText(),/Alex Smith\s*2002 · QB · Utah · pick #1[\s\S]*Jason Smith\s*2004 · OL · Baylor · pick #2/);assert.equal(await sr.locator('button[data-pl]').count(),7);
+   await d.locator('#hq').fill('Cam Ward');await sr.locator('button[data-pl^="Cam Ward|2020"]').click();const pop=d.locator('.playerpop');await pop.waitFor();
+   assert.match(await pop.innerText(),/Shared by playing time: Incarnate Word 25%, Washington State 50%, Miami 25%/);assert.match(await pop.innerText(),/Pick\s*#1/);await pop.getByRole('button',{name:'Close'}).click();
+   console.log('PASS search to player card (top matches, shared credit, pick)');
+   await visit(d,'#class/Iowa/2015','table.pl');assert.match(await txt('main'),/20 signees · 3 drafted · 2 transferred out/);assert.equal(await d.locator('table.pl tr').count(),21);
+   await visit(d,'#c/Kirk%20Ferentz','button[data-cls="2015|Iowa"]');await d.locator('button[data-cls="2015|Iowa"]').click();await d.locator('tr.clsx table').waitFor();assert.match(await txt('tr.clsx'),/Iowa 2015 class: 20 signees/);
+   console.log('PASS class page and class-table rows (Iowa 2015: 20 signees, 3 drafted)');
+   await visit(d,'#c/Kirby%20Smart','[data-why^="pos:"]');await d.locator('[data-why^="pos:"]').first().click();await d.locator('#whypl table').waitFor();assert.match(await txt('#whypl'),/His quarterbacks \(14\)/);
+   await d.locator('.ask.pop [data-x]').click();console.log('PASS coach card position players list (Kirby Smart: 14 quarterbacks)');
+   await visit(d,'#rankings/position','#lp');await d.locator('#lt b').first().waitFor();assert.match(await txt('#lt'),/Alabama has developed wide receivers best: \+406 draft points above expected from 43 players, 11 drafted \(2\.01×\)/);
+   await d.locator('#lp').selectOption('QB');await d.waitForFunction(()=>/quarterbacks/.test(document.getElementById('lt').innerText));console.log('PASS position leaderboards (WR: Alabama +406 from 43 players)');
+   await visit(d,'#find/WR/3','#fo .take');assert.match(await txt('#fo'),/2,199 3-star wide receivers signed with college programs \(signed 2002–2023\)\. 165 were drafted \(7\.5%\), and 145 entered the transfer portal/);
+   const row=d.locator('#fo details.row').first();await row.locator('summary').click();await row.locator('table.pl').waitFor();assert.ok(await row.locator('table.pl tr').count()>5);
+   console.log('PASS position lists in Find a Program (WR 3-star totals; a program opens its players)');
+   await visit(d,'#find','#fp');await d.locator('[data-ty="juco"]').first().click();await d.locator('#jt b').waitFor();assert.match(await txt('#jt'),/Utah got the most out of JUCO players signed 2002–2023: 16 of 89 drafted, \+346/);
+   await d.locator('#jl details').first().locator('summary').click();await d.locator('#jl details .tag .nm').first().waitFor();
+   await d.locator('[data-ty="tr"]').first().click();await d.locator('#tt2 b').waitFor();assert.match(await txt('#tt2'),/Oregon has the best record with transfers like this: 17 of 35 drafted, \+236/);
+   await visit(d,'#transfers','#ts');await d.locator('#ts').selectOption('Alabama');await d.locator('#tp').selectOption('WR');await d.locator('#to3 .take').waitFor();assert.match(await txt('#to3'),/stayed at least 3 years were drafted 40% of the time\. That's 1\.96×/);
+   console.log('PASS JUCO, transfer and stay pages (Utah +346, Oregon +236, Alabama WR 40%)');
+   await visit(d,'#predictions','#ro .take');assert.match(await txt('#ro'),/4,170 players from the 2026 class still in college/);assert.match(await txt('#ro details'),/Keisean Henderson/);
+   await d.locator('#ro details').first().locator('summary').click();await d.locator('#ro details .sheet').first().waitFor();assert.match(await txt('#ro details .sheet'),/Hometown/);
+   await d.locator('[data-pm="calc"]').click();await d.locator('#co table').waitFor();console.log('PASS current players list, card and the historical outcomes calculator');
+   await visit(d,'#r/Alabama','main table.pl');assert.match(await txt('main'),/20 listed commits \(1 five-star, 3 four-star\)/);assert.match(await txt('main'),/Osani Gayles/);
+   console.log('PASS 2027 roster team page (Alabama: 20 commits, player list)');
+   await visit(d,'#nfl','#nl details');await d.locator('#nl details').first().locator('summary').click();await d.locator('#nl details .sheet h3').first().waitFor();assert.match(await txt('main'),/Aaron Donald tops the list/);
+   console.log('PASS NFL careers page lists and school detail');
+   await dc.close()}
   assert.deepEqual(errors,[],'uncaught browser errors');console.log('PASS no uncaught browser errors');
   await desktop.context.close();await mobile.context.close();
- }finally{if(browser)await browser.close();server.close()}
+ }finally{if(browser)await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close()});

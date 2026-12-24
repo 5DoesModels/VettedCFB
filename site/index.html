@@ -120,6 +120,11 @@ section+section{margin-top:56px}
 .cells div{border:1px solid rgba(20,33,61,.22);border:1px solid color-mix(in srgb,currentColor 25%,transparent);margin:0 -1px -1px 0;text-align:center;min-width:64px}
 .cells .k{font-family:var(--fd);font-size:14px;padding:2px 6px;background:rgba(20,33,61,.05);background:color-mix(in srgb,currentColor 7%,transparent);color:var(--pen);display:block}
 .cells .v{font-family:var(--fd);font-size:16px;padding:2px 6px;display:block;white-space:nowrap}
+.gold .cells .k{color:var(--ink)}   /* grey on gold was 4.1-4.4:1 (axe, Dec. 23) */
+summary{min-height:24px}
+.notice{margin:0;padding:10px 16px;background:var(--goldbg);color:var(--ink);text-align:center;font-weight:600}
+h1[tabindex="-1"]:focus{outline:none}
+html[data-vt=dark] select{background-color:var(--card);color:var(--ink)}
 .tag .cor{padding:10px 14px;text-align:right;font-family:var(--fd);line-height:1.05;display:flex;flex-direction:column;justify-content:center;gap:2px;border-left:1px dashed rgba(20,33,61,.25);border-left:1px dashed color-mix(in srgb,currentColor 25%,transparent)}
 .cor .p{font-size:16px}.cor .yr{font-size:24px}.cor .pm{font-size:24px}.cor .ip{font-size:12px;color:var(--pen);font-family:var(--fu)}
 .cor .dlab{font-size:10px;line-height:1.1;color:var(--pen);font-family:var(--fu);text-transform:none;letter-spacing:0;margin-top:2px;max-width:70px;text-align:center}
@@ -263,10 +268,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}footer
 @media(prefers-reduced-motion:no-preference){.meter i{animation:grow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}.dot{animation:pop .5s ease-out both}@keyframes pop{from{opacity:0;transform:scale(.2)}}.dot{transform-box:fill-box;transform-origin:center}}
 
 /* ---------- Vetted destinations, statuses, roadmap ---------- */
-:root{--cd:#14213D;--cr:#B23A2E;--cp:#2F5A9C;--s-avail:#1F6B4E;--s-dev:#2F5A9C;--s-soon:#86680F;--s-research:#74468A;--s-maint:#B5602A}
+:root{--cd:#14213D;--cr:#B23A2E;--cp:#2F5A9C;--s-avail:#1F6B4E;--s-dev:#2F5A9C;--s-soon:#765A0B;--s-research:#74468A;--s-maint:#B5602A}
 @media (prefers-color-scheme:dark){:root:not([data-vt=light]){--cd:#ECE7DB;--cr:#E36A5C;--cp:#8EB1E8;--s-avail:#6CC79F;--s-dev:#8EB1E8;--s-soon:#D9B640;--s-research:#C9A0DE;--s-maint:#E89A66}}
 html[data-vt=dark]{--cd:#ECE7DB;--cr:#E36A5C;--cp:#8EB1E8;--s-avail:#6CC79F;--s-dev:#8EB1E8;--s-soon:#D9B640;--s-research:#C9A0DE;--s-maint:#E89A66}
-html[data-vt=light]{--cd:#14213D;--cr:#B23A2E;--cp:#2F5A9C;--s-avail:#1F6B4E;--s-dev:#2F5A9C;--s-soon:#86680F;--s-research:#74468A;--s-maint:#B5602A}
+html[data-vt=light]{--cd:#14213D;--cr:#B23A2E;--cp:#2F5A9C;--s-avail:#1F6B4E;--s-dev:#2F5A9C;--s-soon:#765A0B;--s-research:#74468A;--s-maint:#B5602A}
 .eyebrow{margin:0 0 12px;font-family:var(--fd);font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
 .home .hero h1{font-size:clamp(40px,6vw,74px);line-height:.98;max-width:14ch}
 .home .hero .lede{max-width:36ch}
@@ -349,6 +354,7 @@ dialog.pv::backdrop{background:rgba(10,15,30,.55)}
 nav a .vt{display:inline}
 @media(max-width:640px){nav a .vt{display:none}nav a{padding:10px 12px 8px;font-size:17px}.dl{padding:0 18px}.dtop{padding:22px 18px 8px}.dgo{padding:14px 18px 20px}.pvb{padding:24px 18px 20px}.evwide{font-size:20px;flex-wrap:wrap}}
 .gbtn{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}.gbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}.pgr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pgc{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.pgc small{font-size:11px;color:var(--pen)}
+.lrg{display:flex;gap:2px;margin:10px 0 2px;max-width:420px}.lrg i{flex:1;font-style:normal;font-size:10px;font-weight:600;text-align:center;padding:3px 0;border-radius:3px;color:var(--pen)}.lrg i.in{background:var(--line);color:var(--ink)}.lrg i.now{outline:2px solid var(--ink);outline-offset:-2px;font-weight:800;color:var(--ink)}
 .pgr .pvtile.gbtn{min-width:78px;padding:6px 8px;border:1px solid var(--line,#d8d2c4);border-radius:8px;background:var(--card,#fff);color:var(--ink);font:inherit;cursor:pointer}.pvtile b{font-size:13px}.pvtile span{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}.pvtile.pvu{border-color:var(--s-avail);box-shadow:inset 0 -3px 0 var(--s-avail)}.pvtile.pvd{box-shadow:inset 0 -3px 0 var(--pen)}.pvtile.pvn span{color:var(--pen)}.linkbtn{background:none;border:0;padding:0;color:var(--red);font:inherit;text-decoration:underline;cursor:pointer}
 .tline{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.tl{display:flex;gap:10px;align-items:center}.tl small{display:block;color:var(--pen)}
 .prev .gp,.pgc.prev .gp{opacity:.5;box-shadow:0 0 0 2px var(--ink) inset;outline:2px dashed var(--pen);outline-offset:1px}.vchip{display:inline-flex;align-items:center;justify-content:center;min-width:3.2em;height:2.2em;padding:0 6px;border-radius:7px;border:2px solid var(--line,#C9CCD3);font-weight:800;font-size:14px;background:var(--card)}.vchip.up{border-color:#1F6B4E;color:#1F6B4E}.vchip.dn{border-color:#B5602A;color:#B5602A}
@@ -853,28 +859,38 @@ h2.h3l{font-size:19px;line-height:1.12;letter-spacing:-.01em;font-weight:700}.tr
 {
 const app=document.getElementById('app');
 const LS2={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let D=null,MAP=null,IDX=null;const FIN={};
+let D=null,MAP=null,IDX=null;
+/* Player-level data comes from the Worker API one view at a time (Dec. 23, 2026: the full player files are no longer public).
+   api(path,params) caches answers for this visit; player tags in answers go to TAGP, player records to D.tags. */
+const TAGP={},APIC=new Map();
+function api(path,params={}){
+  const q=new URLSearchParams(Object.entries(params).filter(([,v])=>v!==undefined&&v!==null).map(([k,v])=>[k,String(v)])).toString(),u='/api/'+path+(q?'?'+q:'');
+  if(APIC.has(u))return APIC.get(u);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
+  const p=fetch(u,{signal:controller.signal,headers:{'x-vetted':'1'}}).then(async res=>{if(res.status===429&&!api.told){const j=await res.clone().json().catch(()=>({}));if(j.reason==='daily_limit'){api.told=1;const n=document.createElement('p');n.className='notice';n.setAttribute('role','status');n.textContent='You have reached today\'s limit for player data on Vetted. It resets at midnight UTC.';document.body.prepend(n)}}if(!res.ok)throw Error('Data unavailable: '+u);return res.json()}).then(j=>{if(!j||j.ok!==true)throw Error('Unexpected data: '+u);if(j.tags)Object.assign(TAGP,j.tags);if(j.p&&!Array.isArray(j.p)&&D)Object.assign(D.tags,j.p);return j}).finally(()=>clearTimeout(timer));
+  APIC.set(u,p);p.catch(()=>APIC.delete(u));if(APIC.size>400)APIC.delete(APIC.keys().next().value);return p}
+/* every page of a list (each answer holds at most 200 rows) */
+async function apiAll(path,params){let off=0,out=[],j;do{j=await api(path,{...params,off,n:200});out=out.concat(j.p);off+=200}while(off<j.total);return {...j,p:out}}
 // Deduplicate in-flight public JSON reads. Existing dataset variables retain successful values.
 const pendingJSON=new Map();
 function validJSON(path,j){
   if(!j||typeof j!=='object')return false;
-  if(path==='data.json')return !!(j.meta&&j.stats&&j.tags&&Array.isArray(j.progs)&&Array.isArray(j.coaches));
-  if(path==='search.json')return Array.isArray(j.p)&&Array.isArray(j.s)&&Array.isArray(j.g);
-  if(path.startsWith('f/')||path==='stay3.json')return Array.isArray(j);
+  if(path==='data.json')return !!(j.meta&&j.stats&&Array.isArray(j.progs)&&Array.isArray(j.coaches));
+  if(path==='idx.json')return Array.isArray(j.s)&&Array.isArray(j.g)&&Array.isArray(j.cn);
+  if(path==='stay3.json')return Array.isArray(j);
   if(path==='roster27.json')return !!j.teams&&typeof j.teams==='object';
-  if(path==='tags.json')return !!(j.p&&j.defs);
+  if(path==='tags.json')return !!j.defs;
   if(path==='season.json'||path==='coachlvl.json')return !!j.c;
   if(path==='portalwin.json')return !!j.team&&Array.isArray(j.bins)&&Array.isArray(j.years);
   if(path==='hires.json')return typeof j.asof==='string'&&Array.isArray(j.hires)&&Array.isArray(j.open)&&j.hires.every(h=>typeof h.school==='string'&&typeof h.coach==='string'&&typeof h.date==='string'&&typeof h.move==='string'&&typeof h.source==='string');
   if(path==='rising.json')return Array.isArray(j.bt)&&Array.isArray(j.rows)&&!!j.past;
   if(path==='coverage.json')return Array.isArray(j.classes)&&Array.isArray(j.drafts);
-  if(path==='lb.json'||path==='juco.json'||path==='tr.json'||path==='talent26.json')return Array.isArray(j.rows);
+  if(path==='talent26.json')return Array.isArray(j.rows);
   if(path==='an2.json')return !!(j.heat&&j.cheat&&j.adapt&&j.nat);
   if(path==='pred.json')return !!(j.dy&&j.ty);
   if(path==='playoff.json')return !!(j.field&&j.by_year&&j.champ_list);
   if(path==='studies.json')return Array.isArray(j.best)&&Array.isArray(j.worst);
   if(path==='xferdraft.json')return !!j.all;
-  if(path==='dp4.json')return !!j.rows;
   if(path==='nfl.json')return Array.isArray(j.sch);
   if(path==='map.json')return Object.keys(j).length>0;
   return true;
@@ -924,14 +940,18 @@ function displayCareer(t){
 }
 function cardPath(t){const c=displayCareer(t);if(c.verified)return esc(c.origin)+c.moves.map(([y,n])=>' → '+esc(n)+(y?' '+yy(y):'')).join('');if(c.uncertain)return 'Recorded schools (order uncertain): '+[...new Set([t.sg,...c.moves.map(m=>m[1]).filter(Boolean)])].map(esc).join(' · ')+' · drafted from '+esc(t.dt);return pathTxt(t.sg,t.mv,t.n,t.y)}
 function tag(t){
+  if(t&&t.__pid!=null)return `<article class="tag" data-pid="${t.__pid}" aria-busy="true"><p class="small" role="status">Loading player card…</p></article>`;
   const [l,f]=split(t.n);const cls=t.o&&t.o<=32?'gold':'';
   const dr=t.dy?`<div><span class="k">Drafted</span><span class="v">${t.dy} · ${esc(t.dt)}</span></div><div><span class="k">Pick</span><span class="v">#${t.o}</span></div>`:`<div><span class="k">Draft</span><span class="v">${t.ic===undefined?(t.y>=2024?'Too early':t.y>2020?'Not yet':'Undrafted'):t.ic?(t.y>=2025?'Too early':'Still in college'):t.y>=2025?'Too early':'Undrafted'}</span></div>`;
   return `<article class="tag ${cls}"><div class="m"><div class="nm">${esc(l.toUpperCase())}<span>, ${esc(f)}</span></div>
   <div class="sub">${esc(t.h)} · ${cardPath(t)}${t.jc?' · JUCO/prep':''}</div>${tagStrip(t.n,t.y,null,t.sg)}
   <div class="cells"><div><span class="k">Stars</span><span class="v" style="color:var(--gold)">${stars(t.s)}</span></div><div><span class="k">Rating</span><span class="v">${t.rt?t.rt.toFixed(4):'—'}</span></div>${dr}<div><span class="k">Points</span><span class="v">${t.pts}</span></div><div><span class="k">Expected</span><span class="v">${t.e==null?'—':t.e.toFixed(1)}</span></div></div></div>
   <div class="cor"><span class="p">${esc(t.g)}</span><span class="yr">${t.y}</span>${t.y>2020&&t.ic!==0&&!t.dy?'<span class="ip" title="Graded once his draft window has passed">career in progress</span>':`<span class="pm ${t.pae>=0?'pos':'neg'}">${f1(t.pae)}</span>${t.pae!=null?`<span style="margin-top:4px">${gpP(t.pae,!!t.o).replace('margin-right:6px','')}</span><span class="dlab">draft vs. expected</span>`:''}`}</div></article>`}
-const T=i=>D.tags[i];
-function findTag(name){for(const k in D.tags){if(D.tags[k].n===name)return D.tags[k]}}
+const PLWANT=new Set();let plTimer=null;
+const T=i=>D.tags[i]||(PLWANT.add(+i),plTimer||(plTimer=setTimeout(loadWanted,0)),{__pid:+i});
+function loadWanted(){plTimer=null;const ids=[...PLWANT].filter(i=>!D.tags[i]);PLWANT.clear();
+  for(let k=0;k<ids.length;k+=60){const chunk=ids.slice(k,k+60);api('players',{ids:chunk.join(',')}).then(()=>fillPending(chunk),()=>fillPending(chunk,true))}}
+function fillPending(ids,failed){ids.forEach(i=>document.querySelectorAll(`[data-pid="${i}"]`).forEach(el=>{const t=D.tags[i];if(t)el.outerHTML=tag(t);else if(failed){el.removeAttribute('aria-busy');el.innerHTML='<p class="small" role="status">This player card could not load. Reload the page to try again.</p>'}}))}
 function yrHTML(id,mn,mx,[lo,hi],presets,label){label=label||'Signing years';return `<div class="yrng" id="${id}"><div class="yrh"><b>${label}</b><span class="yrv">${lo}–${hi}</span></div><div class="yrs"><div class="yrt"><i></i></div><input type="range" min="${mn}" max="${mx}" step="1" value="${lo}" class="ya" aria-label="${label}: from"><input type="range" min="${mn}" max="${mx}" step="1" value="${hi}" class="yb" aria-label="${label}: to"></div><div class="yrp">${presets.map(([a,b,l])=>`<button type="button" data-y="${a}-${b}">${l}</button>`).join('')}</div></div>`}
 function wireYr(id,cb){const el=document.getElementById(id);if(!el)return;const a=el.querySelector('.ya'),b=el.querySelector('.yb'),v=el.querySelector('.yrv'),t=el.querySelector('.yrt i');const mn=+a.min,mx=+a.max;let tm=null;
   const paint=()=>{let x=+a.value,y=+b.value;if(x>y)[x,y]=[y,x];v.textContent=x===y?String(x):x+'–'+y;t.style.left=(x-mn)/(mx-mn)*100+'%';t.style.width=Math.max(.5,(y-x)/(mx-mn)*100)+'%';el.querySelectorAll('[data-y]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.y===x+'-'+y));return [x,y]};
@@ -973,6 +993,7 @@ function megaInit(){const nav=document.querySelector('header nav');if(!nav||nav.
   nav.querySelectorAll('.menutoggle').forEach(b=>b.addEventListener('click',()=>{const m=b.closest('.mm'),open=b.getAttribute('aria-expanded')!=='true';closeMenus();if(open){m.classList.add('menuopen');b.setAttribute('aria-expanded','true')}}));
   nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenus()});document.addEventListener('click',e=>{if(!e.target.closest('header nav .mm'))closeMenus()});
   nav.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=nav.querySelector('.mm.menuopen .menutoggle');closeMenus();if(b){b.focus();e.preventDefault()}}});window.addEventListener('hashchange',closeMenus);
+addEventListener('hashchange',()=>{if(/^#methods\//.test(location.hash))return;setTimeout(()=>{const h=app.querySelector('h1');if(h&&!h.contains(document.activeElement)){h.tabIndex=-1;h.focus({preventScroll:true})}},0)});
   if(!document.querySelector('.bbar')){const b=document.createElement('nav');b.className='bbar';b.setAttribute('aria-label','Quick links');b.innerHTML=[['home','home','Home'],['programs','prog','Programs'],['coaches','coach','Coaches'],['players','player','Players'],['everything','more','More']].map(([h,i,l])=>`<a href="#${h}">${ico(i,20)}<span>${l}</span></a>`).join('');document.body.appendChild(b)}}
 
 function subnav(r,detail=false){const g=GOF[r],el=document.getElementById('subbar');if(!g){el.hidden=true;el.innerHTML='';return}el.hidden=false;el.innerHTML=`<span class="sbl">${tile(g,SECC[g][1],18)}<b>${GNAME[g]}</b></span><div class="pills" role="navigation" aria-label="${GNAME[g]} pages">${GROUPS[g].map(([k,l])=>`<a href="#${k==='rankings'?'rankings/programs':k}"${k===r&&!detail?' aria-current="page"':''}>${ico(RIC[k]||'info',15)}${l}</a>`).join('')}</div>`;
@@ -981,7 +1002,12 @@ function subnav(r,detail=false){const g=GOF[r],el=document.getElementById('subba
 function rowsList(el,items,fmtVal,base,open,total){if(total)items.forEach(it=>{if(it.badge===undefined&&it.rk)it.badge=rankG(it.rk,total)});
   const vs=items.map(r=>r.v);const lo=Math.min(base,...vs),hi=Math.max(base,...vs),sp=(hi-lo)||1,z=(base-lo)/sp*100;
   el.innerHTML=items.length?items.map((it,n)=>{const x=(it.v-lo)/sp*100;return `<details class="row ${it.cls||''}" data-k="${esc(it.key)}"><summary><span class="rk">${it.rk}</span><span class="pn">${it.badge||''}${esc(it.key)}${it.sub?`<small>${it.sub}</small>`:''}</span><span class="bar" style="--z:${z}%" aria-hidden="true"><i class="${it.v>=base?'up':'dn'}" style="left:${Math.min(x,z)}%;width:${Math.max(Math.abs(x-z),.4)}%;animation-delay:${Math.min(n,25)*25}ms"></i></span><span class="val">${fmtVal(it.v)}</span></summary><div class="slot"></div></details>`}).join(''):'<p class="empty">Nothing matches that search. Try a shorter name.</p>';
-  el.querySelectorAll('details.row').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('.slot').innerHTML)d.querySelector('.slot').innerHTML=open(d.dataset.k)}))}
+  el.querySelectorAll('details.row').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('.slot').innerHTML)fillSlot(d.querySelector('.slot'),()=>open(d.dataset.k))}))}
+function fillSlot(sl,make){const v=make();if(!v||typeof v.then!=='function'){sl.innerHTML=v;return}
+  sl.innerHTML='<p class="small" role="status">Loading…</p>';v.then(h=>{if(sl.isConnected)sl.innerHTML=h},()=>{if(sl.isConnected)retryBox(sl,'This list could not load.',()=>fillSlot(sl,make))})}
+/* a list page from the API (at most 200 rows per request) */
+// pages of 50 at fixed offsets, so "Show more" reuses the pages already fetched (the daily allowance charges by rows)
+async function apiRows(path,params,n){let out=[],j;for(let off=0;off<n;off+=50){j=await api(path,{...params,off,n:50});out=out.concat(j.p);if(off+50>=j.total)break}return {...j,p:out.slice(0,n)}}
 function openRow(key){let d=[...app.querySelectorAll('details.row')].find(x=>x.dataset.k===key);if(!d&&!rkAll&&location.hash.startsWith('#rankings')){rkAll=true;if(rkMode==='programs')drawProgs();else if(rkMode==='coaches'&&coView==='dev')drawCoaches();d=[...app.querySelectorAll('details.row')].find(x=>x.dataset.k===key)}if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'}),60)}}
 let countObserver=null;
 function countUp(root){if(countObserver){countObserver.disconnect();countObserver=null}
@@ -1032,7 +1058,7 @@ function startTour(){if(RM)return;const top=Object.entries(D.states).filter(([s,
 function stopTour(){if(tour){clearInterval(tour);tour=null}}
 
 /* ---------- RANKINGS ---------- */
-let rY=[2002,2023],cY=[2002,2023],lY=[2002,2020],fY=[2002,2023],pY=[2002,2026],nfY=[2003,2026],LBY=null;
+let rY=[2002,2023],cY=[2002,2023],lY=[2002,2020],fY=[2002,2023],pY=[2002,2026],nfY=[2003,2026];
 let rkMode='programs',wrEra='all',coView='dev',wrQ='',wrSort='pp',coQ='',coAct=false,coConf='',coSort='all',lbP='WR',lbS='',lbSort='tot';
 function rankings(){
   app.innerHTML=`<div class="page"><section><h1>Rankings</h1><p class="lede">Who develops talent beyond what recruiting rankings predicted. Tap any row for the full report card.</p>
@@ -1091,9 +1117,14 @@ function prevNote(o,kind){const v=o.prev;if(!v)return '';
   if(v[0]&&v[0]!==a)ch.push(`overall ${gp(v[0])}`);if(v[1]&&v[1]!==d)ch.push(`development ${gp(v[1])}`);
   return ch.length?`<p class="small prevg">${PREVTXT()}: ${ch.join(', ')}. <a href="#methods/history">What changed</a></p>`:''}
 /* UX round 2 (Dec. 23): the official national grade first, in the same card style as program pages */
+/* Likely range (Dec. 23): letters his grade would likely land on with ordinary luck either way (bootstrap, prep3 c.ci) */
+const MVER='1.7';   // methodology version shown on the site; Version history lists each one
+const LSC=['F','D-','D','D+','C-','C','C+','B-','B','B+','A-','A','A+','S'];
+function rangeHTML(c){const ci=c.ci,G=c.g&&c.g.all;if(!ci||!G)return '';const a=LSC.indexOf(ci[0]),b=LSC.indexOf(ci[1]);if(a<0||b<0)return '';
+  return `<div class="lrg" role="img" aria-label="Likely range ${ci[0]} to ${ci[1]}">${LSC.map((l,i)=>`<i class="${i>=a&&i<=b?'in':''}${l===G[0]?' now':''}">${l}</i>`).join('')}</div><p class="small" style="margin:2px 0 0"><b>Likely range: ${ci[0]===ci[1]?ci[0]:ci[0]+' to '+ci[1]}.</b> Grades rest on a limited number of players and seasons. With ordinary luck either way, his grade would likely land in the shaded range. <a href="#methods/grade" data-mto="grade">More</a></p>`}
 function coachHero(c){const G=c.g&&c.g.all;if(!G||isProv(c))return isProv(c)?`<div class="hcard pcard"><p class="small" style="margin:0">Provisional report card: ${c.a[0]} graded players, fewer than the 40 an official grade needs, so ${G?`his ${gp(G[0])} is provisional and`:'he'} isn't ranked with official grades.</p></div>`:'';
   const r=rankIn('all',c),lr=lvlRank(c,'c');
-  return `<div class="hcard pcard"><div class="pch">${gp(G[0],1)}<div><div class="pcr">#${r[0]}${r[2]?' <small>(tied)</small>':''} <span>of ${r[1]} graded head coaches</span></div><div class="small">${!(c.g&&c.g.dev)?'<span class="pill" title="No development grade yet: fewer than 4 seasons of graded players">Record-based</span> ':''}Official national grade · ahead of ${Math.round(100*(r[1]-r[0])/r[1])}% of graded head coaches${lr?` · #${lr[0]}${lr[2]?' (tied)':''} of ${lr[1]} in the ${c.peer[0]==='P4'?'Power 4':'Group of Five'}`:''}</div></div></div>
+  return `<div class="hcard pcard"><div class="pch">${gp(G[0],1)}<div><div class="pcr">#${r[0]}${r[2]?' <small>(tied)</small>':''} <span>of ${r[1]} graded head coaches</span></div><div class="small">${!(c.g&&c.g.dev)?'<span class="pill" title="No development grade yet: fewer than 4 seasons of graded players">Record-based</span> ':''}Official national grade · ahead of ${Math.round(100*(r[1]-r[0])/r[1])}% of graded head coaches${lr?` · #${lr[0]}${lr[2]?' (tied)':''} of ${lr[1]} in the ${c.peer[0]==='P4'?'Power 4':'Group of Five'}`:''}</div></div></div>${rangeHTML(c)}
   <p class="small" style="margin:8px 0 0">${!(c.g&&c.g.dev)?'<b>Record-based:</b> his players haven\'t been graded for development yet (fewer than 4 seasons), so this letter comes from winning, recruiting and transfers only. It will change once development counts.':'Led by player development (45%): draft results his players reached versus their recruiting rankings, compared with players at the same level. Also winning, recruiting and transfers. Development shows what happened under him, which includes his staff and program, not only the head coach.'} <a href="#methods">How grades work</a></p>${(()=>{const py=c.py||[],t=py.reduce((x,r)=>x+(r?r[0]:0),0),n=py.slice(17).reduce((x,r)=>x+(r?r[0]:0),0);return t&&n/t>.5?`<p class="small" style="margin:6px 0 0"><span class="pill">Still settling</span> ${Math.round(100*n/t)}% of his graded players come from 2019–2023 classes, whose draft results are still coming in. Expect this grade to move.</p>`:''})()}</div>`}
 function progSheet(p){return lvlBox(p,'p')+progSheet0(p)}
 function progSheet0(p){
@@ -1342,22 +1373,20 @@ function gapHTML(a,b){if(!(a.g&&a.g.all&&b.g&&b.g.all&&a.raw!=null&&b.raw!=null)
   const gap=(hi.g.all[1]-lo.g.all[1]).toFixed(1);
   return `<div class="plain" style="margin-top:12px"><b>Where the gap comes from.</b> ${esc(hi.name)} is ${gap} ahead on the Saban scale${up.length?`. He leads on ${J(up.map(L))}`:''}.${dn.length?` ${esc(lo.name)} leads on ${J(dn.map(L))}.`:''} In brackets: each coach's score out of 100 (leader first), then how many Saban-scale points it's worth. Titles and awards are a bonus of up to 6 points; everything else comes from what he got out of his players.</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-why]');if(!b)return;e.preventDefault();e.stopPropagation();const [k,n]=b.dataset.why.split('|');const c=D.coaches.find(x=>x.name===n)||(k.startsWith('pos:')?(D.pcoaches||[]).find(x=>x.name===n):null);if(c){popup(whyHTML(k,c)+(k.startsWith('pos:')?'<div id="whypl" style="margin-top:12px"><p class="small">Loading his players…</p></div>':''),'Why this grade');if(k.startsWith('pos:'))posPlayers(c,k.slice(4))}},true);
-/* JC Dec. 16: show the players behind a coach's position grade (one small file per coach: cp/<name>.json) */
-const CPC={};const cpSlug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* JC Dec. 16: show the players behind a coach's position grade (/api/cp: one coach, one position) */
 function posPlayers(c,g){const box=()=>document.getElementById('whypl');
   const draw=d=>{const el=box();if(!el)return;const L=(d&&d[g])||[];if(!L.length){el.innerHTML='<p class="small">No player list for this position.</p>';return}
     const rd=x=>x[4]?`${x[4]} · ${x[5]?'Rd '+x[5]:''}${x[6]?' #'+x[6]:''}`:'Undrafted';
     el.innerHTML=`<h3 style="margin:0 0 6px;font-size:16px">His ${esc(PLUR[g]||g)} (${L.length})</h3><p class="small" style="margin:0 0 6px">Best to worst against what his recruiting ranking predicted. A share under 100% means the credit is split by playing time with another school or another head coach.</p><div class="scroll"><table class="tbl"><thead><tr><th class="l">Player</th><th>Class</th><th>Stars</th><th class="l">School</th><th class="l">Draft</th><th>Points</th><th>Expected</th><th>+/−</th></tr></thead><tbody>${L.map(x=>`<tr><td class="l"><a href="#pl/${enc(x[0]+'|'+x[1]+'|'+g)}">${esc(x[0])}</a>${x[9]<1?` <span class="small">${Math.round(x[9]*100)}% share</span>`:''}</td><td>${x[1]}</td><td>${x[2]?x[2]+'★':'—'}</td><td class="l">${esc(x[3])}</td><td class="l">${rd(x)}</td><td>${Math.round(x[7])}</td><td>${Math.round(x[8])}</td><td class="${x[7]-x[8]>=0?'pos':'neg'}">${f0(x[7]-x[8])}</td></tr>`).join('')}</tbody></table></div>`};
-  const k=cpSlug(c.name);if(CPC[k])return draw(CPC[k]);
-  fetch('cp/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CPC[k]=d;draw(d)}).catch(()=>{const el=box();if(el)el.innerHTML='<p class="small">The player list could not load.</p>'})}
+  api('cp',{c:c.name,g}).then(j=>{if(!j.p)throw 0;draw({[g]:j.p})}).catch(()=>{const el=box();if(el)el.innerHTML='<p class="small">The player list could not load.</p>'})}
 
 const ordn=n=>{n=Math.round(n);const v=n%100;return n+((v>=11&&v<=13)?'th':['th','st','nd','rd'][n%10]||'th')};
 function classTable(c){return `<div class="scroll"><table><tr><th>Signed</th><th class="l">School</th><th>Signees</th><th>Recruiting grade</th><th>Drafted</th><th>Transferred out</th><th>Development grade</th></tr>${c.cls.map(k=>`<tr><td><button class="lk" data-cls="${k[0]}|${esc(k[1])}" aria-expanded="false">${k[0]} ▾</button></td><td class="l">${esc(k[1])}</td><td>${k[2]}</td><td>${gp(k[7])}<span class="small">${ordn(k[3])} pct.</span></td><td>${k[4]}</td><td>${k[5]}</td><td>${k[8]?gp(k[8]):'<span class="small">too early</span>'}</td></tr>`).join('')}</table></div><p class="small" style="margin-top:8px"><b>Tap a year to see every player in that class.</b> Recruiting grade: how the class ranked against every FBS class that year. Development grade: how its players did against draft expectations, wherever they finished (classes through 2023). "Transferred out" counts moves since 2021.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-cls]');if(!b)return;const tr=b.closest('tr');if(!tr)return;const nx=tr.nextElementSibling;
   if(nx&&nx.classList.contains('clsx')){nx.remove();b.setAttribute('aria-expanded','false');return}
   const [y,sch]=b.dataset.cls.split('|');b.setAttribute('aria-expanded','true');const row=document.createElement('tr');row.className='clsx';row.innerHTML=`<td colspan="7"><p class="empty">Loading…</p></td>`;tr.after(row);
-  loadIdx().then(X=>{if(!row.isConnected)return;const si=X.s.indexOf(sch);const L=X.p.filter(p=>p[1]===+y&&p[3]===si).sort((a,b)=>(a[9]||99)-(b[9]||99)||b[6]-a[6]);
-    row.innerHTML=`<td colspan="7" style="text-align:left;background:var(--cell)"><b>${esc(sch)} ${y} class: ${L.length} signees</b>, drafted players first<div class="scroll" style="margin-top:8px"><table><tr><th class="l">Player</th><th>Pos</th><th>Stars</th><th class="l">Finished at</th><th>Draft</th></tr>${L.map(p=>`<tr><td class="l"><b>${esc(p[0])}</b>${p[8]?' <span class="pill r">transferred</span>':''}</td><td>${X.g[p[2]]||''}</td><td>${p[6]?'★'.repeat(p[6]):'—'}</td><td class="l">${p[4]!==p[3]?esc(X.s[p[4]]):'<span class="small">same school</span>'}</td><td>${p[9]?`<b>Round ${p[9]}</b> <span class="small">#${p[5]}</span>`:(+y>=2023?'<span class="small">not yet</span>':'<span class="small">undrafted</span>')}</td></tr>`).join('')}</table></div></td>`}).catch(()=>{if(row.isConnected){row.innerHTML='<td colspan="7"><p class="empty">Class list could not load. Tap the year to close and reopen it.</p></td>'}})});
+  Promise.all([loadIdx(),api('class',{s:sch,y})]).then(([X,J])=>{if(!row.isConnected)return;const L=J.p.slice().sort((a,b)=>(a[9]||99)-(b[9]||99)||b[6]-a[6]);
+    row.innerHTML=`<td colspan="7" style="text-align:left;background:var(--cell)"><b>${esc(sch)} ${y} class: ${L.length} signees</b>, drafted players first · <a href="#class/${enc(sch)}/${y}">Class report card →</a><div class="scroll" style="margin-top:8px"><table><tr><th class="l">Player</th><th>Pos</th><th>Stars</th><th class="l">Finished at</th><th>Draft</th></tr>${L.map(p=>`<tr><td class="l"><b>${esc(p[0])}</b>${p[8]?' <span class="pill r">transferred</span>':''}</td><td>${X.g[p[2]]||''}</td><td>${p[6]?'★'.repeat(p[6]):'—'}</td><td class="l">${p[4]!==p[3]?esc(X.s[p[4]]):'<span class="small">same school</span>'}</td><td>${p[9]?`<b>Round ${p[9]}</b> <span class="small">#${p[5]}</span>`:(+y>=2023?'<span class="small">not yet</span>':'<span class="small">undrafted</span>')}</td></tr>`).join('')}</table></div></td>`}).catch(()=>{if(row.isConnected){row.innerHTML='<td colspan="7"><p class="empty">Class list could not load. Tap the year to close and reopen it.</p></td>'}})});
 document.addEventListener('click',e=>{if(e.target.closest('#subbar a[href="#recmap"]'))hmMode='over'});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-hmap]');if(!a)return;const [m,n]=a.dataset.hmap.split('|');hmMode=m;if(m==='prog')hmP=n;else hmC=n});
 function archetype(c){const g=c.g||{},p=k=>g[k]?g[k][1]:null,dev=p('dev'),rec=p('rec'),lift=p('lift'),win=p('win'),ret=p('ret'),port=p('port');
@@ -1461,10 +1490,12 @@ function rkPosition(){
   document.getElementById('rn').innerHTML=notes(`<p>To be ranked, a program needs 5+ matching players when position and stars are both chosen (3+ for a position's 5-stars, 4+ for its 4-stars), 8+ when only one is chosen (10+ for all 5-stars) and 50+ otherwise, whatever the years, plus at least 10 draft points of expected value (about two late-round picks), so a group nobody expected to produce can't top the list. Classes after 2020 still have players in college, so recent ranges are marked too early to judge. Total above expected rewards volume; actual ÷ expected rewards efficiency but swings more for small groups and low expectations (unranked and 2-star players). These lists are a historical record: a program's results at one position move a lot from one period to the next, so treat a high rank as what happened, not a guarantee.</p>`);
   document.getElementById('lp').onchange=e=>{lbP=e.target.value;drawLB()};document.getElementById('ls').onchange=e=>{lbS=e.target.value;drawLB()};
   app.querySelectorAll('#rz [data-s]').forEach(b=>b.onclick=()=>{lbSort=b.dataset.s;app.querySelectorAll('#rz [data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLB()});drawLB()}
+let lbSerial=0;
 function drawLB(){
-  if(!LBY){const alive=viewGuard('lt');readJSON('lb.json').then(j=>{LBY=j;if(alive())drawLB()}).catch(()=>{if(alive())retryBox(document.getElementById('list'),'Leaderboards could not load.',drawLB)});return}
-  if(!document.getElementById('lt'))return;const GI=['QB','RB','WR','TE','OL','DL','EDGE','LB','DB'],gi=lbP?GI.indexOf(lbP):-1,y0=lY[0]-2002,y1=lY[1]-2002;
-  const g={};for(const r of LBY.rows){if((gi>=0&&r[1]!==gi)||(lbS!==''&&r[2]!==+lbS)||r[3]<y0||r[3]>y1)continue;const k=LBY.p[r[0]];const a=g[k]||(g[k]=[0,0,0,0,0]);for(let i=0;i<5;i++)a[i]+=r[4+i]}
+  if(!document.getElementById('lt'))return;const alive=viewGuard('lt'),serial=++lbSerial;
+  api('lb',{pos:lbP,star:lbS,y0:lY[0],y1:lY[1]}).then(j=>{if(alive()&&serial===lbSerial)drawLB2(j.g)}).catch(()=>{if(alive()&&serial===lbSerial)retryBox(document.getElementById('list'),'Leaderboards could not load.',drawLB)})}
+function drawLB2(g){
+  if(!document.getElementById('lt'))return;
   // v1.47 B2: fixed minimums (they used to shrink with the year range) plus a minimum expected value
   const min=lbP&&lbS==='5'?3:lbP&&lbS==='4'?4:lbP&&lbS!==''?5:lbS==='5'?10:(lbP||lbS!=='')?8:50,EXPV=10;const val=a=>lbSort==='tot'?a[3]-a[4]:a[3]/a[4];
   const items=Object.entries(g).filter(([k,a])=>a[0]>=min&&a[4]>=EXPV).map(([k,a])=>({key:k,v:val(a),a,sub:`${a[0]} players · ${a[1]} drafted${a[0]<5?' <span class="pill">small sample</span>':''}`})).sort((x,y)=>y.v-x.v).map((r,i)=>({...r,rk:i+1}));
@@ -1498,7 +1529,7 @@ function find(){
   <div id="fo"><p class="empty">Loading players…</p></div></section>
   ${notes(`<p>High school signees only, at FBS programs unless you include FCS and lower. Each player counts for the last school he played for. Programs and coaches need 5+ graded players that match your filters for a letter and rank; 5–9 are marked limited sample, and fewer than 5 small sample with no letter, because one draft pick can swing them a lot. "Unranked" means signees listed in the recruiting rankings without a star rating; walk-ons who were never listed aren't in the recruiting data. A program isn't graded when its players together were expected to produce less than one late-round pick's worth of draft value: when almost nothing was expected, "beating expectations" means nothing. Classes 2024–2026 are listed with their transfers, but not graded yet. Want the national picture? See <a href="#rankings">Rankings → By position</a>.</p>`)}</div>`;
   const upd=()=>{fAll=false;fP=document.getElementById('fp').value;fS=document.getElementById('fs').value;fSt=document.getElementById('fst').value;loadFin()};
-  ['fp','fs','fst'].forEach(id=>document.getElementById(id).onchange=upd);document.getElementById('ffcs').onchange=e=>{fFCS=e.target.checked;fAll=false;if(FIN[fP])drawFinder()};app.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{fRk=b.dataset.fr;fAll=false;app.querySelectorAll('[data-fr]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(FIN[fP])drawFinder()});wireYr('fy',r=>{fY=r;fAll=false;if(FIN[fP])drawFinder()});loadFin()}
+  ['fp','fs','fst'].forEach(id=>document.getElementById(id).onchange=upd);document.getElementById('ffcs').onchange=e=>{fFCS=e.target.checked;fAll=false;loadFin()};app.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{fRk=b.dataset.fr;fAll=false;app.querySelectorAll('[data-fr]').forEach(x=>x.setAttribute('aria-pressed',x===b));loadFin()});wireYr('fy',r=>{fY=r;fAll=false;loadFin()});loadFin()}
 
 function typeSeg(){return `<div class="bigseg" role="group" aria-label="Player type" style="margin:0 0 18px"><button data-ty="hs" aria-pressed="${fType==='hs'}">I'm a high school recruit</button><button data-ty="juco" aria-pressed="${fType==='juco'}">I'm a JUCO player</button><button data-ty="tr" aria-pressed="${fType==='tr'}">I'm a transfer</button></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(!b)return;fType=b.dataset.ty;find();subnav('find')});
@@ -1518,41 +1549,37 @@ function jucoView(){const J=D.juco;
   app.querySelectorAll('[data-jm]').forEach(b=>b.onclick=()=>{jMode=b.dataset.jm;app.querySelectorAll('[data-jm]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawJ()});
   wireYr('jy',r=>{jY=r;drawJ()});
   const jq=document.getElementById('jq');jq.oninput=()=>{const t=jq.value.trim().toLowerCase();app.querySelectorAll('#jl details.row').forEach(d=>d.hidden=!!t&&!(d.dataset.k+' '+(d.querySelector('small')?.textContent||'')).toLowerCase().includes(t))};
-  const alive=viewGuard('jl');(JUC?Promise.resolve():readJSON('juco.json').then(j=>{JUC=j})).then(()=>{if(alive())drawJ()}).catch(()=>{if(alive())retryBox(document.getElementById('jl'),'JUCO data did not load.',()=>renderWithCrumb(jucoView))})}
+  drawJ()}
 function coachWhere(k){const now=JUC.cnow[k],st=JUC.cst[k]||[];if(now)return `Now: <b>${esc(now)}</b>${st.length>1?' · also '+st.filter(x=>x[0]!==now).map(x=>esc(x[0])).join(', '):''}`;
   if(!st.length)return 'Not a head coach in 2026';const l=st[st.length-1];return `Last head coach job: <b>${esc(l[0])}</b> (${l[1]}–${l[2]})${st.length>1?' · also '+st.slice(0,-1).map(x=>esc(x[0])).join(', '):''}`}
-function drawJ(){const el=document.getElementById('jl');if(!el||!JUC)return;const [lo,hi]=jY,span=hi-lo+1,sc=Math.min(1,span/22);
-  const jok=r=>!jS||r[11]===+jS,rows=JUC.rows.filter(r=>r[0]>=lo&&r[0]<=hi&&(!jP||r[3]===jP)&&jok(r)&&r[10]!==0);
-  const by=jMode==='coaches'?1:0,keyOf=r=>by?JUC.C[r[2]]:JUC.S[r[1]];
-  const g=new Map();rows.forEach(r=>{if(!by&&!r[9])return;const k=keyOf(r);if(!k)return;let a=g.get(k);if(!a){a=[0,0,0,0,0,[]];g.set(k,a)}a[0]++;a[1]+=r[6];a[2]+=r[7];a[3]+=r[4];a[4]+=r[5];if(r[8]>=0)a[5].push(r)});
+let jSerial=0;
+function drawJ(){const el=document.getElementById('jl');if(!el)return;const alive=viewGuard('jl'),serial=++jSerial;
+  api('juco',{y0:jY[0],y1:jY[1],pos:jP,star:jS,mode:jMode}).then(j=>{if(alive()&&serial===jSerial){JUC=j;drawJ2(j)}}).catch(()=>{if(alive()&&serial===jSerial)retryBox(document.getElementById('jl'),'JUCO data did not load.',()=>renderWithCrumb(jucoView))})}
+function drawJ2(J){const el=document.getElementById('jl');if(!el)return;const [lo,hi]=jY,span=hi-lo+1,sc=Math.min(1,span/22);
+  const by=jMode==='coaches'?1:0,g=new Map(J.g);   // per school or coach: count, drafted, first round, points, expected, best 3 ids
   const min=Math.max(3,Math.round((jP||jS?3:by?6:8)*sc));
   const L=[...g.entries()].filter(([,a])=>a[0]>=min).sort((x,y)=>(y[1][3]-y[1][4])-(x[1][3]-x[1][4]));
   const lab=(jS==='0'?'unranked ':jS?jS+'-star ':'')+(jP?'JUCO '+PLUR[jP]:'JUCO players');
   const items=L.map(([k,a],i)=>({key:k,v:a[3]-a[4],rk:i+1,sub:`${by?coachWhere(k)+' · ':''}${a[0]} ${esc(lab)} · ${a[1]} drafted`}));
-  const open=k=>{const a=g.get(k);const best=a[5].sort((x,y)=>(y[4]-y[5])-(x[4]-x[5])).slice(0,3);return `<div class="sheet">${by?`<p style="margin:0 0 10px">${coachWhere(k)}</p>`:''}${cellsHTML([[lab,a[0]],['Drafted',a[1]],['Draft rate',pct(a[1],a[0])],['First round',a[2]],['Actual ÷ exp.',rat(a[3],a[4])]])}${best.length?`<div class="tags2 mini">${best.map(r=>tag(T(r[8]))).join('')}</div>`:''}</div>`};
-  const nJx=JUC.rows.filter(r=>r[0]>=lo&&r[0]<=hi&&(!jP||r[3]===jP)&&jok(r)&&r[10]===0).length;const t=document.getElementById('jt');
+  const open=k=>{const a=g.get(k);const best=a[5];return `<div class="sheet">${by?`<p style="margin:0 0 10px">${coachWhere(k)}</p>`:''}${cellsHTML([[lab,a[0]],['Drafted',a[1]],['Draft rate',pct(a[1],a[0])],['First round',a[2]],['Actual ÷ exp.',rat(a[3],a[4])]])}${best.length?`<div class="tags2 mini">${best.map(i=>tag(T(i))).join('')}</div>`:''}</div>`};
+  const nJx=J.nJx;const t=document.getElementById('jt');
   t.innerHTML=(L.length?`${jP?'For '+esc(lab)+', ':''}<b>${esc(L[0][0])}</b> got the most out of JUCO players signed ${lo===hi?'in '+lo:lo+'–'+hi}: ${L[0][1][1]} of ${L[0][1][0]} drafted, ${f0(L[0][1][3]-L[0][1][4])} draft points above expected.`:'')+`<span class="small" style="display:block;margin-top:6px">Counts JUCO signees who finished at the school that signed them${nJx?`. ${nJx} who transferred again count for their new school under <a href="#find" data-ty="tr">I'm a transfer</a>`:''}.</span>`;
   rowsList(el,items,f0,0,open,items.length);if(!items.length)el.innerHTML=`<p class="empty">Too few ${esc(lab)} in these years to rank. Widen the years or try "Any position" or "Any" stars.</p>`;
   const jq=document.getElementById('jq');if(jq&&jq.value)jq.oninput()}
+let finSerial=0;
+const finParams=()=>({pos:fP,star:fS,state:fSt,y0:fY[0],y1:fY[1],fcs:fFCS?1:0,coach:fRk==='coach'?1:0});
 function loadFin(){
-  if(FIN[fP])return drawFinder();const target=document.getElementById('fo');if(!target)return;
-  const g=fP,alive=viewGuard('fo');target.innerHTML='<p class="empty" role="status">Loading players…</p>';
-  getFin(g).then(()=>{if(alive()&&fP===g)drawFinder()}).catch(()=>{if(alive()&&fP===g)retryBox(target,'Player list could not load.',loadFin)})}
-let finAllPending=null;
-function getFin(g){if(FIN[g])return Promise.resolve(FIN[g]);if(g===''){if(!finAllPending)finAllPending=Promise.all([...Object.keys(POS),'ATH'].map(getFin)).then(a=>FIN['']=[].concat(...a)).finally(()=>finAllPending=null);return finAllPending}return readJSON('f/'+g+'.json').then(j=>FIN[g]=j)}  /* v1.55: '' = any position (all files, athletes included) */
+  const target=document.getElementById('fo');if(!target)return;
+  const g=fP,alive=viewGuard('fo'),serial=++finSerial,prm=finParams(),slow=setTimeout(()=>{if(alive()&&serial===finSerial)target.innerHTML='<p class="empty" role="status">Loading players…</p>'},120);
+  api('finder',prm).then(J=>{clearTimeout(slow);if(alive()&&fP===g&&serial===finSerial)drawFinder(J,prm)}).catch(()=>{clearTimeout(slow);if(alive()&&fP===g&&serial===finSerial)retryBox(target,'Player list could not load.',loadFin)})}
 const outcome=r=>r[11]?`Rd ${r[12]} · #${r[10]} · ${r[11]}`:(r[15]?(r[1]>=2025?'Too early':'Still in college'):r[1]>=2025?'Too early':'Undrafted');
 const SMIN=5,SLIM=10; /* v1.55 (JC Dec. 3: "lower the requirements"; was 20 in v1.49): 5+ graded players get a letter and rank, 5-9 flagged limited sample, under 5 = small sample, no letter */
-function finderGroups(source,{star='',state='',y0=2002,y1=2023,includeFCS=false,coach=false}={}){
-  const rows0=source.filter(r=>(!star||r[2]===+star)&&(!state||r[4]===state)&&r[1]>=y0&&r[1]<=y1&&(includeFCS||isFBS(r[7]))),rows=rows0.filter(r=>r[7]===r[6]),nTr=rows0.length-rows.length;
-  const g={};for(const r of rows){const k=coach?(r[14]!=null&&r[14]>=0?D.cn[r[14]]:null):r[7];if(!k)continue;const a=g[k]||(g[k]={n:0,d:0,p:0,e:0,ge:0,rows:[]});a.n++;if(r[11])a.d++;if(r[9]!=null&&!fIP(r)){a.p+=r[8];a.e+=r[9];a.ge++}a.rows.push(r)}
-  const progs=Object.entries(g).map(([k,a])=>({k,...a,v:a.p-a.e,low:a.ge>0&&a.e<EXP_MIN}));return {rows0,rows,nTr,progs};
-}
-function drawFinder(){
-  if(!FIN[fP]||!document.getElementById('fo'))return;const [y0,y1]=fY;const lab=`signed ${y0===y1?y0:y0+'–'+y1}`;
+function drawFinder(J,prm){
+  if(!document.getElementById('fo'))return;const [y0,y1]=fY;const lab=`signed ${y0===y1?y0:y0+'–'+y1}`;
   const isCo=fRk==='coach',U=isCo?'head coach':'program',Us=isCo?'head coaches':'programs';
-  const {rows0,rows,nTr,progs}=finderGroups(FIN[fP],{star:fS,state:fSt,y0,y1,includeFCS:fFCS,coach:isCo});
+  const rows={length:J.n},nTr=J.nTr,progs=J.progs.map(p=>({...p}));   // group totals from /api/finder; player rows load when a group opens
   const desc=`${fS==='0'?'unranked ':fS?fS+'-star ':''}${fP?PLUR[fP]:'players'}${fSt?' from '+ST[fSt]:''}`;
-  const dn=rows.filter(r=>r[11]).length,mv=rows.filter(r=>r[13].length).length;
+  const dn=J.dn,mv=J.mv;
   if(!rows.length){document.getElementById('fo').innerHTML=`<p class="empty">No ${esc(desc)} signed with a college program in ${lab.toLowerCase()}. Try "Any state" or another star rating.</p>`;return}
   const gp=progs.filter(p=>p.ge>0&&!p.low);const ok=gp.filter(p=>p.ge>=SMIN);
   const good=ok.slice().sort((a,b)=>b.v-a.v).filter(p=>p.v>0).slice(0,5),bad=ok.slice().sort((a,b)=>a.v-b.v).filter(p=>p.v<0).slice(0,5);
@@ -1561,20 +1588,20 @@ function drawFinder(){
   progs.sort((a,b)=>(b.ge&&!b.low?b.v:-1e9)-(a.ge&&!a.low?a.v:-1e9)||b.n-a.n);
   const big=progs.filter(p=>p.ge>=SMIN&&!p.low),small=progs.filter(p=>p.ge<SMIN||p.low);big.forEach((p,i)=>p.rank=i+1);small.forEach(p=>p.rank='');
   const progRow=p=>`<details class="row nb"><summary><span class="rk">${p.rank}</span><span class="pn">${p.rank?rankG(p.rank,big.length):''}${esc(p.k)}<small>${p.n} player${p.n>1?'s':''} · ${p.d} drafted ${p.low?'<span class="pill" title="Fewer than one late-round pick\'s worth of draft value was expected from these players, so there is nothing to measure">too little expected to grade</span>':p.ge<SMIN?'<span class="pill" title="Fewer than 5 graded players: shown, but not given a letter or rank">small sample</span>':p.ge<SLIM?'<span class="pill" title="5 to 9 graded players: one draft pick can swing the result">limited sample</span>':''} ${p.ge&&p.ge>=SMIN&&!p.low?(p.v>0?'<span class="pill w">worked</span>':'<span class="pill r">didn’t work</span>'):''}</small></span><span class="val ${p.v>=0?'pos':'neg'}">${p.ge&&!p.low?f0(p.v):'—'}</span></summary>
-  <div class="sheet scroll"><table class="pl"><tr><th class="l">Player</th><th>Class</th><th class="l">Hometown</th><th class="l">Path</th><th class="l">Outcome</th><th>vs exp.</th></tr>${p.rows.sort((a,b)=>(a[10]||999)-(b[10]||999)||b[1]-a[1]).map(r=>`<tr><td>${esc(r[0])}${tagStrip(r[0],r[1],null,r[6])}</td><td>${r[1]}</td><td class="l">${esc(r[5])}</td><td class="l">${pathTxt(r[6],r[13],r[0],r[1])}</td><td class="l">${outcome(r)}</td><td class="${r[9]==null||fIP(r)?'':(r[8]-r[9]>=0?'pos':'neg')}">${fIP(r)?'<span class="ip" title="Graded once his draft window has passed">in progress</span>':r[9]==null?'—':gpP(r[8]-r[9],!!r[10])+f1(r[8]-r[9])}</td></tr>`).join('')}</table></div></details>`;
+  <div class="sheet scroll" data-fk="${esc(p.k)}"></div></details>`;
+  const finRows=L=>`<table class="pl"><tr><th class="l">Player</th><th>Class</th><th class="l">Hometown</th><th class="l">Path</th><th class="l">Outcome</th><th>vs exp.</th></tr>${L.map(r=>`<tr><td>${esc(r[0])}${tagStrip(r[0],r[1],null,r[6])}</td><td>${r[1]}</td><td class="l">${esc(r[5])}</td><td class="l">${pathTxt(r[6],r[13],r[0],r[1])}</td><td class="l">${outcome(r)}</td><td class="${r[9]==null||fIP(r)?'':(r[8]-r[9]>=0?'pos':'neg')}">${fIP(r)?'<span class="ip" title="Graded once his draft window has passed">in progress</span>':r[9]==null?'—':gpP(r[8]-r[9],!!r[10])+f1(r[8]-r[9])}</td></tr>`).join('')}</table>`;
   document.getElementById('fo').innerHTML=`<p class="take" style="font-size:20px"><b>${rows.length.toLocaleString()}</b> ${esc(desc)} signed with college programs (${lab.toLowerCase()}). <b>${dn}</b> were drafted (${pct(dn,rows.length)}), and <b>${mv}</b> entered the transfer portal.</p>
   <p class="small" style="margin-top:-4px">Counts players who finished at the school that signed them out of high school${nTr?`. ${nTr.toLocaleString()} who transferred and finished somewhere else count for their new school under <a href="#find" data-ty="tr">I'm a transfer</a>`:''}.</p>
   ${gp.length?`<div class="two"><div class="c"><h3>Worked</h3><p class="small">Most draft points above expected, 5+ graded players</p>${good.length?`<ol>${good.map(li).join('')}</ol>`:`<p class="small">No ${U} with 5+ graded players beat expectations.</p>`}</div>
   <div class="c bad"><h3>Didn't work</h3><p class="small">Furthest below expected, 5+ graded players</p>${bad.length?`<ol>${bad.map(li).join('')}</ol>`:`<p class="small">No ${U} with 5+ graded players fell short.</p>`}</div></div>`:''}
-  ${(()=>{if(isCo)return '';const cg={};for(const r of rows){if(r[9]==null||fIP(r)||r[14]==null||r[14]<0)continue;const a=cg[r[14]]||(cg[r[14]]={n:0,d:0,p:0,e:0,best:null});a.n++;if(r[11])a.d++;a.p+=r[8];a.e+=r[9];if(r[11]&&(!a.best||r[10]<a.best[10]))a.best=r}
-    const L=Object.entries(cg).filter(([k,a])=>a.n>=2).map(([k,a])=>({k:D.cn[+k],...a,v:a.p-a.e}));if(!L.length)return '';
-    const gd=L.slice().sort((a,b)=>b.v-a.v).filter(x=>x.v>0).slice(0,5),bd=L.slice().sort((a,b)=>a.v-b.v).filter(x=>x.v<0).slice(0,3);
-    const li=c=>`<li><b>${esc(c.k)}</b> developed ${c.n} of these players: ${c.d} drafted${c.best?` (best: ${esc(c.best[0])}, pick #${c.best[10]})`:''} · <span class="${c.v>=0?'pos':'neg'}">${f0(c.v)}</span></li>`;
+  ${(()=>{if(isCo||!J.cg||!J.cg.any)return '';const {gd,bd}=J.cg;
+    const li=c=>`<li><b>${esc(c.k)}</b> developed ${c.n} of these players: ${c.d} drafted${c.best?` (best: ${esc(c.best[0])}, pick #${c.best[1]})`:''} · <span class="${c.v>=0?'pos':'neg'}">${f0(c.v)}</span></li>`;
     return `<div class="two"><div class="c"><h3>Coaches who developed players like you</h3><p class="small">Head coaches with 2+ of these players, most draft value above expected</p>${gd.length?`<ol>${gd.map(li).join('')}</ol>`:'<p class="small">None beat expectations yet.</p>'}</div><div class="c bad"><h3>Coaches who didn't</h3><p class="small">Furthest below expected</p>${bd.length?`<ol>${bd.map(li).join('')}</ol>`:'<p class="small">None fell short.</p>'}</div></div>`})()}
   <h2 style="margin-top:30px">Every ${U} and every player</h2><p class="small" style="font-size:16px">Tap a ${U} to see each player: where he signed, where he ended up and how it turned out.${isCo?' Each player counts for the head coach our coach-credit rule assigns him to at each school he played for (see <a href="#methods">How it works</a>).':''}</p>
   <div class="list" style="margin-top:10px">${(fAll?big:big.slice(0,10)).map(progRow).join('')}${fAll&&small.length?`<details class="row nb"><summary><span class="rk"></span><span class="pn">${small.length} more ${Us} with a small sample (under 5 graded players) or too little expected<small>${small.reduce((s,p)=>s+p.n,0)} players · ${small.reduce((s,p)=>s+p.d,0)} drafted · tap to show</small></span><span class="val">+</span></summary><div style="padding-left:12px">${small.map(progRow).join('')}</div></details>`:''}</div>
   ${!fAll&&progs.length>10?`<button class="bigbtn" id="fall">Show all ${progs.length} ${Us}</button>`:''}`;
-  const fa=document.getElementById('fall');if(fa)fa.onclick=()=>{fAll=true;drawFinder()}}
+  const fa=document.getElementById('fall');if(fa)fa.onclick=()=>{fAll=true;drawFinder(J,prm)};
+  document.querySelectorAll('#fo details.row').forEach(d=>d.addEventListener('toggle',()=>{const sl=d.querySelector('[data-fk]');if(d.open&&sl&&!sl.innerHTML)fillSlot(sl,()=>apiAll('finder/rows',{...prm,k:sl.dataset.fk}).then(R=>finRows(R.p)))}))}
 
 /* ---------- TRANSFERS ---------- */
 let txSch='',txPos='WR',txQ='',txAll=false,txTab='stay';
@@ -1687,11 +1714,12 @@ function methods(){
     <div class="mcalc"><div><span>Base score</span><b>${KS.base.toFixed(1)}</b><small>weighted blend above</small></div><div><span>Honors and penalties</span><b>+${KS.hon[0].toFixed(1)}</b><small>${KS.hon[1]} raw points, on a curve (most possible: 6)</small></div><div><span>Total</span><b>${KS.raw.toFixed(1)}</b><small>base + honors (unrounded parts)</small></div><div class="eq"><span>Saban scale</span><b>${KS.raw.toFixed(1)} ÷ ${SAB.toFixed(1)} × 100 = <i class="pos">${G.all[1]}</i></b><small>${gp(G.all[0])} overall (Nick Saban's ${SAB.toFixed(1)} = 100)</small></div></div>
     <p class="small">His development part (${G.dev[2]>=0?'+':''}${G.dev[2].toFixed(2)} draft points per player) is not simply his raw total: his credited players earned ${n1(KS.a[3])} draft points against ${n1(KS.a[4])} expected, but development compares them with players at the same level (Power or Group of Five) and pulls small samples toward average.</p>`}
   const canBox=`<div class="mcan"><h3>What grades can and can't tell you</h3><div class="mcang"><div><b>They can tell you</b><ul><li>How players' NFL Draft results compared with what players with their recruiting profiles usually do.</li><li>How that gap adds up across a program's or a head coach's players, compared with every other program or coach.</li></ul></div><div><b>They can't tell you</b><ul><li>Who caused it. Development grades show outcomes under a coach and program, including staff, resources and competition. They are not proof that the head coach alone caused them.</li><li>Anything certain from a few players. Small samples are uncertain: one draft pick can swing a grade.</li></ul></div></div></div>`;
-  app.innerHTML=`<div class="page"><section class="vs mpage"><h1>Methods</h1><p class="lede">How every number on Vetted CFB is built and checked, with the limits stated plainly. This is methodology version 1.7; what changed and when is in <a href="#methods/history" data-mto="history">Version history</a>.</p>
+  app.innerHTML=`<div class="page"><section class="vs mpage"><h1>Methods</h1><p class="lede">How every number on Vetted CFB is built and checked, with the limits stated plainly. This is methodology version ${MVER}; what changed and when is in <a href="#methods/history" data-mto="history">Version history</a>.</p>
   <div class="mlay"><nav class="mtoc" aria-label="On this page"><details id="mtocd"><summary>On this page</summary><ol>${SEC.map(([id,t])=>`<li><a href="#methods/${id}" data-mto="${id}">${t}</a></li>`).join('')}</ol></details></nav><div class="mbody">
   ${H('grade','What a grade means')}<div class="plain" style="margin-top:14px"><b>What the numbers measure.</b> Vetted CFB compares players' NFL Draft outcomes with expectations based on their original recruiting profiles and positions. The results show how a program's players performed relative to those expectations. They don't isolate the causal contribution of an individual school, coach or staff member. We use "development" as the plain-English name for that gap.</div>
   ${canBox}
   <p>Every player, program and head coach is judged the same way: did the players' NFL Draft results beat what players with the same recruiting profile usually do? Grades compare players, programs and coaches with each other. They don't round up: an average result is a C.</p>
+  <p><b>Likely range.</b> Each coach card shades the letters his grade would likely land on (95%) if his record were replayed with ordinary luck either way: we redraw his players, seasons and signing classes 400 times and regrade him each time. Transfers and honors are held fixed, so real uncertainty is a little wider. For a typical coach the range spans about four letters; only a few at the very top are clearly separated from their neighbors. Read a letter as a best estimate, not a precise measurement.</p>
   <div class="rc mkey">${GKEY.map(([l,t])=>`<div>${gp(l)}<span>${t}</span></div>`).join('')}<div><span class="gp gN" title="Not graded">—</span><span>N/A · not graded</span></div></div>
   ${tbl(RULE,[
    ['Player letters','A player\'s letter is his draft outcome vs. expectation: it compares his draft points with what was expected of him at his recruiting level. A drafted player never grades below a D, and an undrafted player never grades above a C (met expectations): going undrafted when little was expected isn\'t overachieving. It measures the draft only, not his college career: a multi-year starter who went undrafted can still show a low letter.',ok],
@@ -1780,17 +1808,15 @@ function methods(){
 /* Search can run from the header box or the homepage box; sq/sr point at whichever pair is in use. */
 let sq=document.getElementById('sq'),sr=document.getElementById('sr');
 let idxPending=null;
-function loadIdx(){if(IDX)return Promise.resolve(IDX);if(idxPending)return idxPending;idxPending=readJSON('search.json').then(j=>IDX=j).finally(()=>idxPending=null);return idxPending}
+function loadIdx(){if(IDX)return Promise.resolve(IDX);if(idxPending)return idxPending;idxPending=readJSON('idx.json').then(j=>IDX=j).finally(()=>idxPending=null);return idxPending}
 const searchNorm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const TEAM_ALIASES={'Alabama':['Bama'],'LSU':['Louisiana State'],'Louisiana':['UL Lafayette','ULL','Ragin Cajuns','Louisiana Lafayette'],'UL Monroe':['ULM','Louisiana Monroe'],'Ole Miss':['Mississippi'],'Florida State':['FSU'],'Miami':['Miami FL','Miami Hurricanes'],'Miami (OH)':['Miami Ohio'],'California':['Cal','UC Berkeley'],'App State':['Appalachian State'],'Penn State':['PSU'],'USC':['Southern California'],'BYU':['Brigham Young'],'UConn':['Connecticut'],'UCF':['Central Florida'],'South Florida':['USF'],'NC State':['North Carolina State'],'Texas A&M':['Texas AM'],'Pittsburgh':['Pitt'],'Massachusetts':['UMass'],'Hawai\'i':['Hawaii']};
-const searchNameCache=new WeakMap();
-function indexedPlayerName(r){let n=searchNameCache.get(r);if(n===undefined){n=searchNorm(r[0]);searchNameCache.set(r,n)}return n}
-function searchSchoolPath(r){if(r[0]==='Cam Ward'&&r[1]===2020&&IDX.g[r[2]]==='QB'&&r[5]===1&&IDX.s[r[4]]==='Miami')return 'Incarnate Word → Washington State → Miami';return esc(IDX.s[r[3]])+(r[4]!==r[3]?' → '+esc(IDX.s[r[4]]):'')}
+function searchSchoolPath(r){if(!IDX)return '';if(r[0]==='Cam Ward'&&r[1]===2020&&IDX.g[r[2]]==='QB'&&r[5]===1&&IDX.s[r[4]]==='Miami')return 'Incarnate Word → Washington State → Miami';return esc(IDX.s[r[3]])+(r[4]!==r[3]?' → '+esc(IDX.s[r[4]]):'')}
 function matchSearch(n,q,aliases=[]){const a=[searchNorm(n),...aliases.map(searchNorm)];return a.includes(q)?0:a.some(v=>v.startsWith(q))?1:a.some(v=>v.includes(q))?2:Infinity}
 function rankedSearch(rows,q,name,aliases=()=>[]){return rows.map(r=>[r,matchSearch(name(r),q,aliases(r))]).filter(([,m])=>Number.isFinite(m)).sort((a,b)=>a[1]-b[1]||AZ(name(a[0]),name(b[0]))).map(([r])=>r)}
 function closeSearch(){clearTimeout(sqT);sr.classList.remove('on')}
 function searchActive(){return !!document.activeElement?.closest('.search,.hsearch')}
-let sqT=null;
+let sqT=null;const SRCH=new Map();   // player search answers by normalized query
 function useSearch(inp,res){if(sr!==res){clearTimeout(sqT);sr.classList.remove('on')}sq=inp;sr=res}
 function wireSearch(inp,res){
   inp.addEventListener('focus',()=>{useSearch(inp,res);if(inp.value.trim())runSearch()});
@@ -1809,35 +1835,67 @@ function runSearch(){
   const progs=rankedSearch(D.progs,q,p=>p.name,p=>TEAM_ALIASES[p.name]||[]).slice(0,3);
   const cos=rankedSearch(D.coaches,q,c=>c.name).slice(0,3);
   const ncs=CLV?rankedSearch(Object.keys(CLV.c).filter(n=>CLV.c[n].now&&!D.coaches.some(c=>c.name===n)),q,n=>n).slice(0,3):[];
-  let pl=[];if(IDX&&q.length>=3){const sc=r=>{const n=indexedPlayerName(r),last=n.split(' ').slice(1).join(' ');return (n===q?0:4)+(last.startsWith(q)||n.startsWith(q)?0:2)+(r[5]?0:1)};for(const r of IDX.p){if(indexedPlayerName(r).includes(q))pl.push(r)}pl.sort((a,b)=>sc(a)-sc(b)||(a[5]||999)-(b[5]||999)||b[1]-a[1]);pl=pl.slice(0,7)}
+  const sj=q.length>=3?SRCH.get(q):null,ready=sj&&sj.done;let pl=ready?sj.rows:[];
   let h='';
   if(progs.length)h+=`<h4>PROGRAMS</h4>`+progs.map(p=>`<button data-p="${esc(p.name)}">${esc(p.name)}<small>${p.cur?'Head coach: '+esc(p.cur):''}</small></button>`).join('');
   if(cos.length)h+=`<h4>HEAD COACHES</h4>`+cos.map(c=>`<button data-c="${esc(c.name)}">${esc(c.name)}<small>${c.now?'Now at '+esc(c.now):esc(c.st.map(s=>s[0]).join(' · '))}</small></button>`).join('');
   if(ncs.length)h+=(cos.length?'':`<h4>HEAD COACHES</h4>`)+ncs.map(n=>`<button data-nrc="${esc(n)}">${esc(n)}<small>Now at ${esc(CLV.c[n].now)} · ${findCoach(n)?'provisional grade':'no report card yet'}</small></button>`).join('');
   if(pl.length)h+=`<h4>PLAYERS</h4>`+pl.map(r=>`<button data-pl="${esc(r[0])}|${r[1]}|${r[2]}">${esc(r[0])}<small>${r[1]} · ${IDX.g[r[2]]} · ${searchSchoolPath(r)}${r[5]?' · pick #'+r[5]:''}</small></button>`).join('');
-  if(!h&&IDX)h=q.length<3?'<p>Type at least 3 characters to find players.</p>':`<p>No match for "${esc(sq.value)}". Try a last name or a school.</p>`;
-  if(!IDX&&q.length>=3)h+='<p role="status">Loading player search…</p>';else if(!h)h='<p>Type at least 3 characters to find players.</p>';
+  if(!h&&(ready||q.length<3))h=q.length<3?'<p>Type at least 3 characters to find players.</p>':`<p>No match for "${esc(sq.value)}". Try a last name or a school.</p>`;
+  if(!ready&&q.length>=3)h+='<p role="status">Loading player search…</p>';else if(!h)h='<p>Type at least 3 characters to find players.</p>';
   sr.innerHTML=h;sr.classList.add('on');
-  if(!IDX&&q.length>=3)loadIdx().then(()=>{if(searchActive()&&sr.classList.contains('on'))runSearch()}).catch(()=>{if(searchActive()&&sr.classList.contains('on')){const st=sr.querySelector('[role=status]');if(st)st.textContent='Player search could not load. Edit your search to retry.'}})}
+  if(!ready&&q.length>=3&&!sj){const p=api('search',{q});SRCH.set(q,p);p.then(j=>{p.rows=j.p;p.done=true;if(searchActive()&&sr.classList.contains('on')&&searchNorm(sq.value)===q)runSearch()}).catch(()=>{SRCH.delete(q);if(searchActive()&&sr.classList.contains('on')){const st=sr.querySelector('[role=status]');if(st)st.textContent='Player search could not load. Edit your search to retry.'}})}}
 function searchPick(e){const b=e.target.closest('button');if(!b)return;sr.classList.remove('on');sq.value='';
   if(b.dataset.p){location.hash='#p/'+enc(b.dataset.p)}
   else if(b.dataset.c){location.hash='#c/'+enc(b.dataset.c)}
   else if(b.dataset.pl){const [n,y,g]=b.dataset.pl.split('|');showPlayer(n,+y,IDX.g[+g])}}
 function goTo(r,after){if(location.hash==='#'+r){routes[r]();after&&after()}else{window._after=after;location.hash='#'+r}}
-function matchingTag(n,y,g){return Object.values(D.tags).find(t=>t.n===n&&t.y===y&&(!g||t.g===g))}
+const PLX=new Map();   // answers of /api/player by name|year|position
+function playerData(n,y,g){const k=n+'|'+y+'|'+(g||'');if(!PLX.has(k))PLX.set(k,api('player',{n,y,g:g||''}).catch(e=>{PLX.delete(k);throw e}));return PLX.get(k)}
 let playerOpenSerial=0;
 function showPlayer(n,y,g,target=null){
-  const from=location.hash,serial=++playerOpenSerial;const ir=IDX&&IDX.p.find(r=>r[0]===n&&r[1]===y&&(!g||IDX.g[r[2]]===g)),ic=ir?(ir[11]?1:0):undefined;
-  const t00=matchingTag(n,y,g),t0=t00?{...t00,ic}:null;
+  const from=location.hash,serial=++playerOpenSerial;
+  playerData(n,y,g).then(j=>showPlayer2(n,y,g,target,from,serial,j),()=>{if(location.hash!==from||serial!==playerOpenSerial)return;const m='<p>That card did not load. Try again.</p>';if(target){if(document.getElementById('plbox')===target)target.innerHTML=m}else popup(m,n)})}
+function showPlayer2(n,y,g,target,from,serial,J){
+  const ic=J.ic==null?undefined:J.ic,t0=J.t?{...J.t,ic}:null;
   const open=(html,t)=>{if(location.hash!==from||serial!==playerOpenSerial)return;if(target){if(document.getElementById('plbox')===target)target.innerHTML=(t?pathHTML(t):'')+html;return}const opener=document.activeElement;const el=document.createElement('div');el.className='ask playerpop';el.innerHTML=`<div class="box wide" role="dialog" aria-modal="true" aria-label="${esc(n)}">${html}<p style="margin-top:12px"><button class="morebtn" data-x>Close</button></p></div>`;document.body.appendChild(el);el.querySelector('[data-x]').focus();
     const close=()=>{el.remove();if(opener?.isConnected)opener.focus()};el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-x]'))close();else if(e.target.closest('a[href^="#"]'))el.remove()});el.addEventListener('keydown',e=>{if(e.key==='Escape')close()})};
   if(t0)return open(tag(t0)+creditNote(t0)+plLink(n,y,g),t0);
   if(!POS[g]&&g!=='ATH')return open(`<p>${esc(n)} (${y}, ${esc(g)}). Full cards for this position group are coming.</p>`);
-  getFin(g).then(rows=>{const r=rows.find(x=>x[0]===n&&x[1]===y);if(!r)return open(`<p>${esc(n)}, class of ${y}. Full card coming: this player signed as a JUCO or prep recruit.</p>`);
-    const t1={ic,n:r[0],y:r[1],s:r[2],rt:r[3],g,h:(r[5]?r[5]+', ':'')+r[4],sg:r[6],dt:r[11]?r[7]:null,dy:r[11],o:r[10],pts:r[8],e:r[9],pae:r[9]==null?null:r[8]-r[9],jc:false,mv:r[13],sh:r[16]||null};open(tag(t1)+creditNote(t1)+plLink(n,y,g),t1)}).catch(()=>open('<p>That card did not load. Try again.</p>'))}
+  {const r=J.f;if(!r)return open(`<p>${esc(n)}, class of ${y}. Full card coming: this player signed as a JUCO or prep recruit.</p>`);
+    const t1={ic,n:r[0],y:r[1],s:r[2],rt:r[3],g,h:(r[5]?r[5]+', ':'')+r[4],sg:r[6],dt:r[11]?r[7]:null,dy:r[11],o:r[10],pts:r[8],e:r[9],pae:r[9]==null?null:r[8]-r[9],jc:false,mv:r[13],sh:r[16]||null};open(tag(t1)+creditNote(t1)+plLink(n,y,g),t1)}}
 
 function creditNote(t){const mv=(t.mv||[]).filter(m=>m[1]&&m[1]!==t.sg);if(!mv.length)return'';
   const c=displayCareer(t);return `<p class="small" style="margin-top:10px"><b>Who gets the credit?</b> ${t.sh&&t.sh.length>1?`Shared by playing time: ${t.sh.map(([k,w])=>`${esc(k)} ${w}%`).join(', ')}. Each school gets credit for the time he actually spent developing there.`:`His development counts for ${esc(t.dt||mv[mv.length-1][1])}${c.uncertain?' (the recorded school history may be incomplete, so the last school gets the credit)':', where he did his playing'}.`}</p>`}
+/* ---------- SIGNING-CLASS REPORT CARDS (Dec. 23, 2026) ----------
+   The class's signees, totals and band come from /api/class (lib/api.js); the coach class tables are in data.json.
+   No new grades: the class's development is placed in a band among the same year's FBS classes, because one class is a small sample. */
+const clsStage=y=>y<=2020?'done':y<=2023?'early':'tooearly';   // same cut as report cards (graded through 2023 classes)
+function clsCoaches(sch,y){return D.coaches.concat(D.pcoaches||[]).filter(c=>(c.cls||[]).some(k=>k[0]===y&&k[1]===sch))}
+function classPage(arg){const i=arg.lastIndexOf('/'),sch=arg.slice(0,i),y=+arg.slice(i+1);
+  app.innerHTML='<div class="page"><p class="empty" role="status">Loading the class…</p></div>';const alive=viewGuard();
+  Promise.all([loadIdx(),api('class',{s:sch,y})]).then(([X,J])=>{if(!alive())return;const si=X.s.indexOf(sch),o=J.o;
+    if(si<0||!o||!y){app.innerHTML=`<div class="page"><h1>${esc(sch)} ${y||''}</h1><p class="empty">No signing class found. <a href="#classes">Find a class</a></p></div>`;return}
+    const L=J.p.slice().sort((a,b)=>(a[9]||99)-(b[9]||99)||b[10]-a[10]),cs=clsCoaches(sch,y),k=cs.length?(cs[0].cls.find(q=>q[0]===y&&q[1]===sch)):null;
+    const stage=clsStage(y),band=stage==='tooearly'?null:J.band,per=o.pae/o.n,sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
+    const stTxt=[5,4,3,2].filter(n=>o.st[n]).map(n=>`${o.st[n]} ${n}-star`).join(' · ')+(o.st[0]?` · ${o.st[0]} unrated`:'');
+    const stageTxt=stage==='done'?'Careers are finished, so this is the class\'s final draft record.':stage==='early'?'Some players are still in college or eligible for the draft, so this is an early read that will change.':'Too early to judge: most of this class hasn\'t reached the draft yet.';
+    app.innerHTML=`<div class="page"><section><div class="small">SIGNING CLASS REPORT CARD</div><h1><a href="#p/${enc(sch)}">${esc(sch)}</a> ${y}</h1>
+    <p class="lede">${o.n} signees · ${o.dr} drafted${o.r1?` · ${o.r1} first-round`:''}${o.tr?` · ${o.tr} transferred out`:''}</p>
+    <p class="small">${[y-1,y+1].filter(v=>v<y?J.prev:J.next).map(v=>`<a href="#class/${enc(sch)}/${v}">${v<y?'← ':''}${v} class${v>y?' →':''}</a>`).join(' · ')}</p>
+    <div class="hcard pcard"><p style="margin:0"><b>Development:</b> ${stage==='tooearly'?'not judged yet.':`${sg(per)} draft points per signee against what their recruiting rankings predicted (${sg(o.pae)} for the class)${band?`, in the <b>${band}</b> of ${y} FBS classes`:''}.`}</p>
+    <p class="small" style="margin:6px 0 0">${stageTxt} One class is a small sample, so it's placed in a band rather than ranked; a rank inside the middle half would mostly be noise.</p>
+    ${k?`<p style="margin:10px 0 0"><b>Recruiting:</b> ${ordn(Math.min(99,k[3]))} percentile among FBS classes that year${k[7]?` (recruiting grade <b>${k[7]}</b>)`:''}.${k[8]&&stage!=='tooearly'?` Development grade for this class on his report card: <b>${k[8]}</b>.`:''}</p>`:''}
+    ${cs.length?`<p style="margin:6px 0 0"><b>Head coach credited:</b> ${cs.map(c=>`<a href="#c/${enc(c.name)}">${esc(c.name)}</a>`).join(', ')}</p>`:''}
+    <p class="small" style="margin:6px 0 0">${stTxt}</p></div>
+    <h2>Every signee</h2><div class="scroll"><table class="pl"><tr><th class="l">Player</th><th>Pos</th><th>Stars</th><th class="l">Finished at</th><th>Draft</th><th>vs expected</th></tr>${L.map(p=>`<tr><td class="l"><b>${esc(p[0])}</b>${p[8]?' <span class="pill r">transferred</span>':''}</td><td>${X.g[p[2]]||''}</td><td>${p[6]?'★'.repeat(p[6]):'—'}</td><td class="l">${p[4]!==p[3]?esc(X.s[p[4]]):'<span class="small">same school</span>'}</td><td>${p[9]?`<b>Round ${p[9]}</b> <span class="small">#${p[5]}</span>`:(stage!=='done'?'<span class="small">not yet</span>':'<span class="small">undrafted</span>')}</td><td>${p[10]==null?'<span class="small">—</span>':sg(p[10])}</td></tr>`).join('')}</table></div>
+    <p class="small" style="margin-top:10px">Draft points above expected: each player's draft result (v3 scale) minus what players with his rating, position and class usually earn. Credit for transfers is shared by playing time on report cards; here each signee counts fully for his signing school. Early classes (2002–2009) list fewer signees in our source. <a href="#classes">Other classes</a> · <a href="#bestclasses">Best classes since 2002</a></p></section></div>`}).catch(()=>{if(alive())retryBox(app,'The class could not load.',()=>classPage(arg))})}
+function classes(){app.innerHTML=`<div class="page"><section><h1>Signing class report cards</h1><p class="lede">Every FBS signing class since 2002: who signed, who was drafted, and how the class did against its recruiting rankings.</p>
+  <div class="ctrl"><label>School<input id="csch" list="cschl" placeholder="Type a school" autocomplete="off"><datalist id="cschl">${D.progs.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist></label>
+  <label>Class<select id="cyr">${Array.from({length:2026-2002+1},(_,i)=>2026-i).map(y=>`<option${y===2018?' selected':''}>${y}</option>`).join('')}</select></label>
+  <button class="btn solid" type="button" id="cgo">Open the class</button></div><p class="small">Or browse the <a href="#bestclasses">best and worst development classes since 2002</a>.</p></section></div>`;
+  const go_=()=>{const q=searchNorm(document.getElementById('csch').value);if(!q)return;const al=p=>TEAM_ALIASES[p.name]||[],h=rankedSearch(D.progs,q,p=>p.name,al),m=h.find(p=>matchSearch(p.name,q,al(p))===0)||h[0];location.hash='#class/'+enc(m?m.name:document.getElementById('csch').value.trim())+'/'+document.getElementById('cyr').value};
+  document.getElementById('cgo').onclick=go_;document.getElementById('csch').onkeydown=e=>{if(e.key==='Enter')go_()}}
 /* ---------- PLAYERS ---------- */
 let plSort='dev',plQ='',plPos='',plSt='',plCls='',plSch='',plHome='',plOut='',plN=30,plSchoolScope='both';
 const GLN={QB:'QB',RB:'RB',WR:'WR',TE:'TE',OL:'OL',DL:'DT',EDGE:'EDGE',LB:'LB',DB:'DB',ATH:'ATH',ST:'K/P'};
@@ -1865,14 +1923,15 @@ function players(schoolName='',classYear=null){
     const u=()=>{const nextSchool=document.getElementById('pS').value;if(nextSchool!==plSch)plSchoolScope='both';plSch=nextSchool;plPos=document.getElementById('pP').value;plSt=document.getElementById('pSt').value;plHome=document.getElementById('pH').value;plOut=document.getElementById('pO').value;plSort=document.getElementById('pSo').value;plN=30;drawPlayers()};
     ['pS','pP','pSt','pH','pO','pSo'].forEach(id=>document.getElementById(id).onchange=u);
     let t=null;document.getElementById('pq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{if(document.getElementById('pf')!==filterBox)return;plQ=e.target.value;plN=30;drawPlayers()},150)};drawPlayers()}).catch(()=>{if(document.getElementById('pf')===filterBox)filterBox.innerHTML='<p class="empty">Players did not load. <button class="btn" type="button" id="retryplayers">Try again</button></p>';const retry=document.getElementById('retryplayers');if(retry)retry.onclick=go})}
+let plSerial=0;
 function drawPlayers(){
   if(!IDX||!document.getElementById('po'))return;
-  const q=searchNorm(plQ),sch=plSch===''?-1:+plSch,cls=+plCls||0,pos=plPos===''?-1:+plPos,stv=plSt===''?-1:+plSt;
-  const rows=IDX.p.filter(r=>(!q||indexedPlayerName(r).includes(q))&&(sch<0||r[3]===sch||(plSchoolScope!=='signed'&&r[4]===sch))&&(r[1]>=pY[0]&&r[1]<=pY[1])&&(pos<0||r[2]===pos)&&(stv<0||r[6]===stv)&&(!plHome||r[7]===plHome)&&
-    (!plOut||(plOut==='d'&&r[5])||(plOut==='r1'&&r[9]===1)||(plOut==='t'&&r[8])||(plOut==='u'&&!r[5])));
-  if(plSort==='dev'&&!q)rows.sort((a,b)=>(b[10]??-999)-(a[10]??-999)||(a[5]||9999)-(b[5]||9999));else if(plSort==='new')rows.sort((a,b)=>b[1]-a[1]||(a[5]||9999)-(b[5]||9999));else rows.sort((a,b)=>(a[5]||9999)-(b[5]||9999)||b[1]-a[1]||a[0].localeCompare(b[0]));
+  const q=searchNorm(plQ),sch=plSch===''?-1:+plSch,o0=document.getElementById('po'),serial=++plSerial;
+  if(!o0.innerHTML)o0.innerHTML='<p class="empty" role="status">Loading players…</p>';
+  apiRows('plist',{q,s:sch,scope:plSchoolScope==='signed'?'signed':'both',y0:pY[0],y1:pY[1],pos:plPos,st:plSt,home:plHome,out:plOut,sort:plSort},plN).then(J=>{if(serial!==plSerial)return;drawPlayers2(J,sch)}).catch(()=>{if(serial===plSerial&&document.getElementById('po')===o0)retryBox(o0,'Players could not load.',drawPlayers)})}
+function drawPlayers2(J,sch){const rows=J.p,total=J.total;
   const o=document.getElementById('po');if(!o)return;
-  o.innerHTML=`<p class="take" style="font-size:18px"><b>${rows.length.toLocaleString()}</b> player${rows.length===1?'':'s'}${sch>=0?' · '+(plSchoolScope==='signed'?'Signed with ':'')+esc(IDX.s[sch]):''}${pY[0]===pY[1]?' · class of '+pY[0]:''}</p>`+(rows.length?`<div class="list">${rows.slice(0,plN).map(r=>`<button class="prow" data-pl="${esc(r[0])}|${r[1]}|${r[2]}"><span><b>${esc(r[0])}</b><small>${r[1]} · ${GLN[IDX.g[r[2]]]||IDX.g[r[2]]} · <span style="color:var(--gold)">${stars(r[6])}</span> · ${r[7]?esc(ST[r[7]]||r[7])+' · ':''}${searchSchoolPath(r)}</small>${tagMini(r[0],r[1])}</span><span class="o ${r[9]===1?'pos':''}">${plOutTxt(r)}${plSort==='dev'&&r[10]!=null?`<small class="${r[10]>=0?'pos':'neg'}">${f0(r[10])} vs exp.</small>`:''}</span></button>`).join('')}</div>${rows.length>plN?`<button class="bigbtn" id="pm">Show ${Math.min(30,rows.length-plN)} more of ${(rows.length-plN).toLocaleString()}</button>`:''}`:`<p class="empty">No players match. Clear a filter or check the spelling.</p>`);
+  o.innerHTML=`<p class="take" style="font-size:18px"><b>${total.toLocaleString()}</b> player${total===1?'':'s'}${sch>=0?' · '+(plSchoolScope==='signed'?'Signed with ':'')+esc(IDX.s[sch]):''}${pY[0]===pY[1]?' · class of '+pY[0]:''}</p>`+(total?`<div class="list">${rows.slice(0,plN).map(r=>`<button class="prow" data-pl="${esc(r[0])}|${r[1]}|${r[2]}"><span><b>${esc(r[0])}</b><small>${r[1]} · ${GLN[IDX.g[r[2]]]||IDX.g[r[2]]} · <span style="color:var(--gold)">${stars(r[6])}</span> · ${r[7]?esc(ST[r[7]]||r[7])+' · ':''}${searchSchoolPath(r)}</small>${tagMini(r[0],r[1])}</span><span class="o ${r[9]===1?'pos':''}">${plOutTxt(r)}${plSort==='dev'&&r[10]!=null?`<small class="${r[10]>=0?'pos':'neg'}">${f0(r[10])} vs exp.</small>`:''}</span></button>`).join('')}</div>${total>plN?`<button class="bigbtn" id="pm">Show ${Math.min(30,total-plN)} more of ${(total-plN).toLocaleString()}</button>`:''}`:`<p class="empty">No players match. Clear a filter or check the spelling.</p>`);
   const pm=document.getElementById('pm');if(pm)pm.onclick=()=>{plN+=30;drawPlayers()};
   o.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{const [n,y,g]=b.dataset.pl.split('|');showPlayer(n,+y,IDX.g[+g])})}
 
@@ -1953,8 +2012,8 @@ const s26txt=c=>{const x=s26(c);if(!x)return '';return x.st==='fired'?`Fired by 
 const TGI={gem:'◇',dia:'◆',t10:'★',r1:'①',hype:'✦',irr:'⌛',pay:'⇄',jour:'✈',home:'⌂',pb:'✪',ap:'♛',vet:'▲',tr:'⇄',juco:'J',hd:'↗',ht:'↻'};
 const TORD=['ap','pb','t10','r1','hype','dia','irr','vet','home','pay','jour','gem','hd','ht','tr','juco'];
 const TKIND={ap:'nfl',pb:'nfl',vet:'nfl',t10:'draft',r1:'draft',hype:'draft',dia:'fun',irr:'fun',home:'fun',pay:'fun',jour:'fun',tr:'route',juco:'route',hd:'hist',ht:'hist',gem:'fun'};
-const tagKey=(n,y,s)=>s&&TAGS&&TAGS.p[n+'|'+y+'|'+s]?n+'|'+y+'|'+s:n+'|'+y;
-const tagsOf=(n,y,s)=>{const e=TAGS&&TAGS.p[tagKey(n,y,s)];return e?e[0].slice().sort((a,b)=>TORD.indexOf(a)-TORD.indexOf(b)):[]};
+const tagKey=(n,y,s)=>s&&TAGS&&TAGP[n+'|'+y+'|'+s]?n+'|'+y+'|'+s:n+'|'+y;
+const tagsOf=(n,y,s)=>{const e=TAGS&&TAGP[tagKey(n,y,s)];return e?e[0].slice().sort((a,b)=>TORD.indexOf(a)-TORD.indexOf(b)):[]};
 function tagStrip(n,y,skip,s){const k=tagKey(n,y,s),cs=tagsOf(n,y,s).filter(c=>!(skip||[]).includes(c));if(!cs.length)return '';
   return `<span class="tgs">${cs.map(c=>`<button type="button" class="tg tk-${TKIND[c]}" data-tg="${c}" data-pk="${esc(k)}" title="${esc(TAGS.defs[c][0])}: tap for details"><i aria-hidden="true">${TGI[c]}</i>${esc(TAGS.defs[c][0])}</button>`).join('')}</span>`}
 function tagMini(n,y){const cs=tagsOf(n,y);if(!cs.length)return '';return `<span class="tgs mini" aria-label="Tags: ${esc(cs.map(c=>TAGS.defs[c][0]).join(', '))}">${cs.map(c=>`<span class="tg tk-${TKIND[c]}" title="${esc(TAGS.defs[c][0])}"><i aria-hidden="true">${TGI[c]}</i>${esc(TAGS.defs[c][0])}</span>`).join('')}</span>`}
@@ -1968,7 +2027,7 @@ function schFact(sch,gk,c,hideT,dy,ty,ct){if(!sch||!gk||!grpDesc(gk,dy))return '
   const d=D?`<p style="margin:6px 0 0">At <b>${esc(sch)}</b>: of the <b>${D[1]}</b> ${ds(dy,dt)}, <b>${D[0]}</b> (${pcf(D[0],D[1])}) were drafted.${sm(D[1])}${dt?tn:''}</p>`:`<p class="small" style="margin:6px 0 0">At ${esc(sch)}: fewer than 5 ${ds(dy,ct?1:0)}, too few to report.</p>`;
   const t=hideT?'':Tt?`<p style="margin:6px 0 0">Of the <b>${Tt[3]}</b> ${ds(ty,tt)}, <b>${Tt[2]}</b> (${pcf(Tt[2],Tt[3])}) later had a portal entry listing a new school.${sm(Tt[3])}${tt?tn:''}</p>`:`<p class="small" style="margin:6px 0 0">Fewer than 5 ${ds(ty,ct?1:0)}, too few to report transfers.</p>`;
   return d+t}
-function tagPopup(c,key){if(!TAGS||!TAGS.defs[c])return;const [n,y]=key.split('|');const e=TAGS.p[key];const gk=e&&e[1],g=gk&&TAGS.grp[gk];const d=TAGS.defs[c];
+function tagPopup(c,key){if(!TAGS||!TAGS.defs[c])return;const [n,y]=key.split('|');const e=TAGP[key];const gk=e&&e[1],g=gk&&TAGS.grp[gk];const d=TAGS.defs[c];
   const dl=g&&g[1]<20&&g[1]>0?`<p class="small" style="margin:6px 0">Draft: fewer than 20 ${esc(grpDesc(gk,TAGS.dy))}, too few to report.</p>`:g&&g[1]>=20?`<p style="margin:6px 0">Of the <b>${g[1].toLocaleString()}</b> ${esc(grpDesc(gk,TAGS.dy))}, <b>${g[0].toLocaleString()}</b> (${pcf(g[0],g[1])}) were drafted.</p>`:'';
   const tl=g&&g[3]>=20?`<p style="margin:6px 0">Of the <b>${g[3].toLocaleString()}</b> ${esc(grpDesc(gk,TAGS.ty))}, <b>${g[2].toLocaleString()}</b> (${pcf(g[2],g[3])}) later had a portal entry listing a new school.</p>`:g?`<p class="small" style="margin:6px 0">Transfers: fewer than 20 ${esc(grpDesc(gk,TAGS.ty))}, too few to report.</p>`:'';
   const scK=e&&e[2]&&e[2].sc,scl=scK&&TAGS.scg?schFact(scK.split('|')[0],scK.split('|')[1],TAGS.scg[scK],false,TAGS.dy,TAGS.ty,TAGS.scg[scK.split('|')[0]+'|'+tierK(scK.split('|')[1])]):'';const sk=e&&e[2]&&e[2][c],sgv=sk&&TAGS.sgrp&&TAGS.sgrp[sk];let sl='';
@@ -2022,12 +2081,15 @@ function predList(){
   ['rc','rp','rsub','rstar','rb'].forEach(id=>{const e=document.getElementById(id);if(e)e.onchange=u});
   document.getElementById('rs').oninput=e=>{const v=e.target.value.trim();if(!v||findSch(v)||v.length>=3){prSch=v;prN=25;drawPL()}};
   document.getElementById('rq').oninput=e=>{prQ=e.target.value;prN=25;drawPL()};drawPL()}
+let prSerial=0;
 function drawPL(){
-  const G=PRED.g,q=prQ.trim().toLowerCase(),sq2=prSch.trim().toLowerCase();
-  const rows=PRED.rows.filter(r=>r[1]===+prCls&&(!sq2||r[7].toLowerCase().includes(sq2)||r[8].toLowerCase().includes(sq2))&&(!prPos||G[r[2]]===prPos)&&(!prSub||r[11]===prSub)&&(prStar===''||(r[3]||0)===+prStar)&&(!prB||tagsOf(r[0],r[1],r[7]).includes(prB))&&(!q||r[0].toLowerCase().includes(q))).sort((a,b)=>b[4]-a[4]||b[3]-a[3]||a[0].localeCompare(b[0]));
-  const el=document.getElementById('ro');
-  el.innerHTML=`<p class="take" style="font-size:18px"><b>${rows.length.toLocaleString()}</b> ${prCls==='2027'?'committed recruits in the 2027 class':'players from the '+prCls+' class still in college'}${prSch?' matching “'+esc(prSch)+'”':''}, by recruiting rating.</p>`+(rows.length?`<div class="list">${rows.slice(0,prN).map((r,i)=>`<details class="row nb" data-i="${PRED.rows.indexOf(r)}"><summary><span class="rk">${i+1}</span><span class="pn">${esc(r[0])}<small>${GLN[G[r[2]]]||G[r[2]]} · <span style="color:var(--gold)">${stars(r[3])}</span> · ${pathTxt(r[7],r[10],r[0],r[1])}${r[11]?` <span class="bdg sub">${SUBN[r[11]]}</span>`:''}</small>${tagStrip(r[0],r[1],null,r[7])}</span><span class="val">${r[4]?r[4].toFixed(4):'—'}<span class="small" style="display:block">rating</span></span></summary><div class="slot"></div></details>`).join('')}</div>${rows.length>prN?`<button class="bigbtn" id="rm">Show ${Math.min(25,rows.length-prN)} more</button>`:''}`:'<p class="empty">No players match. Check the school name or try another class.</p>');
-  el.querySelectorAll('details.row').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('.slot').innerHTML)d.querySelector('.slot').innerHTML=predCard(PRED.rows[+d.dataset.i])}));
+  const el0=document.getElementById('ro'),serial=++prSerial;if(!el0)return;if(!el0.innerHTML)el0.innerHTML='<p class="empty" role="status">Loading players…</p>';
+  apiRows('pred',{c:prCls,sch:prSch,pos:prPos,sub:prSub,star:prStar,tag:prB,q:prQ},prN).then(J=>{if(serial===prSerial)drawPL2(J)}).catch(()=>{if(serial===prSerial&&document.getElementById('ro')===el0)retryBox(el0,'Players could not load.',drawPL)})}
+function drawPL2(J){
+  const G=PRED.g,rows=J.p,total=J.total;
+  const el=document.getElementById('ro');if(!el)return;
+  el.innerHTML=`<p class="take" style="font-size:18px"><b>${total.toLocaleString()}</b> ${prCls==='2027'?'committed recruits in the 2027 class':'players from the '+prCls+' class still in college'}${prSch?' matching “'+esc(prSch)+'”':''}, by recruiting rating.</p>`+(total?`<div class="list">${rows.slice(0,prN).map((r,i)=>`<details class="row nb" data-i="${r[14]}"><summary><span class="rk">${i+1}</span><span class="pn">${esc(r[0])}<small>${GLN[G[r[2]]]||G[r[2]]} · <span style="color:var(--gold)">${stars(r[3])}</span> · ${pathTxt(r[7],r[10],r[0],r[1])}${r[11]?` <span class="bdg sub">${SUBN[r[11]]}</span>`:''}</small>${tagStrip(r[0],r[1],null,r[7])}</span><span class="val">${r[4]?r[4].toFixed(4):'—'}<span class="small" style="display:block">rating</span></span></summary><div class="slot"></div></details>`).join('')}</div>${total>prN?`<button class="bigbtn" id="rm">Show ${Math.min(25,total-prN)} more</button>`:''}`:'<p class="empty">No players match. Check the school name or try another class.</p>');
+  el.querySelectorAll('details.row').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('.slot').innerHTML)fillSlot(d.querySelector('.slot'),()=>api('predcard',{c:prCls,i:d.dataset.i}).then(j=>j.r?predCard(j.r):'<p class="small">This card could not load.</p>'))}));
   const rm=document.getElementById('rm');if(rm)rm.onclick=()=>{prN+=25;drawPL()}}
 function predCard(r){
   return `<div class="sheet">${tagsOf(r[0],r[1],r[7]).length?`<div style="margin-bottom:12px"><span class="small">Tags (tap for details):</span> ${tagStrip(r[0],r[1],null,r[7])}</div>`:''}${cellsHTML([['Class in 2026',r[1]>=2027?'Not yet (committed)':clsName(r[1])],['Rating',r[4]?r[4].toFixed(4):'—'],[r[1]>=2027?'Committed to':'Signed with',esc(r[7])],['School now',r[9]?esc(r[8]):r[1]>=2027?'Not enrolled yet':esc(r[7])],['Hometown',esc((r[6]?r[6]+', ':'')+r[5])]])}
@@ -2194,10 +2256,9 @@ function heatState(k,C,isC,H,nm){const o=document.getElementById('hmst'),alive=v
   const show=html=>{if(o)o.innerHTML=html;popup(`<p class="eyebrow" style="margin:0 0 6px">${esc(nm)}</p>`+html,S)};
   if(hmK==='t'){show(`<h3 style="margin-top:8px">${S}</h3><p>${n} transfer${n===1?'':'s'} in from schools in ${S}${isC?' while he was head coach':''}.</p><p class="small">Player-by-player transfer lists by state are coming with the reconciled transfer records.</p>`);return}
   if(!n){show(`<h3 style="margin-top:8px">${S}</h3><p>No high school signees from ${S}.</p>`);return}
-  if(o)o.textContent='Loading players…';loadIdx().then(X=>{if(!alive()||serial!==heatSerial)return;let L;if(isC){const c=D.coaches.find(x=>x.name===nm);const ks=new Set((c&&c.cls||[]).map(q=>q[0]+'|'+q[1]));L=X.p.filter(p=>p[7]===k&&ks.has(p[1]+'|'+X.s[p[3]]))}
-    else{const si=X.s.indexOf(nm);L=X.p.filter(p=>p[3]===si&&p[7]===k&&(recent!=='5'||p[1]>=2022))}
-    L.sort((a,b)=>(a[5]||9999)-(b[5]||9999)||b[1]-a[1]);const dr=L.filter(p=>p[9]).length;
-    show(`<h3 style="margin-top:8px">${S}: ${L.length} signee${L.length===1?'':'s'}${dr?`, ${dr} drafted`:''}</h3><ol style="max-height:52vh;overflow:auto;margin:6px 0 0;padding-left:22px">${L.slice(0,80).map(p=>`<li><button type="button" class="linkb" data-pl="${esc(p[0])}|${p[1]}|${p[2]}"><b>${esc(p[0])}</b></button> <span class="small">${p[1]} · ${X.g[p[2]]||''}${p[6]?' · '+'★'.repeat(p[6]):''}${isC?' · '+esc(X.s[p[3]]):''}</span>${p[9]?` <span class="pos">Rd ${p[9]}</span>`:''}</li>`).join('')}</ol>${L.length>80?`<p class="small">Showing 80 of ${L.length}, drafted players first.</p>`:''}`);
+  if(o)o.textContent='Loading players…';const c=isC?D.coaches.find(x=>x.name===nm):null;
+  Promise.all([loadIdx(),api('heat',isC?{st:k,ks:[...new Set((c&&c.cls||[]).map(q=>q[0]+'|'+q[1]))].join(',')}:{st:k,s:nm,recent:recent==='5'?'5':''})]).then(([X,J])=>{if(!alive()||serial!==heatSerial)return;const L=J.p,N=J.n,dr=J.dr;
+    show(`<h3 style="margin-top:8px">${S}: ${N} signee${N===1?'':'s'}${dr?`, ${dr} drafted`:''}</h3><ol style="max-height:52vh;overflow:auto;margin:6px 0 0;padding-left:22px">${L.slice(0,80).map(p=>`<li><button type="button" class="linkb" data-pl="${esc(p[0])}|${p[1]}|${p[2]}"><b>${esc(p[0])}</b></button> <span class="small">${p[1]} · ${X.g[p[2]]||''}${p[6]?' · '+'★'.repeat(p[6]):''}${isC?' · '+esc(X.s[p[3]]):''}</span>${p[9]?` <span class="pos">Rd ${p[9]}</span>`:''}</li>`).join('')}</ol>${N>80?`<p class="small">Showing 80 of ${N}, drafted players first.</p>`:''}`);
     document.querySelectorAll('.ask.pop [data-pl]').forEach(b=>b.onclick=()=>{const [pn,y,g]=b.dataset.pl.split('|');showPlayer(pn,+y,X.g[+g])})}).catch(()=>{if(alive()&&serial===heatSerial)retryBox(o,'Players could not load.',()=>heatState(k,C,isC,H,nm))})}
 function adaptSetup(){const A=adData(),nat=AN2.nat,isC=adMode==='coach';document.getElementById('nat0').textContent=Math.round(100*nat[2021])+'%';document.getElementById('nat1').textContent=Math.round(100*nat[2026])+'%';
   const sh=v=>v[2]/Math.max(1,v[2]+v[3]);
@@ -2228,7 +2289,7 @@ function adapt(){const isC=adMode==='coach',U=isC?'coach':'school';app.innerHTML
   <div class="two" style="margin-top:18px"><div class="c"><h3>Leaned into the portal most</h3><p class="small">Change in portal share, first two seasons vs last two (2021–2026, at least 4 seasons)</p><ol id="adup"></ol></div><div class="c"><h3>Changed the least</h3><p class="small">Same measure; still built mostly through high school recruiting (service academies left out: they can't use the portal the same way)</p><ol id="addn"></ol></div></div></section>${notes(`<p>Portal share = transfers who arrived that season ÷ (those transfers + that year's high school signees), for ${isC?'the head coach in charge that season':'the school, whoever its head coach was'}. Leaned in most compares his first two seasons since 2021 with his last two (at least 4 seasons). Service academies are left out of the lists.</p>`)}</div>`;app.querySelectorAll('[data-adm]').forEach(b=>b.onclick=()=>{if(adMode===b.dataset.adm)return;if(adMode==='coach'){adSelC=adSel;adSel=adSelS}else{adSelS=adSel;adSel=adSelC}adMode=b.dataset.adm;adapt()});loadAn2().then(adaptSetup).catch(()=>{})}
 
 /* ---------- TRANSFER FINDER ---------- */
-let TRD=null,tP='',tSt='',tFrom='',tMode='progs',tY=[2021,2025];
+let tP='',tSt='',tFrom='',tMode='progs',tY=[2021,2025];
 function trView(){
   app.innerHTML=`<div class="page"><section>${typeSeg()}<h1>Where should a transfer go?</h1><p class="lede">Players who transferred in and finished their college careers there, graded against what their recruiting rankings predicted. Pick your position, your star rating and the level you're coming from.</p>
   <div class="plain">Early results: the portal opened in 2021, so most transfers are still in college or just reached the draft. Treat these rankings as a first look, and check the sample sizes.</div>
@@ -2245,25 +2306,27 @@ function trView(){
   app.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{tMode=b.dataset.tm;app.querySelectorAll('[data-tm]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTR()});
   wireYr('ty',r=>{tY=r;drawTR()});
   const tq=document.getElementById('tq');tq.oninput=()=>{const t=tq.value.trim().toLowerCase();app.querySelectorAll('#tl details.row').forEach(d=>d.hidden=!!t&&!(d.dataset.k+' '+(d.querySelector('small')?.textContent||'')).toLowerCase().includes(t))};
-  const alive=viewGuard('tl');(TRD?Promise.resolve():readJSON('tr.json').then(j=>{TRD=j})).then(()=>{if(alive())drawTR()}).catch(()=>{if(alive())retryBox(document.getElementById('tl'),'Transfer data did not load.',()=>renderWithCrumb(trView))})}
-function drawTR(){const el=document.getElementById('tl');if(!el||!TRD)return;const [lo,hi]=tY,by=tMode==='coaches'?1:0;
-  const rows=TRD.rows.filter(r=>r[0]>=lo&&r[0]<=hi&&(!tP||r[3]===tP)&&(tSt===''||r[10]===+tSt)&&(tFrom===''||r[9]===+tFrom));
-  const all=rows.length,dr=rows.reduce((a,r)=>a+r[6],0),up=rows.filter(r=>r[9]>r[13]).length;
+  drawTR()}
+let trSerial=0;
+function drawTR(){const el=document.getElementById('tl');if(!el)return;const alive=viewGuard('tl'),serial=++trSerial;
+  api('tr',{y0:tY[0],y1:tY[1],pos:tP,star:tSt,from:tFrom,mode:tMode}).then(j=>{if(alive()&&serial===trSerial)drawTR2(j)}).catch(()=>{if(alive()&&serial===trSerial)retryBox(document.getElementById('tl'),'Transfer data did not load.',()=>renderWithCrumb(trView))})}
+function drawTR2(J){const el=document.getElementById('tl');if(!el)return;const by=tMode==='coaches'?1:0;
+  const all=J.all,dr=J.dr,up=J.up;
   document.getElementById('tinfo').innerHTML=`<div class="stats" style="margin-top:6px"><div><div class="d">${all.toLocaleString()}</div><p>transfers who fit</p></div><div><div class="d">${pct(dr,all)}</div><p>drafted so far (${dr})</p></div><div><div class="d">${pct(up,all)}</div><p>moved up a level (for example, Group of Five to a power conference)</p></div></div>`;
-  const g=new Map();rows.forEach(r=>{if(!by&&!r[12])return;const k=by?TRD.C[r[2]]:TRD.S[r[1]];if(!k)return;let a=g.get(k);if(!a){a=[0,0,0,0,0,[],0];g.set(k,a)}if(r[14]){a[6]++;return}a[0]++;a[1]+=r[6];a[2]+=r[7];a[3]+=r[4];a[4]+=r[5];if(r[8]>=0)a[5].push(r)});
+  const g=new Map(J.g);   // per school or coach: count, drafted, first round, points, expected, best 3 ids, still in college
   const L=[...g.entries()].filter(([,a])=>a[0]>=2).sort((x,y)=>TIER(x[1][0])-TIER(y[1][0])||(y[1][3]-y[1][4])-(x[1][3]-x[1][4]));
   const lab=tP?PLUR[tP]:'transfers';
   const items=L.map(([k,a],i)=>({key:k,v:a[3]-a[4],rk:i+1,sub:`${by?(()=>{const c=D.coaches.find(x=>x.name===k);return c&&c.now?`<span class="pill now">2026: ${esc(c.now)}</span> `:''})():''}${a[0]} ${esc(lab)} · ${a[1]} drafted · ${Math.round(a[3])} actual vs ${Math.round(a[4])} expected${a[6]?` · ${a[6]} still in college`:''} ${TIERP[TIER(a[0])]}`}));
   const vv=a=>a[3]-a[4],sm=t=>t?' (a '+(t===1?'limited':'small')+' sample)':'',pz=L.find(([,a])=>vv(a)>0);
   document.getElementById('tt2').innerHTML=L.length?(vv(L[0][1])>0?`<b>${esc(L[0][0])}</b> has the best record with ${esc(lab)} like this${sm(TIER(L[0][1][0]))}: ${L[0][1][1]} of ${L[0][1][0]} drafted, ${f0(vv(L[0][1]))} draft points above expected.`:`No ${by?'coach':'school'} with ${['5+','3–4','2'][TIER(L[0][1][0])]} finished ${esc(lab)} like this beat expectations. Closest: <b>${esc(L[0][0])}</b>, ${L[0][1][1]} of ${L[0][1][0]} drafted, ${f0(vv(L[0][1]))} vs expected.${pz?` In smaller samples, <b>${esc(pz[0])}</b> leads${sm(TIER(pz[1][0]))}: ${pz[1][1]} of ${pz[1][0]} drafted, ${f0(vv(pz[1]))}.`:''}`)+`<span class="small" style="display:block;margin-top:6px">Schools with 5+ finished transfers are listed first, then 3–4 (limited sample), then 2 (small sample). Transfers still in college are shown but not counted.</span>`:'';
-  const open=k=>{const a=g.get(k);const best=a[5].sort((x,y)=>(y[4]-y[5])-(x[4]-x[5])).slice(0,3);return `<div class="sheet">${cellsHTML([['Transfers',a[0]],['Drafted',a[1]],['Draft rate',pct(a[1],a[0])],['First round',a[2]],['Actual ÷ exp.',rat(a[3],a[4])]])}${best.length?`<div class="tags2 mini">${best.map(r=>tag(T(r[8]))).join('')}</div>`:''}</div>`};
+  const open=k=>{const a=g.get(k);const best=a[5];return `<div class="sheet">${cellsHTML([['Transfers',a[0]],['Drafted',a[1]],['Draft rate',pct(a[1],a[0])],['First round',a[2]],['Actual ÷ exp.',rat(a[3],a[4])]])}${best.length?`<div class="tags2 mini">${best.map(i=>tag(T(i))).join('')}</div>`:''}</div>`};
   {const vs=items.map(x=>x.v).sort((a,b)=>b-a);items.forEach(x=>x.badge=rankG(vs.indexOf(x.v)+1,items.length))}rowsList(el,items,f0,0,open,items.length);if(!items.length)el.innerHTML='<p class="empty">No school has 2+ finished transfers that fit these filters. Loosen a filter or widen the seasons.</p>';
   const tq=document.getElementById('tq');if(tq&&tq.value)tq.oninput()}
 /* ---------- NFL ---------- */
 let NFLD=null,nfSort='np',nfQ='',nfAll=false;
 function nfl(){
   app.innerHTML=`<div class="page"><section><h1>Getting drafted isn't the finish line</h1><p class="lede">A draft pick shows NFL teams believed in a player. What happened next shows whether they were right. Which schools' players outlast and outplay where they were picked?</p><div id="nz"><p class="empty">Loading NFL careers…</p></div></section><div id="nn"></div></div>`;
-  const alive=viewGuard('nz');(NFLD?Promise.resolve():readJSON('nfl.json').then(j=>{NFLD=j})).then(()=>{if(alive())drawNFL()}).catch(()=>{if(alive())retryBox(document.getElementById('nz'),'NFL data did not load.',()=>renderWithCrumb(nfl))})}
+  const alive=viewGuard('nz');(NFLD?Promise.resolve():Promise.all([readJSON('nfl.json'),api('nfl')]).then(([j,l])=>{NFLD={...j,best:l.best,steals:l.steals}})).then(()=>{if(alive())drawNFL()}).catch(()=>{if(alive())retryBox(document.getElementById('nz'),'NFL data did not load.',()=>renderWithCrumb(nfl))})}
 function drawC2(){const el=document.getElementById('c2l');if(!el)return;const q=(document.getElementById('c2q')?.value||'').trim().toLowerCase();
   const all=NFLD.sch.filter(x=>x.c2&&x.c2[0]>=25).map(x=>({k:x.k,n:x.c2[0],m:x.c2[1],e:x.c2[2],s:x.c2[3]})).sort((a,b)=>(b.m-b.e)/b.n-(a.m-a.e)/a.n).map((x,i)=>({key:x.k,v:100*(x.m-x.e)/x.n,rk:i+1,sub:`${x.m} of ${x.n} picks reached a fifth season (${Math.round(100*x.m/x.n)}%) · expected ${Math.round(100*x.e/x.n)}% · ${x.s} as starters`}));
   const L=all.filter(r=>!q||r.key.toLowerCase().includes(q));const sh=q||rkAll?L:L.slice(0,15);
@@ -2293,19 +2356,20 @@ function drawNFL(){
   countUp(z);
   const c2q=document.getElementById('c2q');if(c2q)c2q.oninput=drawC2;drawC2();document.getElementById('nq').oninput=e=>{nfQ=e.target.value;drawNL()};wireYr('nfy',r=>{nfY=r;nfAll=false;drawNL()});
   app.querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{nfSort=b.dataset.ns;app.querySelectorAll('[data-ns]').forEach(x=>x.setAttribute('aria-pressed',x===b));nfAll=false;drawNL()});drawNL()}
-function drawNL(){
-  const N=NFLD,q=nfQ.trim().toLowerCase(),[y0,y1]=nfY;const ag={};
-  for(const r of N.picks){if(r[1]<y0||r[1]>y1)continue;const a=ag[r[0]]||(ag[r[0]]={n:0,ovs:0,ovn:0,sea:0,sn:0,s5:0,pb:0,ap:0,act:0,np:0});a.n++;if(r[1]<=2023){a.ovs+=r[2];a.ovn++}if(r[1]<=2016){a.sea+=r[3];a.sn++;if(r[3]>=5)a.s5++}a.pb+=r[4];a.ap+=r[5];a.act+=r[6];a.np+=r[7]}
+let nlSerial=0;
+function drawNL(){const el=document.getElementById('nl'),serial=++nlSerial;if(!el)return;
+  api('nfl/schools',{y0:nfY[0],y1:nfY[1]}).then(j=>{if(serial===nlSerial&&document.getElementById('nl')===el)drawNL2(j.ag)}).catch(()=>{if(serial===nlSerial&&document.getElementById('nl')===el)retryBox(el,'NFL data did not load.',drawNL)})}
+function drawNL2(ag){   // per-school sums for the chosen draft years (/api/nfl/schools)
+  const N=NFLD,q=nfQ.trim().toLowerCase(),[y0,y1]=nfY;
   const min=y1-y0+1<6?8:15;const fld={np:a=>a.np/a.n,ov:a=>a.ovn?a.ovs/a.ovn:null,sea:a=>a.sn?a.sea/a.sn:null,pb:a=>a.pb,ap:a=>a.ap,act:a=>a.act}[nfSort];
   const nfn=document.getElementById('nfn');if(nfn)nfn.textContent=nfSort==='sea'&&y0>2016?'Career length needs drafts from 2016 or earlier. Widen the draft years.':nfSort==='ov'&&y0>2023?'Draft-slot comparisons need drafts through 2023.':'';
   const all=Object.entries(ag).filter(([k,a])=>a.n>=min&&fld(a)!=null).map(([k,a])=>({k:N.schools[+k],a,v:fld(a)})).sort((x,y)=>y.v-x.v).map((r,i)=>({...r,rk:i+1}));
   const rows=q?all.filter(r=>r.k.toLowerCase().includes(q)):(nfAll?all:all.slice(0,15));
   const fmt=v=>nfSort==='ov'?f1(v)+' pts':nfSort==='sea'?v.toFixed(1)+' yrs':nfSort==='np'?v.toFixed(1)+' pts':String(v);
-  rowsList(document.getElementById('nl'),rows.map(r=>({key:r.k,v:r.v,rk:r.rk,sub:`${r.a.n} picks · ${(r.a.np/r.a.n).toFixed(1)} NFL points per pick · ${r.a.pb} Pro Bowls · ${r.a.ap} All-Pros`})),fmt,0,k=>{const s=N.sch.find(x=>x.k===k),a=all.find(x=>x.k===k).a;
-    return `<div class="sheet"><p class="plain" style="margin-top:0">${esc(k)} players drafted ${y0}–${y1}: <b>${a.n} picks</b>, ${(a.np/a.n).toFixed(1)} NFL points per pick, ${a.pb} Pro Bowls and ${a.ap} All-Pros.${a.sn?` Those drafted by 2016 lasted <b>${(a.sea/a.sn).toFixed(1)} seasons</b> on average.`:''}${a.ovn?` Against players picked at the same spots, they did ${a.ovs>=0?'<b>better</b>':'<b>worse</b>'} than expected.`:''}</p>
+  rowsList(document.getElementById('nl'),rows.map(r=>({key:r.k,v:r.v,rk:r.rk,sub:`${r.a.n} picks · ${(r.a.np/r.a.n).toFixed(1)} NFL points per pick · ${r.a.pb} Pro Bowls · ${r.a.ap} All-Pros`})),fmt,0,k=>{const a=all.find(x=>x.k===k).a;return api('nfl/school',{k}).then(({s})=>`<div class="sheet"><p class="plain" style="margin-top:0">${esc(k)} players drafted ${y0}–${y1}: <b>${a.n} picks</b>, ${(a.np/a.n).toFixed(1)} NFL points per pick, ${a.pb} Pro Bowls and ${a.ap} All-Pros.${a.sn?` Those drafted by 2016 lasted <b>${(a.sea/a.sn).toFixed(1)} seasons</b> on average.`:''}${a.ovn?` Against players picked at the same spots, they did ${a.ovs>=0?'<b>better</b>':'<b>worse</b>'} than expected.`:''}</p>
     ${cellsHTML([['Picks',a.n],['NFL pts/pick',(a.np/a.n).toFixed(1)],['Avg. seasons',a.sn?(a.sea/a.sn).toFixed(1):'—'],['5+ seasons',a.sn?Math.round(100*a.s5/a.sn)+'%':'—'],['Over slot',a.ovn?f1(a.ovs/a.ovn):'—'],['Pro Bowls',a.pb],['All-Pros',a.ap],['Still playing',a.act]])}
     ${s?`<h3 style="margin-top:14px">Best NFL careers since 2003</h3><div class="scroll"><table><tr><th class="l">Player</th><th>Drafted</th><th>Pick</th><th>Seasons</th><th>Pro Bowls</th><th>All-Pros</th><th>NFL points</th></tr>${s.top.map(x=>`<tr><td class="l"><b>${esc(x[0])}</b> <span class="small">${esc(x[3])}</span></td><td>${x[1]}</td><td>#${x[2]}</td><td>${x[4]}</td><td>${x[6]}</td><td>${x[8]}</td><td><b>${x[9]}</b></td></tr>`).join('')}</table></div>
-    <div class="two"><div class="c"><h3>Steals</h3><ol>${s.steal.map(x=>`<li><b>${esc(x[0])}</b> · pick #${x[2]} in ${x[1]} · ${x[5]} NFL points vs ${Math.round(x[6])} typical for that pick</li>`).join('')}</ol></div><div class="c bad"><h3>Fell short of their slot</h3><ol>${s.bust.map(x=>`<li><b>${esc(x[0])}</b> · pick #${x[2]} in ${x[1]} · ${x[5]} NFL points vs ${Math.round(x[6])} typical for that pick</li>`).join('')}</ol></div></div>`:''}</div>`},all.length);
+    <div class="two"><div class="c"><h3>Steals</h3><ol>${s.steal.map(x=>`<li><b>${esc(x[0])}</b> · pick #${x[2]} in ${x[1]} · ${x[5]} NFL points vs ${Math.round(x[6])} typical for that pick</li>`).join('')}</ol></div><div class="c bad"><h3>Fell short of their slot</h3><ol>${s.bust.map(x=>`<li><b>${esc(x[0])}</b> · pick #${x[2]} in ${x[1]} · ${x[5]} NFL points vs ${Math.round(x[6])} typical for that pick</li>`).join('')}</ol></div></div>`:''}</div>`)},all.length);
   if(!all.length)document.getElementById('nl').innerHTML=`<p class="empty">No school has ${min}+ picks in ${y0}–${y1}. Widen the draft years.</p>`;
   document.getElementById('nm').innerHTML=!q&&!nfAll&&all.length>15?`<button class="bigbtn" id="nall">Show all ${all.length} schools</button>`:'';
   const na=document.getElementById('nall');if(na)na.onclick=()=>{nfAll=true;drawNL()}}
@@ -2495,10 +2559,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-hpop]');if
   else if(b.dataset.hpop==='next'){const m=popup(`<p class="eyebrow">Coming up</p><h2 style="margin:0 0 6px">What's next</h2><p class="small" style="margin:0 0 12px">Studies we're working on or planning. Each will get its own research page when it's ready.</p><div class="hotl">${NEXT.map(([st,t,d])=>`<div class="hotr nextr"><span><b>${esc(t)}</b><small>${esc(d)}</small></span><em class="nst ${st==='In progress'?'on':st==='Up next'?'up':''}">${esc(st)}</em></div>`).join('')}</div>`,"What's next");const bx=m&&m.querySelector('.box');if(bx)requestAnimationFrame(()=>bx.scrollTop=0)}
   else openNews(b)});
 document.addEventListener('click',e=>{if(e.target.closest('.ask.pop a[href^="#"]'))document.querySelectorAll('.ask.pop').forEach(p=>p.remove())});
+/* home card wall: 8 random overachievers, filled in place from /api/wall once the page has drawn (fillWall) */
+/* the pool (overachievers: drafted, 50+ points, 30+ above expected) stays on the server; the page shuffles positions in it, as before */
+function wallTags(){return ''}
+function fillWall(){const w=document.getElementById('hwall');if(!w||w.querySelector('.set').children.length||w.dataset.loading||!IDX||!IDX.wn)return;
+  const pool=Array.from({length:IDX.wn},(_,i)=>i);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  w.dataset.loading=1;api('wall',{i:pool.slice(0,8).join(',')}).then(j=>{if(!w.isConnected)return;const wt=j.ids.map(i=>j.p[i]?tag(j.p[i]):'').join('');w.querySelectorAll('.set').forEach(x=>x.innerHTML=wt)}).catch(()=>{}).finally(()=>{delete w.dataset.loading})}
 function home(){
   const m=D.meta,sr=m.sr;const ex3=sr[3][3],ex5=sr[5][3];
   const wallNames=['Khalil Mack','Kyle Pitts','DeVonta Smith','Justin Jefferson','Brock Purdy','Aaron Donald','Malik Nabers',"Ja'Marr Chase",'Joe Burrow','Travis Hunter'];
-  const pool=Object.values(D.tags).filter(t=>t.dy&&(t.pts||0)>=50&&(t.pae||0)>=30);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const wt=pool.slice(0,8).map(tag).join('');
+  const wt=wallTags();setTimeout(fillWall,0);
   const nP=D.progs.filter(x=>x.g).length;
   app.innerHTML=`<div class="page home"><section class="hero"><div class="hfront"><div class="hbrand"><svg class="hbm" viewBox="0 0 54 54" aria-hidden="true"><use href="#mark"/></svg><div><span class="hbw">${BRAND}</span><span class="hbt">The college football development research platform</span></div></div><h1>Explore college football through a different lens.</h1>
   <p class="lede">Recruiting rankings tell you who a program signs. We track available FBS recruiting records since 2002 to see how players' NFL Draft outcomes compare with expectations. <a href="#coverage">See data coverage.</a></p>
@@ -2506,8 +2576,8 @@ function home(){
   ${hubLookup('home-team',"Find your team",'e.g. LSU, Ohio State, Alabama',D.progs,'p')}
   <div class="hpaths" role="navigation" aria-label="Browse the grades"><a href="#coaches"><b>Coach grades</b><span>${NGC()} head coaches, S to F</span><i aria-hidden="true">→</i></a><a href="#programs"><b>Program grades</b><span>${nP} graded FBS programs</span><i aria-hidden="true">→</i></a><a href="#players"><b>Players</b><span>Available recruiting records since ${m.classes[0]}</span><i aria-hidden="true">→</i></a></div>
   <p class="hnewl"><a href="#welcome"><b>New here?</b> How our grades work →</a></p>
-  <p class="dver">Free and open to everyone · Updated ${NEWS[0].date} · Recruiting classes ${m.classes[0]}–${m.classes[1]} · NFL Drafts through ${m.draft[1]} · Recruiting ratings: 247Sports Composite · Methodology v1.6</p></div>
-  <div class="wallbox"><div class="wall" id="hwall" aria-label="Moving board of player cards"><div class="col"><div class="set">${wt}</div><div class="set" aria-hidden="true">${wt}</div></div></div><button type="button" class="wallp" id="wallp" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect class="ip" x="2" y="1.5" width="3.4" height="11" rx="1"/><rect class="ip" x="8.6" y="1.5" width="3.4" height="11" rx="1"/><path class="iy" d="M3 1.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg><span>Pause cards</span></button></div></section>
+  <p class="dver">Free and open to everyone · Updated ${NEWS[0].date} · Recruiting classes ${m.classes[0]}–${m.classes[1]} · NFL Drafts through ${m.draft[1]} · Recruiting ratings: 247Sports Composite · Methodology v${MVER}</p></div>
+  <div class="wallbox"><div class="wall" id="hwall" aria-label="Moving board of player cards"><div class="col"><div class="set">${wt}</div><div class="set" aria-hidden="true" inert>${wt}</div></div></div><button type="button" class="wallp" id="wallp" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect class="ip" x="2" y="1.5" width="3.4" height="11" rx="1"/><rect class="ip" x="8.6" y="1.5" width="3.4" height="11" rx="1"/><path class="iy" d="M3 1.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg><span>Pause cards</span></button></div></section>
   <section class="hstats"><h2>By the numbers</h2><div class="stats"><div><div class="d" data-n="${m.n}">${m.n.toLocaleString()}</div><p>signees tracked since ${m.classes[0]}</p></div><div><div class="d" data-n="${m.dr}">${m.dr.toLocaleString()}</div><p>drafted into the NFL</p></div><div><div class="d" data-n="${m.pn}">${m.pn.toLocaleString()}</div><p>transfer portal entries</p></div><div><div class="d" data-n="${D.progs.filter(x=>x.g).length}">${D.progs.filter(x=>x.g).length}</div><p>programs graded</p></div><div><div class="d" data-n="${NGC()}">${NGC()}</div><p>head coaches graded</p></div></div>
   <div class="ticker" id="tk1"><span class="lbl">DID YOU KNOW</span><span class="tx"></span></div></section>
   <section><h2>How the score works</h2><p class="lede">Every player is judged against what players with his star rating, composite rating and position usually do in the NFL draft. Same draft slot, very different credit:</p>
@@ -2731,11 +2801,11 @@ function drawPlayoff(){
 
 function profPage(kind,arg){
   if(kind==='p'){const p=D.progs.find(x=>x.name===arg);if(!p){const cs=D.coaches.filter(c=>(c.st||[]).some(s=>s[0]===arg));app.innerHTML=`<div class="page"><h1>${esc(arg)}</h1><p class="empty">${cs.length||(D.fbs||[]).includes(arg)?`${esc(arg)} doesn't have a program report card. We grade FBS programs with 150+ graded players in their FBS signing classes, so newer FBS members and FCS schools aren't graded yet.`:`No program called ${esc(arg)}.`} <a href="#programs">See every graded program</a>.</p>${cs.length?`<p>Head coaches we grade who coached here: ${cs.map(c=>`<a href="#c/${enc(c.name)}">${esc(c.name)}</a>`).join(', ')}.</p>`:''}</div>`;return}
-    app.innerHTML=`<div class="page"><section><p class="crumb2"><a href="#programs">Programs</a> › ${esc(p.name)}</p><h1>${gp(p.g)} ${esc(p.name)}</h1><p class="lede">${esc(p.conf||'')}${p.cur?` · Head coach: ${esc(p.cur)}`:''} · ${p.dpp>=0?'+':'−'}${Math.abs(p.dpp).toFixed(2)} draft points ${p.dpp>=0?'above':'below'} expected per graded player (${p.npp.toLocaleString()} graded)</p>${progTop(p)}${profileActions(`<a class="btn solid" href="#players/school/${enc(p.name)}">Browse ${esc(p.name)} players</a><a class="btn" href="#r/${enc(p.name)}">2027 roster snapshot</a><a class="btn" href="${pcCompareHref(p.name,p.name==='LSU'?'Ohio State':'LSU')}">Compare program</a><a class="btn" href="#rankings/programs">Program rankings</a>`)}<h2 style="margin-top:8px">Full report card</h2>${progSheet(p)}</section></div>`;return}
+    app.innerHTML=`<div class="page"><section><p class="crumb2"><a href="#programs">Programs</a> › ${esc(p.name)}</p><h1>${gp(p.g)} ${esc(p.name)}</h1><p class="lede">${esc(p.conf||'')}${p.cur?` · Head coach: ${esc(p.cur)}`:''} · ${p.dpp>=0?'+':'−'}${Math.abs(p.dpp).toFixed(2)} draft points ${p.dpp>=0?'above':'below'} expected per graded player (${p.npp.toLocaleString()} graded)</p>${progTop(p)}${profileActions(`<a class="btn solid" href="#players/school/${enc(p.name)}">Browse ${esc(p.name)} players</a><a class="btn" href="#r/${enc(p.name)}">2027 roster snapshot</a><a class="btn" href="#class/${enc(p.name)}/2020">Class report cards</a><a class="btn" href="${pcCompareHref(p.name,p.name==='LSU'?'Ohio State':'LSU')}">Compare program</a><a class="btn" href="#rankings/programs">Program rankings</a>`)}<h2 style="margin-top:8px">Full report card</h2>${progSheet(p)}</section></div>`;return}
   if(kind==='c'){const c=findCoach(arg);if(!c){app.innerHTML=`<p class="empty">No graded coach called ${esc(arg)}. <a href="#coaches">See every coach</a>.</p>`;return}
     app.innerHTML=`<div class="page"><section><p class="crumb2"><a href="#coaches">Coaches</a> › ${esc(c.name)}</p><h1>${c.g&&c.g.all?gp(c.g.all[0]):''} ${esc(c.name)}${isProv(c)?' <span class=provtag style=vertical-align:middle>Provisional</span>':''}</h1>${coachHero(c)}${profileActions(`<button type="button" class="btn solid" data-cmp="${esc(c.name)}">Compare with another coach</button>${(c.now||c.last?.[0])&&D.progs.some(p=>p.name===(c.now||c.last?.[0]))?`<a class="btn" href="#p/${enc(c.now||c.last[0])}">${esc(c.now||c.last[0])} report card</a>`:''}<a class="btn" href="#crank">Coach rankings</a>`)}${lvlBox(c,'c',1)+coachSheet0(c)}</section></div>`;return}
   if(kind==='pl'){const [n,y,g]=arg.split('|');app.innerHTML=`<div class="page"><section><p class="crumb2"><a href="#players">Players</a> › ${esc(n)}</p><h1>${esc(n)}</h1><p class="lede" id="pllede">Class of ${esc(y)}${g?' · recruited as '+esc(g):''}</p>${profileActions('<a class="btn" href="#players">Find another player</a>')}<div id="plbox"><p>Loading…</p></div></section></div>`;
-    const target=document.getElementById('plbox'),from=location.hash;const go_=()=>{if(location.hash===from&&document.getElementById('plbox')===target){showPlayer(n,+y,g,target);const t=matchingTag(n,+y,g),le=document.getElementById('pllede');if(t&&t.np&&le&&!le.dataset.np){le.dataset.np=1;le.insertAdjacentText('beforeend',' · drafted as '+t.np.toLowerCase())}}};if(IDX||matchingTag(n,+y,g)?.dy)go_();else loadIdx().then(go_,go_);return}
+    const target=document.getElementById('plbox'),from=location.hash;const go_=()=>{if(location.hash===from&&document.getElementById('plbox')===target){showPlayer(n,+y,g,target);playerData(n,+y,g).then(j=>{const t=j.t,le=document.getElementById('pllede');if(location.hash===from&&t&&t.np&&le&&!le.dataset.np){le.dataset.np=1;le.insertAdjacentText('beforeend',' · drafted as '+t.np.toLowerCase())}},()=>{})}};if(IDX)go_();else loadIdx().then(go_,go_);return}
   if(kind==='cmp'){const [a,b]=arg.split('|');const A=D.coaches.find(x=>x.name===a),B=D.coaches.find(x=>x.name===b);
     app.innerHTML=`<div class="page"><section><p class="crumb2"><a href="#coaches">Coaches</a> › Compare</p><h1>${A?esc(A.name):'?'} vs ${B?esc(B.name):'?'}</h1>${profileActions('<a class="btn" href="#coaches">Coach lookup</a>')}<div class="cmpp">${A&&B?compareHTML(A,B):'<p class="empty">Pick two graded coaches.</p>'}</div><p><button type="button" class="btn" data-cmp="${A?esc(A.name):''}|${B?esc(B.name):''}">Change the coaches</button></p></section></div>`;app.querySelectorAll('.cmpp .ctrl,.cmpp datalist').forEach(x=>x.remove());return}}
 
@@ -2751,10 +2821,9 @@ function lvlRank(x,k){if(!x.peer)return null;const lv=x.peer[0];
   return [1+pool.filter(o=>sc(o)>v).length,pool.length,pool.filter(o=>sc(o)===v).length>1]}
 function lvlBox(x,k,noPeer){if(!x||(!x.peer&&!x.dp4)||(noPeer&&!x.dp4))return '';const nm=esc(x.name),lr=noPeer?null:lvlRank(x,k);
   return `<div class="lvlb">${lr?`<div><span class="lk">Among ${LVN[x.peer[0]]} ${k==='p'?'programs':'coaches'}</span><span class="lv"><b>#${lr[0]}${lr[2]?' (tied)':''}</b> of ${lr[1]}</span></div>`:''}${x.dp4?`<div><span class="lk">Developed for the Power 4</span><span class="lv"><b>#${x.dp4[5]}</b> of ${x.dp4[6]} · ${x.dp4[2]} moved up and played</span>${k==='p'?`<button type="button" class="linkb" data-dp4="${nm}">See the players</button>`:''}</div>`:''}<a class="small" href="#g5">What these mean →</a></div>`}
-let DP4=null;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-dp4]');if(!b)return;const n=b.dataset.dp4;const show=()=>{const r=(DP4.rows[n]||[]).slice().sort((a,b)=>b[3]-a[3]);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dp4]');if(!b)return;const n=b.dataset.dp4;const show=L=>{const r=L.slice().sort((a,b)=>b[3]-a[3]);
   popup(`<p class="small">${esc(n)} signees (2016–2025 classes) who later transferred to a Power 4 school and played there.${r.some(x=>x[5])?' * Offensive linemen: counted from the roster, because our game records list no stats for linemen.':''}</p><div class="scroll"><table class="pl"><tr><th class="l">Player</th><th>Class</th><th>Pos.</th><th class="l">Moved to</th><th>Year</th><th class="l">Head coach credited</th></tr>${r.map(x=>`<tr><td class="l">${esc(x[0])}${x[5]?' *':''}</td><td>${x[1]}</td><td>${esc(x[4])}</td><td class="l">${esc(x[2])}</td><td>${x[3]}</td><td class="l">${esc(x[6]||'')}</td></tr>`).join('')}</table></div>`,`${esc(n)}: developed for the Power 4`)};
-  if(DP4)show();else{const alive=viewGuard();b.disabled=true;readJSON('dp4.json').then(j=>{DP4=j;if(alive()&&b.isConnected)show()}).catch(()=>{if(alive()&&b.isConnected)popup('<p>Player list could not load. Close this dialog and try again.</p>','Player list unavailable')}).finally(()=>{b.disabled=false})}});
+  {const alive=viewGuard();b.disabled=true;api('dp4',{s:n}).then(j=>{if(alive()&&b.isConnected)show(j.p)}).catch(()=>{if(alive()&&b.isConnected)popup('<p>Player list could not load. Close this dialog and try again.</p>','Player list unavailable')}).finally(()=>{b.disabled=false})}});
 let g5T='dp4p';
 function g5(){const tabs=[['dp4p','Developed for the Power 4: programs'],['dp4c','Developed for the Power 4: coaches'],['pp','Group of Five programs'],['pc','Group of Five head coaches']];
   let body='';
@@ -2781,20 +2850,22 @@ function bestclasses(){stLoad(()=>{const B=STD.best,W=STD.worst,mx=B[0][5];
   <h2>How it was measured</h2><ul class="small"><li>Draft points (v3, from NFL career value by draft slot): top-10 pick 100, picks 11–22 84, 23–32 72, round 2 54, round 3 37, round 4 29, round 5 21, round 6 14, round 7 12, undrafted 0.</li><li>Expected: each signee's expected draft points from his 247Sports Composite rating, position and class, added up for the class. Credit is shared by playing time for transfers.</li><li>2002–2019 classes only, so careers are finished. 10+ graded players. Older classes are less complete in our source: <a href="#coverage">data coverage</a>.</li></ul>
   <p class="small">More: <a href="#research">Research library</a></p></section></div>`})}
 let swQ='',swP='',swF='',swT='';
-function switches(){stLoad(()=>{const S=STD.sw,PR=STD.pairs,mx=PR[0][2];
-  const rows=S.filter(r=>(!swP||r[4]+'→'+r[6]===swP)&&(!swF||r[4]===swF)&&(!swT||r[6]===swT)&&(!swQ||(r[0]+' '+r[10]).toLowerCase().includes(swQ))).slice().reverse();
+let swSerial=0;
+function switches(){return new Promise(done=>stLoad(()=>{const serial=++swSerial;if(!app.querySelector('#swq'))app.innerHTML='<div class="page"><section><h1>Position switches</h1><p class="empty" role="status">Loading…</p></section></div>';
+  apiAll('sw',{p:swP,f:swF,t:swT,q:swQ}).then(J=>{if(serial===swSerial&&location.hash==='#switches')renderWithCrumb(()=>switches2(J.p));done()}).catch(()=>{if(serial===swSerial)retryBox(app.querySelector('.page section')||app,'This page could not load.',switches);done()})}))}
+function switches2(rows){const PR=STD.pairs,mx=PR[0][2];   // rows: /api/sw, filtered, newest first
   const GP=['QB','RB','WR','TE','OL','DL','EDGE','LB','DB'],PNm={QB:'Quarterback',RB:'Running back',WR:'Receiver',TE:'Tight end',OL:'Offensive line',DL:'Defensive line',EDGE:'Edge rusher',LB:'Linebacker',DB:'Defensive back'};
-  const gopt=v=>GP.filter(g=>S.some(r=>r[4]===g||r[6]===g)).map(g=>`<option value="${g}"${g===v?' selected':''}>${PNm[g]}</option>`).join('');
-  app.innerHTML=`<div class="page"><section><h1>Position switches</h1><p class="lede">Recruited at one position, drafted at another: ${S.length} draft picks since 2005, every one listed below.</p>${shareBar()}
+  const gopt=v=>GP.filter(g=>STD.swg.includes(g)).map(g=>`<option value="${g}"${g===v?' selected':''}>${PNm[g]}</option>`).join('');
+  app.innerHTML=`<div class="page"><section><h1>Position switches</h1><p class="lede">Recruited at one position, drafted at another: ${STD.swn} draft picks since 2005, every one listed below.</p>${shareBar()}
   <h2>Most common switches</h2><div style="display:grid;gap:6px;max-width:640px">${PR.slice(0,12).map(([a,b,n])=>`<button type="button" data-swp="${a}→${b}" style="display:grid;grid-template-columns:110px 1fr 40px;gap:12px;align-items:center;text-align:left;background:${swP===a+'→'+b?'var(--cell)':'transparent'};border:0;padding:4px 6px;border-radius:6px;font:inherit;color:inherit;cursor:pointer"><b>${a} → ${b}</b>${stBar(n,mx)}<b style="text-align:right">${n}</b></button>`).join('')}</div>
   <p class="small">Tap a switch to filter the list, or pick any "recruited as" and "drafted as" pair below (for example receiver → linebacker).</p>
   <h2>Every switch</h2><div class="ctrl" style="margin-bottom:6px"><label>Recruited as<select id="swf"><option value="">Any position</option>${gopt(swF)}</select></label><label>Drafted as<select id="swt"><option value="">Any position</option>${gopt(swT)}</select></label></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><input type="search" id="swq" placeholder="Search a player or school" value="${esc(swQ)}" style="min-height:40px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font:inherit;color:inherit;min-width:240px">${swP||swF||swT?`<button type="button" class="btn" id="swclr">Showing ${swP||((swF||'any')+' → '+(swT||'any'))} · show all</button>`:''}<span class="small">${rows.length} players</span></div>
   <div class="scroll"><table class="pl"><tr><th class="l">Player</th><th>Class</th><th>Stars</th><th class="l">Recruited as</th><th class="l">Drafted as</th><th>Draft</th><th>Pick</th><th class="l">School</th></tr>${rows.map(r=>`<tr><td class="l">${plk(r[0],r[1],r[4])}</td><td>${r[1]}</td><td>${r[2]||'–'}</td><td class="l">${r[3]} <span class="small">(${r[4]})</span></td><td class="l">${esc(r[5])} <span class="small">(${r[6]})</span></td><td>${r[7]}</td><td>#${r[8]} <span class="small">rd ${r[9]}</span></td><td class="l">${esc(r[10])}</td></tr>`).join('')}</table></div>
   <h2>How it was measured</h2><ul class="small"><li>High school signees from the 2002+ classes linked to an NFL Draft pick (drafts 2005–2026).</li><li>Recruiting position from the 247Sports Composite; drafted position from the NFL Draft listing, both grouped (QB, RB, WR, TE, OL, DL, EDGE, LB, DB).</li><li>Not counted: recruits listed as "athlete," and DL / edge / linebacker overlaps, where the label often changes without a real position change.</li><li>Some switches happened in college and some only on the draft card; our data doesn't show when he moved.</li></ul>
   <p class="small">More: <a href="#research">Research library</a></p></section></div>`;
-  const q=document.getElementById('swq');q.oninput=()=>{swQ=q.value.trim().toLowerCase();const p=q.selectionStart;switches();const n=document.getElementById('swq');n.focus();n.setSelectionRange(p,p)};
+  const q=document.getElementById('swq');q.oninput=()=>{swQ=q.value.trim().toLowerCase();const p=q.selectionStart;switches().then(()=>{const n=document.getElementById('swq');if(n){n.focus();n.setSelectionRange(p,p)}})};
   app.querySelectorAll('[data-swp]').forEach(b=>b.onclick=()=>{swP=swP===b.dataset.swp?'':b.dataset.swp;switches()});const c=document.getElementById('swclr');if(c)c.onclick=()=>{swP=swF=swT='';switches()};
-  document.getElementById('swf').onchange=e=>{swF=e.target.value;swP='';switches()};document.getElementById('swt').onchange=e=>{swT=e.target.value;swP='';switches()}})}
+  document.getElementById('swf').onchange=e=>{swF=e.target.value;swP='';switches()};document.getElementById('swt').onchange=e=>{swT=e.target.value;swP='';switches()}}
 function fivestars(){stLoad(()=>{const F=STD.five,T=STD.fivetot;const PN={QB:'Quarterback',RB:'Running back',WR:'Wide receiver',TE:'Tight end',OL:'Offensive line',DL:'Defensive line',EDGE:'Edge rusher',LB:'Linebacker',DB:'Defensive back'};
   app.innerHTML=`<div class="page"><section><h1>Did the five-stars hit?</h1><p class="lede">How often high school five-stars get drafted, by position. Signing classes 2002–2020, so every career is finished.</p>${shareBar()}
   <div class="plain" style="margin:10px 0 14px"><p><b>The short answer:</b> ${Math.round(100*T[1]/T[0])}% of ${T[0]} high school five-stars were drafted, and ${Math.round(100*T[2]/T[0])}% went in the first round, about 1 in 5.</p></div>
@@ -2815,6 +2886,10 @@ const NEXT=[
  ['Planned','Recruiting class report cards','A report card for every signing class since 2002.']
 ];
 const NEWS=[
+ {date:'Dec. 24, 2026',iso:'2026-12-24',title:'Class report cards',changes:[
+  ['New','Signing class report cards: every FBS class since 2002, who signed, who was drafted and how it did vs. its rankings.'],
+  ['New','Coach cards show a likely range: the letters his grade would likely land on with ordinary luck either way.'],
+  ['Design','Faster home page, and better contrast and screen-reader support in day and night mode.']]},
  {date:'Dec. 23, 2026',iso:'2026-12-23',title:'Fairer coach grades',changes:[
   ['Research','Coach development now compares players within Power or Group of Five and per player. Cards show the earlier letter if it changed.'],
   ['Research','Recent classes are judged on a fair draft timeline, so top recruits drafted early no longer inflate young classes.'],
@@ -2923,7 +2998,7 @@ function xferdraft(){if(!XD){loadPageData('xferdraft.json',j=>XD=j,xferdraft,'Do
 /* ---------- v1.52 2027 ROSTER CENTER (counts, not grades) ---------- */
 let R27=null,r27Q='',r27C='';
 function r27load(cb){if(R27)return cb();loadPageData('roster27.json',j=>R27=j,()=>r27load(cb),'2027 Roster Center')}
-const r27Quality=t=>{const rated=t.c.filter(r=>Number(r[3])>0).length,starRated=t.c.filter(r=>Number(r[2])>0).length;return {rated,starRated,blue:starRated?(t.s4+t.s5)/starRated:null,coverage:t.n?rated/t.n:null}};
+const r27Quality=t=>{const rated=t.c?t.c.filter(r=>Number(r[3])>0).length:t.q[0],starRated=t.c?t.c.filter(r=>Number(r[2])>0).length:t.q[1];/* the list page has counts only (t.q); a team page loads the lists */return {rated,starRated,blue:starRated?(t.s4+t.s5)/starRated:null,coverage:t.n?rated/t.n:null}};
 const r27Date=()=>{const d=R27.asof&&R27.asof.commits;return /^\d{4}-\d{2}-\d{2}$/.test(d||'')?new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'date unavailable'};
 const R27NOTE=()=>`<div class="plain" style="margin:10px 0 14px"><b>Historical snapshot — not a live 2027 roster.</b> Commitments as of ${esc(r27Date())} (CFBD, with known flips). The ${esc(R27.asof?.roster||'2026')} roster lists and ${esc(R27.asof?.portal||'2026')} portal entries are separate historical inputs. Later signings, departures and transfers may not be included. <b>Class score</b> sums the 25 highest available composite ratings; it favors larger rated classes. Average rating excludes missing numeric ratings. Blue-chip share is among commits with a known star rating (4★ or 5★). Missing ratings are not zero-star recruits. These are counts and descriptive metrics, not 2027 forecasts or development grades.</div>`;
 let r27Sort='rank';
@@ -2936,9 +3011,11 @@ function roster(){r27load(()=>{const T=R27.teams,names=Object.keys(T).sort(AZ);c
   <div class="ctrl"><label>School<input type="search" id="r27q" placeholder="Type a school" value="${esc(r27Q)}"></label><label>Conference<select id="r27c"><option value="">All conferences</option>${confs.map(c=>`<option${c===r27C?' selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Sort by<select id="r27sort">${Object.entries(r27Order).map(([k,[label]])=>`<option value="${k}"${k===r27Sort?' selected':''}>${label}</option>`).join('')}</select></label></div>
   <p class="small" role="status">Showing ${rows.length} of ${names.length} programs · class score rank stays fixed when you sort.</p>
   <div class="scroll"><table class="pl"><tr><th>Class score rank</th><th class="l">School</th><th>Listed commits</th><th>5★</th><th>4★</th><th>3★</th><th>Avg rating</th><th>Blue-chip share</th><th>Rated / listed</th><th>Class score</th><th>2026 transfers in / out</th></tr>
-  ${rows.map(n=>{const t=T[n],q=r27Quality(t);return `<tr><td>${t.rank}</td><td class="l"><a href="#r/${enc(n)}">${esc(n)}</a><br><small>${esc(t.conf)}</small></td><td>${t.n}</td><td>${t.s5}</td><td>${t.s4}</td><td>${t.s3}</td><td>${t.avg?t.avg.toFixed(4):'—'}</td><td title="${q.starRated} with a known star rating">${r27Pct(q.blue)}</td><td>${q.rated} / ${t.n}</td><td>${t.pts.toFixed(2)}</td><td>${t.tin.length} / ${t.tout.length}</td></tr>`}).join('')}</table></div></section></div>`;
+  ${rows.map(n=>{const t=T[n],q=r27Quality(t);return `<tr><td>${t.rank}</td><td class="l"><a href="#r/${enc(n)}">${esc(n)}</a><br><small>${esc(t.conf)}</small></td><td>${t.n}</td><td>${t.s5}</td><td>${t.s4}</td><td>${t.s3}</td><td>${t.avg?t.avg.toFixed(4):'—'}</td><td title="${q.starRated} with a known star rating">${r27Pct(q.blue)}</td><td>${q.rated} / ${t.n}</td><td>${t.pts.toFixed(2)}</td><td>${t.ln.tin} / ${t.ln.tout}</td></tr>`}).join('')}</table></div></section></div>`;
   const q=document.getElementById('r27q');q.oninput=()=>{r27Q=q.value;const p=q.selectionStart;roster();const q2=document.getElementById('r27q');q2.focus();q2.setSelectionRange(p,p)};document.getElementById('r27c').onchange=e=>{r27C=e.target.value;roster()};document.getElementById('r27sort').onchange=e=>{r27Sort=e.target.value;roster()}})}
 function rosterTeam(n){r27load(()=>{const t=R27.teams[n];if(!t){app.innerHTML=`<p class="empty">No FBS program called ${esc(n)}. <a href="#roster">See every program</a>.</p>`;return}
+  if(!t.c){app.innerHTML=`<div class="page"><section><h1>${esc(n)}: 2027 roster</h1><p class="empty" role="status">Loading…</p></section></div>`;const alive=viewGuard();
+    api('r27',{t:n}).then(j=>{if(!j.t)throw 0;Object.assign(t,j.t);if(alive())renderWithCrumb(()=>rosterTeam(n))}).catch(()=>{if(alive())retryBox(app.querySelector('.page section'),'This page could not load.',()=>renderWithCrumb(()=>rosterTeam(n)))});return}
   const G=['QB','RB','WR','TE','OL','DL','EDGE','LB','DB','ATH','ST'],cnt=(a,g)=>a.filter(r=>r[1]===g).length,q=r27Quality(t),graded=D.progs.some(p=>p.name===n);
   const pl=(a,extra)=>a.length?`<div class="scroll"><table class="pl"><tr><th class="l">Player</th><th>Pos.</th><th>Stars</th><th>Rating</th>${extra?`<th class="l">${extra}</th>`:''}</tr>${a.map(r=>`<tr><td class="l">${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]?stars(r[2]):'—'}</td><td>${r[3]?(+r[3]).toFixed(4):'—'}</td>${extra?`<td class="l">${esc(r[4]||(extra==='To'?'Not recorded':'—'))}</td>`:''}</tr>`).join('')}</table></div>`:'<p class="small">None listed.</p>';
   app.innerHTML=`<div class="page"><section><p class="crumb2"><a href="#roster">2027 Roster Center</a> › ${esc(n)}</p><h1>${esc(n)}: 2027 roster</h1><p class="lede">${esc(t.conf)} · class score #${t.rank} of ${Object.keys(R27.teams).length} · ${t.n} listed commits (${t.s5} five-star, ${t.s4} four-star) · ${graded?`<a href="#p/${enc(n)}">development report card →</a>`:'Historical development grade unavailable'}</p>${R27NOTE()}${shareBar()}${cellsHTML([['Rated commitments',`${q.rated} / ${t.n}`],['Rating coverage',r27Pct(q.coverage)],['Blue-chip share (known stars)',r27Pct(q.blue)],['Average rated commit',t.avg?t.avg.toFixed(4):'—']])}
@@ -2964,7 +3041,7 @@ function programsHub(){
   <div class="hub-actions"><a class="btn solid" href="#rankings/programs">See all ${D.progs.filter(x=>x.g).length} programs ranked →</a><a class="btn" href="#compare">Compare two programs</a><a class="btn" href="#methods">How the grades work</a></div>
   <h2>Top 10 in historical development</h2>${hubTop(ps.slice(0,10).map((p,i)=>`<li><a href="#p/${enc(p.name)}">${gp(p.g)}<b>${esc(p.name)}</b></a><span>${p.dpp>=0?'+':''}${p.dpp.toFixed(2)} per player · ${p.npp.toLocaleString()} graded</span></li>`))}
   
-  <h2>More on programs</h2>${hubCards([['rankings','Conferences','Every conference, by its programs’ development.',' data-rkmode="conf"'],['rankings','Who develops each position','Position by position, star level by star level.',' data-rkmode="position"'],['transfers','Transfer portal','Who gains or loses talent, and how staying or leaving worked out.'],['analytics','Does development win?','How player development lines up with winning.'],['talent','More team than talent','2026 results against roster talent.'],['g5','Group of Five','Developed for the Power 4, and peer rankings.'],['recmap','Recruiting maps','Where any program finds its players.'],['roster','2027 Roster Center','Every program\u2019s 2027 class so far, next to its 2026 roster.']])}</section></div>`;
+  <h2>More on programs</h2>${hubCards([['rankings','Conferences','Every conference, by its programs’ development.',' data-rkmode="conf"'],['rankings','Who develops each position','Position by position, star level by star level.',' data-rkmode="position"'],['classes','Signing class report cards','Every class since 2002: who signed, who was drafted, how it did.',''],['transfers','Transfer portal','Who gains or loses talent, and how staying or leaving worked out.'],['analytics','Does development win?','How player development lines up with winning.'],['talent','More team than talent','2026 results against roster talent.'],['g5','Group of Five','Developed for the Power 4, and peer rankings.'],['recmap','Recruiting maps','Where any program finds its players.'],['roster','2027 Roster Center','Every program\u2019s 2027 class so far, next to its 2026 roster.']])}</section></div>`;
   wireHubLookup('hp',D.progs,'p')}
 function coachesHub(){
   const sc=c=>c.g&&c.g.all?c.g.all[1]:-1,cs=D.coaches.filter(c=>c.g&&c.g.all).sort((a,b)=>sc(b)-sc(a)),cur=cs.filter(c=>c.now);
@@ -3023,12 +3100,12 @@ function pcCompareSpec(route='compare'){
   return {a,b,pos,star,invalid:parts.length>0&&(!has(parts[0])||!has(parts[1])||!['all',...Object.keys(POS)].includes(parts[2])||! /^(any|[02345])$/.test(parts[3]||'')||(!pos&&parts[3]!=='any'))};
 }
 function pcCompareCohort(spec,source){
-  const all=finderGroups(source,{star:spec.star,y0:2002,y1:2023}).progs;
+  const all=source;   // /api/finder group totals (high school signees, FBS, 2002-2023 classes)
   const ranks=all.filter(p=>p.ge>=SMIN&&!p.low).sort((a,b)=>b.v-a.v);
   return [spec.a,spec.b].map(name=>{
     const p=all.find(x=>x.k===name)||{k:name,n:0,d:0,ge:0,e:0,p:0,v:0,rows:[],low:false};
     const i=ranks.indexOf(p);
-    return {...p,rank:i<0?null:i+1,rankN:ranks.length,eligible:i>=0,first:p.rows.filter(r=>r[11]&&+r[12]===1).length};
+    return {...p,rank:i<0?null:i+1,rankN:ranks.length,eligible:i>=0,first:p.first||0};
   });
 }
 const pcNum=n=>Number.isFinite(n)?n.toLocaleString():'—';
@@ -3095,7 +3172,7 @@ function programCompare(route='compare'){
   el('pc-swap').onclick=()=>{const old=a.value;a.value=b.value;b.value=old;change()};
   el('pc-share').onclick=async()=>{const link=new URL(url(),location.href).href;try{await navigator.clipboard.writeText(link);el('pc-copy-status')&&(el('pc-copy-status').textContent='Link copied.')}catch{el('pc-copy-status')&&(el('pc-copy-status').textContent='Copy the link from the address bar.');if(location.hash!==url())history.replaceState(null,'',url())}};
   if(!spec.pos||spec.a===spec.b){out.innerHTML=pcCompareResult(spec);return}
-  getFin(spec.pos).then(rows=>{if(out.isConnected)out.innerHTML=pcCompareResult(spec,rows)}).catch(()=>{if(out.isConnected){out.innerHTML='<p class="empty">The position data could not load. <button class="btn" type="button" id="pc-retry">Retry</button></p>';el('pc-retry').onclick=()=>programCompare(route)}});
+  api('finder',{pos:spec.pos,star:spec.star,y0:2002,y1:2023}).then(j=>{if(out.isConnected)out.innerHTML=pcCompareResult(spec,j.progs.map(p=>({...p})))}).catch(()=>{if(out.isConnected){out.innerHTML='<p class="empty">The position data could not load. <button class="btn" type="button" id="pc-retry">Retry</button></p>';el('pc-retry').onclick=()=>programCompare(route)}});
 }
 
 /* ---------- NEW HIRE REPORT CARDS ---------- */
@@ -3237,9 +3314,9 @@ function welcome(){const S=[
  <div class="hcard"><h2>What a grade isn't</h2><p>It isn't a prediction for any one recruit, and it isn't a power ranking of who's best this season. It's history: what happened to the players a program or coach had. Older classes have thinner records, and we show exactly how complete our data is.</p></div>
  <div class="acts" style="margin-top:16px"><a class="btn" href="#programs">Look up your team →</a><a class="btn ghost" href="#methods">Full methodology</a><a class="btn ghost" href="#coverage">How complete is our data?</a></div>
  </section></div>`}
-const routes={welcome,wat,hires,playoff,programs:programsHub,compare:programCompare,xferdraft,coverage,bestclasses,switches,fivestars,coaches:coachesHub,crank,c2027,roster,g5,research,data,recruiting,plus,adapt,portal,talent,moveup,recmap,home,everything,find,rankings,players,transfers,predictions,nfl,analytics,stayhome,about,contact,methods};
+const routes={classes,welcome,wat,hires,playoff,programs:programsHub,compare:programCompare,xferdraft,coverage,bestclasses,switches,fivestars,coaches:coachesHub,crank,c2027,roster,g5,research,data,recruiting,plus,adapt,portal,talent,moveup,recmap,home,everything,find,rankings,players,transfers,predictions,nfl,analytics,stayhome,about,contact,methods};
 const ALIAS={juco:'find',finder:'find',library:'research','war-room':'rankings','board-tags':'players','vetting-sheet':'methods'};
-function go(){if(!D)return;if(countObserver){countObserver.disconnect();countObserver=null}playerOpenSerial++;document.getElementById('teambar').hidden=true;let r=(location.hash||'#home').slice(1);if(!auxReady&&r!=='home'){app.innerHTML='<div class="page"><p class="empty" role="status">Loading site data…</p></div>';return}{const k=r.indexOf('/'),kind=k>0?r.slice(0,k):'';if(kind==='rankings'&&['programs','coaches','lean','conf','position','rising'].includes(r.slice(k+1))){const m=r.slice(k+1);rkMode=m==='lean'?'coaches':m;coView=m==='lean'?'lean':'dev';rkAll=false;r='rankings'}if(kind==='methods'){const sec=r.slice(k+1);r='methods';window._after=()=>requestAnimationFrame(()=>{const t=document.getElementById('m-'+sec);if(t)t.scrollIntoView({block:'start'})})}if(kind==='compare'){stopTour();setNav('compare');programCompare(r);subnav('compare');window.scrollTo(0,0);go.ran=1;return}if(kind==='find'){const parts=r.split('/');if(parts.length===3&&Object.keys(POS).includes(parts[1])&&/^(any|[02345])$/.test(parts[2])){fType='hs';fP=parts[1];fS=parts[2]==='any'?'':parts[2];fSt='';fFCS=false;fRk='prog';fAll=false;fY=[2002,2023];r='find'}}if(kind==='players'&&r.startsWith('players/school/')){let school=r.slice('players/school/'.length),year=null;const cl=school.match(/\/class\/(\d{4})$/);if(cl){year=+cl[1];school=school.slice(0,cl.index)}try{school=decodeURIComponent(school)}catch(e){}stopTour();setNav('players');players(school,year);subnav('players');window.scrollTo(0,0);go.ran=1;return}if(['p','c','pl','cmp','r'].includes(kind)){let arg=r.slice(k+1);try{arg=decodeURIComponent(arg)}catch(e){}stopTour();setNav({p:'programs',c:'coaches',pl:'players',cmp:'coaches',r:'recruiting'}[kind]);subnav({p:'programs',c:'coaches',pl:'players',cmp:'coaches',r:'roster'}[kind],true);if(kind==='r')rosterTeam(arg);else profPage(kind,arg);window.scrollTo(0,0);go.ran=1;return}}if(ALIAS[r]){if(r==='coaches')rkMode='coaches';if(r==='juco')fType='juco';r=ALIAS[r]}const f=routes[r]||home,navRoute=r==='rankings'&&['coaches','rising'].includes(rkMode)?'crank':routes[r]?r:'home';stopTour();setNav(navRoute);f();subnav(navRoute);if(go.ran)window.scrollTo(0,0);go.ran=1;if(window._after){const a=window._after;window._after=null;a()}}
+function go(){if(!D)return;if(countObserver){countObserver.disconnect();countObserver=null}playerOpenSerial++;document.getElementById('teambar').hidden=true;let r=(location.hash||'#home').slice(1);if(!auxReady&&r!=='home'){app.innerHTML='<div class="page"><p class="empty" role="status">Loading site data…</p></div>';return}{const k=r.indexOf('/'),kind=k>0?r.slice(0,k):'';if(kind==='rankings'&&['programs','coaches','lean','conf','position','rising'].includes(r.slice(k+1))){const m=r.slice(k+1);rkMode=m==='lean'?'coaches':m;coView=m==='lean'?'lean':'dev';rkAll=false;r='rankings'}if(kind==='methods'){const sec=r.slice(k+1);r='methods';window._after=()=>requestAnimationFrame(()=>{const t=document.getElementById('m-'+sec);if(t)t.scrollIntoView({block:'start'})})}if(kind==='compare'){stopTour();setNav('compare');programCompare(r);subnav('compare');window.scrollTo(0,0);go.ran=1;return}if(kind==='find'){const parts=r.split('/');if(parts.length===3&&Object.keys(POS).includes(parts[1])&&/^(any|[02345])$/.test(parts[2])){fType='hs';fP=parts[1];fS=parts[2]==='any'?'':parts[2];fSt='';fFCS=false;fRk='prog';fAll=false;fY=[2002,2023];r='find'}}if(kind==='players'&&r.startsWith('players/school/')){let school=r.slice('players/school/'.length),year=null;const cl=school.match(/\/class\/(\d{4})$/);if(cl){year=+cl[1];school=school.slice(0,cl.index)}try{school=decodeURIComponent(school)}catch(e){}stopTour();setNav('players');players(school,year);subnav('players');window.scrollTo(0,0);go.ran=1;return}if(kind==='class'){let arg=r.slice(k+1);try{arg=decodeURIComponent(arg)}catch(e){}stopTour();setNav('programs');subnav('programs',true);classPage(arg);window.scrollTo(0,0);go.ran=1;return}if(['p','c','pl','cmp','r'].includes(kind)){let arg=r.slice(k+1);try{arg=decodeURIComponent(arg)}catch(e){}stopTour();setNav({p:'programs',c:'coaches',pl:'players',cmp:'coaches',r:'recruiting'}[kind]);subnav({p:'programs',c:'coaches',pl:'players',cmp:'coaches',r:'roster'}[kind],true);if(kind==='r')rosterTeam(arg);else profPage(kind,arg);window.scrollTo(0,0);go.ran=1;return}}if(ALIAS[r]){if(r==='coaches')rkMode='coaches';if(r==='juco')fType='juco';r=ALIAS[r]}const f=routes[r]||home,navRoute=r==='rankings'&&['coaches','rising'].includes(rkMode)?'crank':routes[r]?r:'home';stopTour();setNav(navRoute);f();subnav(navRoute);if(go.ran)window.scrollTo(0,0);go.ran=1;if(window._after){const a=window._after;window._after=null;a()}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-possort]');if(!a)return;e.preventDefault();document.querySelectorAll('.ask.pop').forEach(p=>p.remove());rkMode='coaches';coView='dev';coQ='';coConf='';coSort='pos:'+a.dataset.possort;rkAll=false;goTo('rankings',()=>{})},true);
 app.addEventListener('click',e=>{const a=e.target.closest('a[data-coach]');if(a){e.preventDefault();document.querySelectorAll('.ask').forEach(p=>p.remove());location.hash='#c/'+enc(a.dataset.coach)}});
 
@@ -3354,7 +3431,7 @@ function askOverall(spec){
   return `<p><b>${esc(conclusion)}</b></p><div class="avtable scroll"><table><thead><tr><th>Program</th><th>Grade</th><th>Graded</th><th>Above expected / player</th></tr></thead><tbody>${list.map(p=>`<tr><td><a href="#p/${enc(p.name)}">${esc(p.name)}</a></td><td>${esc(p.g||'—')}</td><td>${p.npp??'—'}</td><td>${askSigned(p.dpp)}</td></tr>`).join('')}</tbody></table></div><p class="small">Overall program report cards; eligible recruiting classes 2002–2023, drafts through 2026. This is historical development relative to expectations, not a guarantee of future results. <a href="#methods">Methods</a> · <a href="#rankings/programs">Program rankings</a>${list.length===2?' · <a href="'+pcCompareHref(list[0].name,list[1].name)+'">Compare side by side →</a>':''}</p>`;
 }
 function askPosition(spec,rows){
-  const bundle=finderGroups(rows,{star:spec.star,state:'',y0:2002,y1:2023,includeFCS:false,coach:false});
+  const bundle={progs:rows};   // /api/finder group totals
   const eligible=bundle.progs.filter(p=>p.ge>=SMIN&&!p.low).sort((a,b)=>b.v-a.v);
   const selected=spec.teams.length?spec.teams.map(n=>bundle.progs.find(p=>p.k===n)||{k:n,n:0,d:0,ge:0,e:0,p:0,v:0,low:false}):eligible.slice(0,5);
   const ok=selected.filter(p=>p.ge>=SMIN&&!p.low).sort((a,b)=>b.v-a.v),a=ok[0],b=ok[1];
@@ -3440,10 +3517,10 @@ function askInit(){
   if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('hashchange',()=>{if(!panel.hidden)close(false)});   // UX audit Dec. 23: don't carry the panel across pages
   panel.addEventListener('click',e=>{const btn=e.target.closest('[data-av-example]');if(btn){input.value=btn.textContent;input.focus()}const link=e.target.closest('a[href^="#"]');if(link)close(link.hash===location.hash)});
   form.onsubmit=async e=>{
-    e.preventDefault();if(busy||!update())return;const q=input.value.trim();if(!q||!D){out.textContent=D?'Enter a question.':'The site data is still loading. Try again shortly.';return}
+    e.preventDefault();if(busy||!update())return;const q=input.value.trim();if(!q){out.textContent='Enter a question.';return}if(!D){out.textContent='The site data is still loading. Try again shortly.';return}
     const coachAns=askCoach(q);const research=coachAns||askResearch(q);const spec=research?null:askResearchTopic(q)?{error:'Vetted does not have a reliable answer for that specific geography or high-school question.'}:askParse(q,D.progs);if(spec?.error){out.innerHTML='<p>'+esc(spec.error)+'</p>'+askReferral(q);return}
     if(!askConsume()){update();return}busy=true;update();out.textContent='Checking Vetted’s historical data…';
-    try{if(research){out.innerHTML=research}else if(spec.pos){const rows=await getFin(spec.pos);out.innerHTML=askPosition(spec,rows)}else out.innerHTML=askOverall(spec)}
+    try{if(research){out.innerHTML=research}else if(spec.pos){const j=await api('finder',{pos:spec.pos,star:spec.star||'',y0:2002,y1:2023});out.innerHTML=askPosition(spec,j.progs.map(p=>({...p})))}else out.innerHTML=askOverall(spec)}
     catch{out.textContent='The supporting data could not load. Try again later. No answer was invented.'}
     finally{busy=false;update();if(out.firstChild)requestAnimationFrame(()=>out.scrollIntoView({block:'start',behavior:'smooth'}))}
   };
@@ -3466,10 +3543,11 @@ function boot(){
   auxReady=false;let failed=false;
   const optional=path=>readJSON(path).catch(()=>null);
   const aux=Promise.all([optional('season.json'),optional('portalwin.json'),optional('coachlvl.json')]).then(([sz,pw,cl])=>{SEAS=sz;PW=pw;CLV=cl;auxReady=true;if(D&&(location.hash||'#home')!=='#home')go()});
-  const core=readJSON('data.json').then(j=>{D=j;go();
-    /* Performance (Dec. 23): player tags (1.3 MB) no longer block the first page. They load next; the page is redrawn with
-       tag chips only if the visitor is still at the top and not typing, so nothing jumps under them. */
-    optional('tags.json').then(t=>{if(!t)return;TAGS=t;const a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);if(!typing&&scrollY<120&&!document.querySelector('[aria-expanded="true"],details[open],dialog[open]'))go()})}).catch(()=>{failed=true;app.innerHTML='<p class="empty" role="status">The site data could not load. Finishing outstanding requests…</p>'});
+  /* Performance (Dec. 23): data.json first (home draws), then idx.json (school list) and tags.json (tag chips). Player rows come
+     from the Worker API page by page. The page is redrawn for tag chips only if the visitor is still at the top and not typing. */
+  const core=readJSON('data.json').then(j=>{D=j;D.tags=D.tags||{};
+    return loadIdx().catch(()=>null).then(()=>{go();
+      optional('tags.json').then(t=>{if(!t)return;TAGS=t;const a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);if(!typing&&scrollY<120&&!document.querySelector('[aria-expanded="true"],details[open],dialog[open]'))go()})})}).catch(e=>{console.error(e);failed=true;app.innerHTML='<p class="empty" role="status">The site data could not load. Finishing outstanding requests…</p>'});
   booting=Promise.all([core,aux]).finally(()=>{booting=null;if(failed)retryBox(app,'The site data could not load.',boot)});return booting;
 }
 boot();

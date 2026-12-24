@@ -802,6 +802,59 @@ for c in coaches:
 SABAN=next(c['raw'] for c in coaches if c['name']=='Nick Saban')
 for c in coaches:
     if c['g'].get('all'): c['g']['all'][1]=round(100*c['raw']/SABAN,1)
+# Likely range (JC Dec. 23: show grade uncertainty). 400 bootstrap resamples (fixed seed) of each coach's players (development),
+# seasons (winning) and signing classes (recruiting, above his school's norm); developing transfers and honors are held fixed, so
+# the range is a lower bound on the real uncertainty. Ported from round2/critique/a10_boot.py. Display only: no grade changes.
+# c['ci'] = [letter at 2.5th percentile, letter at 97.5th percentile].
+import numpy as _np
+def _boot_units(c):
+    g=collections.defaultdict(lambda:[0.0,0.0])
+    for r in byc[c['name']]:
+        if r['exp'] is None: continue
+        k_=id(r['_o']) if r.get('_o') else (r['name'],r['year'],r['committedTo']); g[k_][0]+=r['pts']-_aexp(r); g[k_][1]+=r.get('_w',1)
+    se=[(x['srs'],x['games']) for x in CAREER.get(c['name'],[]) if 2002<=x['year']<=2025 and x['games'] and x.get('srs') is not None]
+    cl=[]
+    for k in c['cls']:
+        oth=[tpct(k[1],y) for (s_,y) in ct if s_==k[1] and not any(kk[0]==y and kk[1]==k[1] for kk in c['cls'])]
+        cl.append((k[3],(k[3]-sum(oth)/len(oth)) if len(oth)>=3 else None))
+    return dict(pl=_np.array(list(g.values())) if g else _np.zeros((0,2)),se=_np.array(se) if se else _np.zeros((0,2)),cl=cl,
+                ns=c['ns'],port=portv(c),hb=c['hon'][0])
+_BU={c['name']:_boot_units(c) for c in coaches}
+_BW={k:w for k,_,_,w in CATS if w>0}
+assert set(_BW)=={'dev','rec','lift','win','port'}, 'bootstrap mirrors these five components; update it if CATS changes'
+def _bcomps(u,rng=None):
+    pl,se,cl=u['pl'],u['se'],u['cl']
+    if rng is not None:
+        if len(pl): pl=pl[rng.integers(0,len(pl),len(pl))]
+        if len(se): se=se[rng.integers(0,len(se),len(se))]
+        if len(cl): cl=[cl[i] for i in rng.integers(0,len(cl),len(cl))]
+    d=[b for a,b in cl if b is not None]
+    return dict(dev=(pl[:,0].sum()/(pl[:,1].sum()+DEVK)) if DEV2 and u['ns']>=4 and len(pl) else None,
+                win=(float((se[:,0]*se[:,1]).sum()/se[:,1].sum()) if len(se) and se[:,1].sum()>=24 else None),
+                rec=(sum(a for a,b in cl)/len(cl) if len(cl)>=2 else None),lift=(sum(d)/len(d) if len(cl)>=2 and d else None),port=u['port'])
+def _bscore(C):
+    out={}
+    pools={k:_np.sort(_np.array([C[c['name']][k] for c in coaches if not c.get('prov') and C[c['name']][k] is not None])) for k in _BW}
+    for c in coaches:
+        ps=ws=0.0
+        for k,w in _BW.items():
+            v=C[c['name']][k]
+            if v is None or not len(pools[k]): continue
+            lo_=_np.searchsorted(pools[k],v,'left'); eq=_np.searchsorted(pools[k],v,'right')-lo_
+            ps+=100*(lo_+.5*eq)/len(pools[k])*w; ws+=w
+        out[c['name']]=max(0,min(100,ps/ws+_BU[c['name']]['hb'])) if ws>=.45 else None
+    return out
+_b0=_bscore({n:_bcomps(u) for n,u in _BU.items()})
+_bad=[c['name'] for c in coaches if c['g'].get('all') and (_b0[c['name']] is None or letter(_b0[c['name']])!=c['g']['all'][0])]
+assert len(_bad)<=2, f'bootstrap does not reproduce published letters: {_bad[:5]}'
+_rng=_np.random.default_rng(20261223); _BS=collections.defaultdict(list)
+for _ in range(400):
+    for n,v in _bscore({n:_bcomps(u,_rng) for n,u in _BU.items()}).items():
+        if v is not None: _BS[n].append(v)
+for c in coaches:
+    if c['g'].get('all') and len(_BS[c['name']])>=200:
+        lo,hi=_np.percentile(_BS[c['name']],[2.5,97.5]); c['ci']=[letter(lo),letter(hi)]
+print('likely ranges', sum(1 for c in coaches if c.get('ci')), 'reproduction misses', _bad)
 # v1.37 (JC, Nov. 22): grade at each school (program cards). Same blend as the overall grade (development 40, winning 25,
 # recruiting 15, recruits above the school's norm 10; developing transfers isn't split by school), using only his seasons
 # at that school, compared with every head coach stint since 2002. His career grade is unchanged.

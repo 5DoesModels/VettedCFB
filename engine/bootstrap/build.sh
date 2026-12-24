@@ -52,5 +52,11 @@ if [ "${REFRESH_SEASON:-0}" = "1" ]; then
   python3 "$R/hire_fit_grades.py" "$SITE" > /tmp/b_hfg.log
 fi
 python3 "$R/apply_hires.py" "$SITE" > /tmp/b_hires.log          # must stay last: current head coaches from hires.json
-python3 "$R/prev_version.py" "$SITE" > /tmp/b_prev.log            # v1.5 letters for comparison on cards (adds fields only)
+python3 "$R/prev_version.py" "$SITE" > /tmp/b_prev.log            # previous-version letters on cards (adds fields only)
+python3 "$REPO/engine/bootstrap/split_players.py" "$SITE" > /tmp/b_split.log   # player records to players.json (must stay last)
+python3 "$REPO/engine/bootstrap/seo_pages.py" "$SITE" > /tmp/b_seo.log   # crawlable summary pages + sitemap (noindex until PUBLIC=1)
+python3 "$REPO/engine/bootstrap/privatize.py" "$SITE" > /tmp/b_priv.log  # player-level files -> encrypted site/_private shards (must stay last; needs ~/vetted_data_key.txt)
+# every built site file must be committable (a *key* rule once hid Brent Key's pages)
+IGN=$(cd "$SITE" && find . -type f | sed 's#^\./#site/#' | (cd "$REPO" && git check-ignore --no-index --stdin) || true)
+[ -z "$IGN" ] || { echo "ERROR: built files ignored by .gitignore:"; echo "$IGN" | head; exit 1; }
 echo "BUILD OK -> $SITE"

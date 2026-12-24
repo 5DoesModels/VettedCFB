@@ -1,5 +1,9 @@
 # never commit the API key
 *key*
+# ...but coach names like Brent Key are site pages, not keys
+!site/coach/*key*
+!site/_private/cp/*key*
+!site/cp/*key*
 *.key
 .env
 cfbd*.txt
@@ -12,3 +16,5 @@ node_modules/
 .wrangler/
 engine/research/round2/*/out/
 engine/research/round2/expectations/oof_*.csv
+# local Worker secrets (DATA_KEY)
+.dev.vars

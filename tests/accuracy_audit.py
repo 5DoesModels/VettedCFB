@@ -10,6 +10,8 @@ nflverse draft picks). Prints confirmed problems with examples; exit code 1 if a
 import collections, csv, datetime, glob, json, os, re, sys, unicodedata
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'engine', 'bootstrap'))
+import privatize
 POOL = '/home/claude/vetted-cfb/engine/data/pool2.json'
 NFLV = '/home/claude/nfl/draft_picks.csv'
 D = json.load(open(f'{SITE}/data.json'))
@@ -53,13 +55,13 @@ C = {c['name']: c for c in D['coaches'] + D.get('pcoaches', [])}
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 prob = []; n = 0
 for name, c in C.items():
-    f = f'{SITE}/cp/{slug(name)}.json'
-    if not os.path.exists(f): continue
+    f = f'cp/{slug(name)}.json'   # coach position player lists: encrypted in site/_private since Dec. 23 (needs the data key)
+    if not os.path.exists(os.path.join(SITE, '_private', f)): continue
     st = collections.defaultdict(list)
     for s in c.get('st') or []: st[s[0]].append((s[1], s[2]))
     for (cn, sc), v in EXTRA.items():
         if cn == name: st[sc] += v
-    for g, rows in json.load(open(f)).items():
+    for g, rows in privatize.read_json(SITE, f).items():
         for x in rows:
             n += 1; nm, cls, school, dy = x[0], x[1], x[3], x[4]
             spans = st.get(school)

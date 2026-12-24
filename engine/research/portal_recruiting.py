@@ -17,6 +17,9 @@ import numpy as np
 D, SITE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 P = json.load(open(D + '/portal.json')); C = json.load(open(D + '/coaches.json')); R = json.load(open(D + '/recruits.json'))
 S = json.load(open(SITE + '/season.json')); R27 = json.load(open(SITE + '/roster27.json'))
+if 'c' not in next(iter(R27['teams'].values())):   # Dec. 23: player lists are private (engine/bootstrap/privatize.py)
+    import os, re; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bootstrap')); import privatize
+    for t, v in R27['teams'].items(): v.update(privatize.read_json(SITE, 'r27/' + privatize.slug(t) + '.json'))
 
 inc = collections.Counter(); inc4 = collections.Counter()
 for x in P:

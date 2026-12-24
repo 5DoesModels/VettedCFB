@@ -15,11 +15,23 @@ def load(site):
     return d, {c['name']: c for c in d['coaches']}, {c['name']: c for c in d.get('pcoaches', [])}
 
 
-def credit(site, name):
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import privatize
+
+
+def cp_lists(site, name):
+    """A coach's position player lists: the public cp/ file of an older site, or the encrypted _private copy (Dec. 23 on)."""
     f = f'{site}/cp/{slug(name)}.json'
-    if not os.path.exists(f): return {}
+    if os.path.exists(f): return json.load(open(f))
+    if os.path.exists(f'{site}/_private/cp/{slug(name)}.json'): return privatize.read_json(site, f'cp/{slug(name)}.json')
+    return None
+
+
+def credit(site, name):
+    lists = cp_lists(site, name)
+    if lists is None: return {}
     out = {}
-    for g, rows in json.load(open(f)).items():
+    for g, rows in lists.items():
         for x in rows:
             k = (x[0], x[1], x[3]); out[k] = out.get(k, 0) + x[9]    # player, class, school -> share of credit
     return out
