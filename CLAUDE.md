@@ -58,3 +58,12 @@ python3 tests/exposure_check.py site http://localhost:8797/   # no bulk player d
 - Web research: WebSearch or WebFetch, or Firecrawl once JC adds a key. Official school pages, Sports Reference, Wikipedia, major outlets.
 - Agents: only for independent audits or verification batches, writing results to files. Never more than needed.
 - End of a session that changed conventions: update this file and `claude/next-session.md`.
+
+## Choosing skills and tools (Dec. 24, 2026; details: `reports/capability-review-dec24.md`)
+- Statistics: data plugin `statistical-analysis` / `validate-data`; Consensus for literature (cite papers); pre-register in `reports/`. Never refit on the 2013–2020 holdouts; the 2027–2028 drafts are reserved for the frozen tests.
+- Football facts: `vetted-data-verify` (two sources, saved URLs). Never feed Sports Reference / Pro Football Reference-derived data to an AI feature (their terms bar it).
+- Code: ponytail by default; superpowers for TDD, debugging and verification; code-review or ponytail-review on PRs; feature-dev agents only for structural work.
+- Security: security-guidance runs automatically; `tests/exposure_check.py` on every data or Worker change; one independent attack-test agent for architecture changes.
+- Accessibility: `tests/a11y_check.cjs`; the AAS accessibility bundle for reviews. UI: impeccable first, then ui-ux-pro-max or taste-skill for options. Diagrams: diagram-design. CI failures: ci-doctor.
+- Third-party skills: read their SKILL.md and scripts before running anything; never pass them keys or private data.
+- Don't push prototypes while preview URLs are on. Prototypes stay in local worktrees.
