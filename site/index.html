@@ -827,6 +827,15 @@ h2.h3l{font-size:19px;line-height:1.12;letter-spacing:-.01em;font-weight:700}.tr
 .prow[aria-current=true]{background:var(--cell);box-shadow:inset 4px 0 0 var(--red)}
 @media(max-width:899px){.pb-grid{display:block}.pb-rep{position:static}.pb-m-hide{display:none}}
 @media(min-width:900px){.pb-d-hide{display:none}}
+.pb-mono{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 14px var(--fd);letter-spacing:.04em;color:var(--pen);background:var(--card)}
+.pbrow{display:flex;gap:12px;align-items:center}.pbrow .pb-who{flex:1;min-width:0}.pbrow .pb-who b{display:block;font-size:17px;line-height:1.25}.pbrow .pb-meta{font-size:14px;color:var(--pen)}.pbrow .pb-meta .pos{font:600 13px var(--fd);letter-spacing:.05em;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px}
+.pbrow .pb-st{text-align:right;flex:0 0 auto}.pbrow .pb-st small{display:block;color:var(--pen);font-size:13px;margin-top:4px}
+.pb-depth{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.pb-col h4{margin:0 0 6px;font:600 13px var(--fu);letter-spacing:.06em;text-transform:uppercase;color:var(--pen)}.pb-col h4 b{font:600 22px var(--fd);color:var(--ink);letter-spacing:0;margin-left:6px}
+.pb-slot{border:1.5px solid var(--line);border-radius:6px;background:var(--card);padding:7px 9px;margin:0 0 6px;font-size:14px;line-height:1.3}.pb-slot small{display:block;color:var(--pen);font-size:12px}
+.pb-slot.out{opacity:.6;text-decoration:line-through}.pb-slot.add{border:2px dashed var(--red);background:transparent}.pb-slot.add small{color:var(--red)}
+.pb-pips{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}.pb-pips i{width:10px;height:10px;border-radius:2px;background:var(--pen);opacity:.55}
+@media(max-width:899px){.pb-page{padding-bottom:calc(150px + env(safe-area-inset-bottom))}.pbrow .pb-st{display:none}.pbrow .pb-mst{display:block!important;margin-top:5px}body.pb-fabaway .avtoggle{transform:translateY(160%);opacity:0;pointer-events:none}.avtoggle{transition:transform .2s,opacity .2s}}
+@media(prefers-reduced-motion:reduce){.avtoggle{transition:none}}
 </style></head><body>
 <a class="skiplink" href="#app" onclick="document.getElementById('app').focus();return false">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1589,6 +1598,7 @@ function stay(k,g){const r=D.stay.find(x=>x[0]===k&&x[1]===g);return r?r.slice(2
 /* Portal Intelligence v2 (branch preview): current-cycle board, player report, destination history, room impact.
    Analysis helpers live in portal-intelligence.js; curated sourced records in portal-intelligence.json. Never changes grades. */
 let PBD=null,pbQ='',pbPos='',pbSt='',pbSort='updated',pbDest={};
+const pbMono=n=>{const w=n.replace(/[^A-Za-z ]/g,'').split(' ').filter(x=>x&&!/^(of|the|at)$/i.test(x));return (w.length>1?w.slice(0,2).map(x=>x[0]).join(''):w[0].slice(0,3)).toUpperCase()};   // neutral initials, never a school mark
 const PB_ST={announced_intent:'dash',entered:'w',reported_commitment:'r',confirmed_commitment:'good',enrolled:'good',returned:''};
 const pbDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 function pbLoad(then){app.innerHTML='<div class="page"><section><h1>Portal board</h1><p class="empty" role="status">Loading…</p></section></div>';const alive=viewGuard();
@@ -1605,8 +1615,8 @@ function pboard(id=''){if(!PBD){pbLoad(()=>pboard(id));return}
    <div class="seg" role="group" aria-label="Position" style="margin:6px 0">${['',...pos].map(p=>`<button type="button" data-pbpos="${p}" aria-pressed="${pbPos===p}">${p||'All'}</button>`).join('')}</div>
    <div class="seg" role="group" aria-label="Status" style="margin:6px 0 10px">${[['','Any status'],...Object.keys(A.labels).filter(k=>cnt(k)).map(k=>[k,A.labels[k]])].map(([k,l])=>`<button type="button" data-pbst="${k}" aria-pressed="${pbSt===k}">${esc(l)}</button>`).join('')}</div>
    <p class="small" role="status" aria-live="polite">${list.length} of ${rows.length} tracked players</p>
-   <div>${list.map(r=>`<a class="prow" href="#pboard/${enc(r.id)}" aria-current="${!!(cur&&r.id===cur.id&&(sel||innerWidth>=900))}" style="text-decoration:none;color:inherit"><span><b>${esc(r.name)}</b><small>${esc(r.position)} · ${esc(r.origin)}${r.destination?' → '+esc(r.destination):''}</small></span><span class="o"><span class="pill ${PB_ST[r.status]||''}">${esc(A.labels[r.status])}</span><small>${pbDate(r.updated)}</small></span></a>`).join('')||'<p class="empty">No tracked player matches. This board is a curated sample, so a missing name doesn\'t mean he isn\'t in the portal.</p>'}</div>`;
-  app.innerHTML=`<div class="page"><section>${sel?'<p class="pb-d-hide" style="margin:0 0 8px"><a href="#pboard">← Portal board</a></p>':''}
+   <div>${list.map(r=>`<a class="prow pbrow" href="#pboard/${enc(r.id)}" aria-current="${!!(cur&&r.id===cur.id&&(sel||innerWidth>=900))}" style="text-decoration:none;color:inherit"><span class="pb-mono" aria-hidden="true">${pbMono(r.origin)}</span><span class="pb-who"><b>${esc(r.name)}</b><span class="pb-meta"><span class="pos">${esc(r.position)}</span>${esc(r.origin)}${r.destination?' → <b style="display:inline;font-size:inherit">'+esc(r.destination)+'</b>':''}</span><span class="pb-mst" style="display:none"><span class="pill ${PB_ST[r.status]||''}">${esc(A.labels[r.status])}</span> <span class="small">${pbDate(r.updated)}</span></span></span><span class="pb-st"><span class="pill ${PB_ST[r.status]||''}">${esc(A.labels[r.status])}</span><small>${pbDate(r.updated)}</small></span></a>`).join('')||'<p class="empty">No tracked player matches. This board is a curated sample, so a missing name doesn\'t mean he isn\'t in the portal.</p>'}</div>`;
+  app.innerHTML=`<div class="page pb-page"><section>${sel?'<p class="pb-d-hide" style="margin:0 0 8px"><a href="#pboard">← Portal board</a></p>':''}
    <div class="${sel?'pb-m-hide':''}"><p class="eyebrow">2027 transfer cycle · preview</p><h1>Portal board</h1>
    <p class="small" style="margin-top:8px">${rows.length} players tracked · reports checked ${pbDate(d.asof)} · ${conf} confirmed destinations · <b>curated sample, not every portal entry</b> · FBS window Jan. 4–13, 2027 (exceptions apply)</p></div>
    <div class="pb-grid"><div class="${sel?'pb-m-hide':''}">${board}</div><div class="pb-rep ${sel?'':'pb-m-hide'}" id="pbrep">${cur?pbReport(cur):''}</div></div>
@@ -1615,7 +1625,7 @@ function pboard(id=''){if(!PBD){pbLoad(()=>pboard(id));return}
   const i=document.getElementById('pbq');i.oninput=()=>{pbQ=i.value;const c=i.selectionStart;pboard(id);const j=document.getElementById('pbq');j.focus();j.setSelectionRange(c,c)};
   document.getElementById('pbsort').onchange=e=>{pbSort=e.target.value;pboard(id)};
   app.querySelectorAll('[data-pbpos]').forEach(b=>b.onclick=()=>{pbPos=b.dataset.pbpos;pboard(id)});app.querySelectorAll('[data-pbst]').forEach(b=>b.onclick=()=>{pbSt=b.dataset.pbst;pboard(id)});
-  pbWire(cur)}
+  pbWire(cur);pbFab()}
 function pbHist(h,who){const {A}=PBD;if(!h.n)return `<p class="small"><b>${A.sampleLabel(0)}.</b> No finished ${who} transfers to compare${h.unfinished?` (${h.unfinished} still in college)`:''}.</p>`;
   const diff=h.actual-h.expected;return `<p style="margin:4px 0"><b>${h.drafted} of ${h.n}</b> drafted (${Math.round(100*h.drafted/h.n)}%) · draft points <b>${h.actual}</b> vs ${h.expected} expected (${diff>=0?'+':'−'}${Math.abs(diff).toFixed(1)})</p>
    <p class="small" style="margin:0">${A.sampleLabel(h.n)}${h.n<5?': too few to read as a pattern':''}${h.unfinished?` · ${h.unfinished} more still in college, not counted`:''}.</p>`}
@@ -1634,14 +1644,19 @@ function pbReport(p){const {d,ro,tr,A}=PBD,teams=ro.teams,lead=A.researchLeads(t
   <h3 style="margin:14px 0 2px">${esc(dest)}: what history shows</h3><p class="small" style="margin:0 0 4px">${esc(pos)} transfers who arrived 2021–25</p>${pbHist(A.history(tr,dest,pos),pos)}
   ${coach?`<p class="small" style="margin:8px 0 2px">Under ${esc(coach)}, anywhere he coached:</p>${pbHist(A.history(tr,coach,pos,true),pos)}`:''}
   <h3 style="margin:14px 0 2px">${esc(dest)}: the ${esc(pos)} room now</h3>${need?`<p style="margin:4px 0"><b>Reported need:</b> ${esc(need.note)}</p>`:''}
-  <table class="pb-room"><thead><tr><th scope="col">Known now</th><th scope="col">Now</th><th scope="col">If he joins</th></tr></thead><tbody>
-  <tr><td>Listed on the 2026 roster <span class="small">(not 2027 returners)</span></td><td>${n===undefined?'<span class="small">not in snapshot</span>':n}</td><td>${n===undefined?'—':n}</td></tr>
-  <tr><td>2027 high school commits${hs.length?` <span class="small">(${hs.map(r=>esc(r[0])).join(', ')})</span>`:''}</td><td>${t.c?hs.length:'<span class="small">not in snapshot</span>'}</td><td>${t.c?hs.length:'—'}</td></tr>
-  <tr><td>Confirmed transfers in${v.in.length?` <span class="small">(${names(v.in)})</span>`:''}</td><td>${v.in.length}</td><td>${v.in.length+sim.delta}</td></tr>
-  <tr><td>Confirmed transfers out${v.out.length?` <span class="small">(${names(v.out)})</span>`:''}</td><td>${v.out.length}</td><td>${v.out.length}</td></tr></tbody></table>
+  ${(()=>{const slot=(t,sm,c='')=>`<div class="pb-slot ${c}">${t}${sm?`<small>${sm}</small>`:''}</div>`,pips=k=>`<span class="pb-pips" aria-hidden="true">${'<i></i>'.repeat(Math.min(k,12))}</span>`;
+    const base=[n===undefined?slot('2026 roster','not in our snapshot'):slot(`${n} on the 2026 roster`,'not verified 2027 returners'+pips(n)),
+      ...(t.c?hs.map(r=>slot(esc(r[0]),'2027 high school commit')):[slot('High school commits','not in our snapshot')]),
+      ...v.in.map(r=>slot(esc(r.name),'confirmed transfer in')),...v.out.map(r=>slot(esc(r.name),'confirmed transfer out','out'))];
+    const k=(n||0)+(t.c?hs.length:0)+v.in.length-v.out.length,add=!sim.already&&p.origin!==dest;
+    return `<div class="pb-depth" role="group" aria-label="${esc(dest)} ${esc(pos)} room, now and if ${esc(p.name)} joins">
+     <div class="pb-col"><h4>Now<b>${k}</b></h4>${base.join('')}</div>
+     <div class="pb-col"><h4>If he joins<b>${k+(add?1:0)}</b></h4>${add?slot(esc(p.name),'hypothetical: has not committed','add'):''}${base.join('')}</div></div>
+     <p class="small" style="margin:0">Count = 2026 roster + 2027 commits + confirmed transfers in − out. A rough room size, not a depth chart of starters.</p>`})()}
   ${v.reportedIn.length||v.intentOut.length?`<p class="small">Also tracked, not counted above: ${v.reportedIn.length?`reported incoming ${names(v.reportedIn)}`:''}${v.reportedIn.length&&v.intentOut.length?'; ':''}${v.intentOut.length?`plans or entries out ${names(v.intentOut)}`:''}.</p>`:''}
-  <div class="pb-hypo"><b>${sim.already?'Already counted':p.origin===dest?'His current school':'Hypothetical'}:</b> ${sim.already?`${esc(p.name)}'s confirmed commitment is already in the table.`:p.origin===dest?'staying adds no new player.':`${esc(p.name)} has not committed to ${esc(dest)}. The last column shows one more ${esc(pos)} only if he did.`} 2027 depth, production and starting roles are not verified.</div>
+  <div class="pb-hypo"><b>${sim.already?'Already counted':p.origin===dest?'His current school':'Hypothetical'}:</b> ${sim.already?`${esc(p.name)}'s confirmed commitment is already in the table.`:p.origin===dest?'staying adds no new player.':`${esc(p.name)} has not committed to ${esc(dest)}. The “If he joins” column adds him only to show the effect.`} 2027 depth, production and starting roles are not verified.</div>
   <p class="small">Snapshots: roster ${esc(ro.asof.roster||'2026')}, commits ${esc(ro.asof.commits||'')}. Research only; no grade is affected.</p></div>`}
+function pbFab(){if(pbFab.on)return;pbFab.on=1;let y=scrollY;addEventListener('scroll',()=>{const on=location.hash.startsWith('#pboard')&&innerWidth<900,d=scrollY-y;y=scrollY;document.body.classList.toggle('pb-fabaway',on&&(d>4||document.body.classList.contains('pb-fabaway')&&d>=0)&&scrollY>80)},{passive:true});addEventListener('hashchange',()=>document.body.classList.remove('pb-fabaway'))}
 function pbWire(p){if(!p)return;const set=s=>{pbDest[p.id]=s;document.getElementById('pbrep').innerHTML=pbReport(p);pbWire(p)};
   document.querySelectorAll('[data-pbdest]').forEach(b=>b.onclick=()=>set(b.dataset.pbdest));const s=document.getElementById('pbdest');if(s)s.onchange=()=>set(s.value)}
 function transfers(){

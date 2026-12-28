@@ -16,7 +16,7 @@ res.setHeader('content-type',({'.html':'text/html','.js':'text/javascript','.jso
  if(width<900)assert.equal(await page.locator('a.prow').first().isVisible(),false,'phone: report is its own view');
  await page.locator('#pbdest').selectOption('Indiana');
  const rep=await page.locator('#pbrep').innerText();
- assert.match(rep,/Indiana: the QB room now/);assert.match(rep,/Hypothetical:/);assert.match(rep,/has not committed to Indiana/);assert.match(rep,/not 2027 returners/i);
+ assert.match(rep,/Indiana: the QB room now/);assert.match(rep,/Hypothetical:/);assert.match(rep,/If he joins/i);assert.match(rep,/has not committed to Indiana/);assert.match(rep,/not verified 2027 returners/i);
  await page.goto(base+'#pboard');await page.locator('#pbq').fill('nothere');assert.match(await page.locator('#app').innerText(),/No tracked player matches/);
  assert.deepEqual(errors,[]); assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scroll');
  await page.close();console.log('PASS portal board interaction and layout '+width);
