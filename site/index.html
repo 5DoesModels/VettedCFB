@@ -1598,7 +1598,7 @@ function stay(k,g){const r=D.stay.find(x=>x[0]===k&&x[1]===g);return r?r.slice(2
 /* Portal Intelligence v2 (branch preview): current-cycle board, player report, destination history, room impact.
    Analysis helpers live in portal-intelligence.js; curated sourced records in portal-intelligence.json. Never changes grades. */
 let PBD=null,pbQ='',pbPos='',pbSt='',pbSort='updated',pbDest={};
-const pbMono=n=>{const w=n.replace(/[^A-Za-z ]/g,'').split(' ').filter(x=>x&&!/^(of|the|at)$/i.test(x));return (w.length>1?w.slice(0,2).map(x=>x[0]).join(''):w[0].slice(0,3)).toUpperCase()};   // neutral initials, never a school mark
+const pbMono=n=>{const w=n.replace(/[^A-Za-z ]/g,'').split(' ').filter(x=>x&&!/^(of|the|at)$/i.test(x));return w.slice(0,2).map(x=>x[0]).join('').toUpperCase()};   // neutral initials, never a school mark
 const PB_ST={announced_intent:'dash',entered:'w',reported_commitment:'r',confirmed_commitment:'good',enrolled:'good',returned:''};
 const pbDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 function pbLoad(then){app.innerHTML='<div class="page"><section><h1>Portal board</h1><p class="empty" role="status">Loading…</p></section></div>';const alive=viewGuard();
