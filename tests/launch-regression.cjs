@@ -305,6 +305,16 @@ console.log('PASS full position leaderboard and safe missing-report links');
  console.log('PASS Ask Vetted filtered Finder deep links and reset of prior filter state');
 })().catch(e=>{console.error(e);process.exitCode=1});
 
+// 2027 transfer window: dates, phase boundaries, and reported intentions never shown as confirmed entries.
+(()=>{
+ const ctx=vm0.createContext({}),a=HTML.indexOf('const PORTAL27=');vm0.runInContext(HTML.slice(a,HTML.indexOf('function rosterHTML(',a)),ctx);
+ const run=x=>vm0.runInContext(x,ctx);
+ assert0.deepEqual(['2027-01-03','2027-01-04','2027-02-08','2027-02-09'].map(d=>run(`portalPhase('${d}')`)),['before','open','open','after']);
+ assert0.match(run("portalWindowHTML('before')"),/January 4 to February 8[\s\S]*Not open yet[\s\S]*not confirmed entries/);
+ for(const ph of ['before','open','after'])assert0.match(run(`portalWindowHTML('${ph}')`),/Reported intention:[\s\S]*Confirmed entry:[\s\S]*Commitment:[\s\S]*No 2027 moves are counted/);
+ console.log('PASS 2027 transfer window dates and reported, confirmed and committed wording');
+})();
+
 // Coach hire historical evidence from the committed source, not fabricated fixtures.
 (()=>{
  const D=readD(),H=JSON.parse(read('hires.json')),R=JSON.parse(read('rising.json'));
@@ -314,17 +324,17 @@ console.log('PASS full position leaderboard and safe missing-report links');
  run(HTML.slice(HTML.indexOf('const STGK='),HTML.indexOf('function compsHTML(')));
  run(HTML.slice(HTML.indexOf('/* ---------- NEW HIRE REPORT CARDS ---------- */'),HTML.indexOf('const routes=')));
  const hist=JSON.parse(run('JSON.stringify(hireHistory(R.moves))'));
- assert0.equal(H.hires.length,20);assert0.equal(H.open.length,3);
- assert0.equal(new Set(H.hires.map(h=>h.school)).size,20);
+ assert0.equal(H.hires.length,24);assert0.equal(H.open.length,0);
+ assert0.equal(new Set(H.hires.map(h=>h.school)).size,24);
  assert0.ok([...H.hires,...H.open].every(h=>h.source.startsWith('https://')));
- assert0.equal(H.hires.filter(h=>h.group==='up').length,3);
- assert0.equal(run("H.hires.filter(h=>findCoach(h.coach)?.g?.all).length"),6);
+ assert0.equal(H.hires.filter(h=>h.group==='up').length,4);
+ assert0.equal(run("H.hires.filter(h=>findCoach(h.coach)?.g?.all).length"),7);
  assert0.deepEqual([hist.n,hist.gradeN,hist.up,hist.same,hist.down,hist.median],[28,19,10,0,9,5]);   // v1.7: school grades on schedule-adjusted winning (SRS)
  assert0.equal((hist.before*100).toFixed(2),'47.28');assert0.deepEqual(hist.years.map(x=>(100*x).toFixed(2)),['44.05','51.86','55.64']);
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Jeff Traylor'))"),/[A-F][+-]? · [0-9.]+\/100/);
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Jason Eck'))"),/Insufficient data/);
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Jake Dickert'))"),/Washington State \(earlier job\)/);
- assert0.equal(run("H.hires.filter(h=>hireCoach(h).includes('Insufficient data')).length"),14);
+ assert0.equal(run("H.hires.filter(h=>hireCoach(h).includes('Insufficient data')).length"),17);
  assert0.match(run("hireHistoryHTML(hireHistory(R.moves))"),/10 higher, 0 unchanged, 9 lower/);
  const tr=H.hires.find(h=>h.coach==='Jeff Traylor').evidence,ec=H.hires.find(h=>h.coach==='Jason Eck').evidence;
  assert0.deepEqual(tr.destination,[[2025,5,7],[2026,6,6]]);
@@ -338,8 +348,8 @@ console.log('PASS full position leaderboard and safe missing-report links');
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Glenn Schumann'))"),/37 NFL draft picks/);
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Cal'||h.school==='Cal'))"),/#p\/California/);
  const fit=H.hires.filter(h=>h.fitGrade.status==='graded'),ungraded=H.hires.filter(h=>h.fitGrade.status==='ungraded');
- assert0.equal(fit.length,8);assert0.equal(ungraded.length,12);
- assert0.deepEqual(fit.map(h=>[h.coach,h.fitGrade.grade,h.fitGrade.coverage]),[['Brian Kelly','B',75],['Jake Dickert','B-',75],['Sonny Cumbie','C-',100],['Bobby Petrino','B',75],['Zach Kittley','B',75],['Lance Taylor','C',100],['Jason Eck','A+',75],['Jeff Traylor','A-',100]]);
+ assert0.equal(fit.length,10);assert0.equal(ungraded.length,14);
+ assert0.deepEqual(fit.map(h=>[h.coach,h.fitGrade.grade,h.fitGrade.coverage]),[['Matt Entz','B-',75],['Chip Lindsey','B',75],['Brian Kelly','B',75],['Jake Dickert','B-',75],['Sonny Cumbie','C-',100],['Bobby Petrino','B',75],['Zach Kittley','B',75],['Lance Taylor','C',100],['Jason Eck','A+',75],['Jeff Traylor','A-',100]]);
  const weights=H.fitMethod.weights;
  for(const h of fit){
    const g=h.fitGrade;
@@ -358,21 +368,21 @@ console.log('PASS full position leaderboard and safe missing-report links');
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Glenn Schumann'))"),/Not graded/);
  assert0.match(run("hireCoach(H.hires.find(h=>h.coach==='Glenn Schumann'))"),/Why no grade/);
  assert0.ok(ungraded.every(h=>h.fitGrade.reason&&!h.fitGrade.grade));
- console.log('PASS eight qualified hire-fit grades, 12 ungraded, weight math, source evidence, missing geography and separate career grade');
+ console.log('PASS ten qualified hire-fit grades, 14 ungraded, weight math, source evidence, missing geography and separate career grade');
  const sorted=JSON.parse(run("JSON.stringify(hireRows(H.hires))"));
- assert0.deepEqual(sorted.slice(0,8).map(h=>h.school),['TCU','Baylor','UTSA','Western Michigan','UTEP','Michigan','Maryland','New Mexico']);
- assert0.equal(sorted.slice(8).every(h=>h.fitGrade.status==='ungraded'),true);
- assert0.deepEqual(sorted.slice(8).map(h=>h.school),sorted.slice(8).map(h=>h.school).sort((a,b)=>a.localeCompare(b)));
- assert0.deepEqual(JSON.parse(run("JSON.stringify(hireRows(H.hires,'','all','B').map(h=>h.school))")),['UTSA','Western Michigan','UTEP']);
+ assert0.deepEqual(sorted.slice(0,10).map(h=>h.school),['TCU','Baylor','UL Monroe','UTSA','Western Michigan','UTEP','Michigan','Wake Forest','Maryland','New Mexico']);
+ assert0.equal(sorted.slice(10).every(h=>h.fitGrade.status==='ungraded'),true);
+ assert0.deepEqual(sorted.slice(10).map(h=>h.school),sorted.slice(10).map(h=>h.school).sort((a,b)=>a.localeCompare(b)));
+ assert0.deepEqual(JSON.parse(run("JSON.stringify(hireRows(H.hires,'','all','B').map(h=>h.school))")),['UL Monroe','UTSA','Western Michigan','UTEP']);
  assert0.equal(run("hireRows(H.hires,'Jason Eck','up','A+').length"),1);
  assert0.equal(run("hireRows(H.hires,'Jason Eck','up','ungraded').length"),0);
- assert0.equal(run("hireRows(H.hires,'','all','ungraded').length"),12);
+ assert0.equal(run("hireRows(H.hires,'','all','ungraded').length"),14);
  assert0.match(run("hireListHTML(hireRows(H.hires))"),/Graded hires[\s\S]*Not graded/);
- assert0.match(run("hireGradeFilters(H.hires,'B')"),/data-hire-grade="B" aria-pressed="true">B \(3\)/);
+ assert0.match(run("hireGradeFilters(H.hires,'B')"),/data-hire-grade="B" aria-pressed="true">B \(4\)/);
  assert0.match(run("hireListHTML(hireRows(H.hires,'Jason Eck','up','ungraded'))"),/No matching hires/);
  console.log('PASS best-first hire score order, alphabetical ungraded, exact grade filters and combined search/move filters');
  console.log('PASS evidence-first raw records, geography denominators, same-state vs cross-state analogs, coordinator evidence and Cal alias');
- console.log('PASS 20 verified hires, 3 open jobs, 6 grades, 14 ungraded, 28 complete historical moves, 19 grade pairs, comparable stint evidence');
+ console.log('PASS 24 verified hires, 0 open jobs, 7 grades, 17 ungraded, 28 complete historical moves, 19 grade pairs, comparable stint evidence');
 })();
 
 // class report cards (Dec. 23): /api/class totals agree with the best-classes study (Alabama 2017: 13 drafted, 8 first-round)

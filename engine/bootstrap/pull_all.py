@@ -1,7 +1,7 @@
 """Restore every raw College Football Data (CFBD) input the Vetted CFB build reads, in a fresh workspace.
 
 Usage:  python3 engine/bootstrap/pull_all.py [step ...]      (no steps = all; re-running skips files already saved)
-Key:    ~/cfbd_key.txt or the CFBD_KEY environment variable. Never commit it.
+Key:    ~/cfbd_key.txt, the CFBD_KEY environment variable, or a network secret for api.collegefootballdata.com. Never commit it.
 Layout: the engine still reads these fixed paths (see engine/bootstrap/README.md):
           /home/claude/vetted-cfb/engine/data/   recruits, draft, coaches, portal          (ENG)
           /root/cfbd_pull/                       rosters, season stats, box scores, 2027 commits, records (RAW)
@@ -12,7 +12,8 @@ calls goes to RAW/pull_log.jsonl.
 """
 import json, os, sys, time, urllib.request
 
-KEY = (os.environ.get('CFBD_KEY') or open(os.path.expanduser('~/cfbd_key.txt')).read()).strip()
+KF = os.path.expanduser('~/cfbd_key.txt')
+KEY = (os.environ.get('CFBD_KEY') or (open(KF).read() if os.path.exists(KF) else '')).strip()   # empty = the cloud environment's network secret adds the header
 ENG = '/home/claude/vetted-cfb/engine/data/'
 RAW = '/root/cfbd_pull/'
 BOX = '/home/claude/foundation/raw_box/'
@@ -25,7 +26,7 @@ def get(path):
     err = None
     for a in range(4):
         try:
-            r = urllib.request.urlopen(urllib.request.Request(API + path, headers={'Authorization': 'Bearer ' + KEY, 'Accept': 'application/json'}), timeout=180)
+            r = urllib.request.urlopen(urllib.request.Request(API + path, headers={**({'Authorization': 'Bearer ' + KEY} if KEY else {}), 'Accept': 'application/json'}), timeout=180)
             b = r.read(); json.loads(b)
             open(LOG, 'a').write(json.dumps(dict(path=path, remaining=r.headers.get('x-calllimit-remaining'), t=time.strftime('%Y-%m-%d %H:%M:%S'))) + '\n')
             time.sleep(0.3)

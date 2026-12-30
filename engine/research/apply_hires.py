@@ -9,8 +9,8 @@ P = {p['name']: p for p in D['progs']}
 ALIAS = {'Cal': 'California', 'Miami (FL)': 'Miami', 'Ole Miss': 'Ole Miss', 'UConn': 'UConn', 'Southern Miss': 'Southern Miss'}
 for h in H['hires']: h['school'] = ALIAS.get(h['school'], h['school'])
 for o in H.get('open', []): o['school'] = ALIAS.get(o['school'], o['school'])
-for h in H['hires']:
-    if h['school'] not in P: print('WARNING: hire school not a program:', h['school'])
+unknown = [x['school'] for x in H['hires'] + H.get('open', []) if x['school'] not in P and x['school'] not in D['fbs']]
+if unknown: sys.exit(f'hires.json: not an FBS school name on the site: {unknown}')   # 'ULM' was only a warning, and UL Monroe kept showing its departed coach
 ALLC = D['coaches'] + D.get('pcoaches', [])
 C = {}
 for c in ALLC: C.setdefault(c['name'], c)

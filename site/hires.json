@@ -1,6 +1,398 @@
 {
-  "asof": "2026-12-14",
+  "asof": "2026-12-29",
   "hires": [
+    {
+      "school": "Fresno State",
+      "coach": "Nick Benedetto",
+      "departing": "Matt Entz",
+      "date": "2026-12-28",
+      "move": "DC → first permanent FBS HC",
+      "group": "other",
+      "prior": null,
+      "source": "https://gobulldogs.com/news/2026/12/28/football-nick-benedetto-named-head-football-coach",
+      "source2": "https://www.kvpr.org/community/2026-12-28/fresno-state-names-nick-benedetto-head-football-coach",
+      "analog": null,
+      "schoolKey": "Fresno State",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            9,
+            4
+          ],
+          [
+            2026,
+            6,
+            6
+          ]
+        ],
+        "footprint": {
+          "state": "CA",
+          "dest_n": 88,
+          "dest_top": [
+            [
+              "CA",
+              71
+            ],
+            [
+              "AZ",
+              4
+            ],
+            [
+              "NE",
+              4
+            ]
+          ],
+          "dest_home": 71
+        },
+        "experience": {
+          "role": "Fresno State defensive coordinator",
+          "facts": "2025 Fresno State defense ranked 10th nationally in yards allowed (285.7 per game) and 16th in scoring (18.8); previously Northern Illinois defensive coordinator.",
+          "source": "https://gobulldogs.com/news/2026/12/28/football-nick-benedetto-named-head-football-coach"
+        }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
+      }
+    },
+    {
+      "school": "Wake Forest",
+      "coach": "Matt Entz",
+      "departing": "Jake Dickert",
+      "date": "2026-12-19",
+      "move": "Non-Power → Power",
+      "group": "up",
+      "prior": "Fresno State",
+      "source": "https://godeacs.com/news/2026/12/19/wake-forest-welcomes-matt-entz-as-new-head-football-coach",
+      "source2": "https://www.thescore.com/ncaaf/news/3687698",
+      "analog": null,
+      "schoolKey": "Wake Forest",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            9,
+            4
+          ],
+          [
+            2026,
+            11,
+            1
+          ]
+        ],
+        "footprint": {
+          "state": "NC",
+          "dest_n": 110,
+          "dest_top": [
+            [
+              "GA",
+              19
+            ],
+            [
+              "NC",
+              18
+            ],
+            [
+              "FL",
+              11
+            ]
+          ],
+          "dest_home": 18,
+          "kind": "school",
+          "label": "Fresno State",
+          "origin_n": 88,
+          "origin_top": [
+            [
+              "CA",
+              71
+            ],
+            [
+              "AZ",
+              4
+            ],
+            [
+              "NE",
+              4
+            ]
+          ],
+          "origin_home": 0,
+          "overlap": 3.9
+        },
+        "recent": {
+          "school": "Fresno State",
+          "w": 15,
+          "l": 10,
+          "rw": 15,
+          "rl": 10,
+          "wp": 0.6,
+          "turn": -0.025,
+          "before": 0.625,
+          "rank": 83,
+          "prior": 80,
+          "lift": -2.333
+        },
+        "comparables": {
+          "same_state": false,
+          "pool": 26,
+          "baseline": 80.4,
+          "matches": [
+            {
+              "coach": "Matt Rhule",
+              "old": "Temple",
+              "new": "Baylor",
+              "year": 2017,
+              "before": 65.4,
+              "results": [
+                8.3,
+                53.8,
+                78.6
+              ]
+            },
+            {
+              "coach": "Nick Rolovich",
+              "old": "Hawai'i",
+              "new": "Washington State",
+              "year": 2020,
+              "before": 65.4,
+              "results": [
+                25.0,
+                57.1,
+                53.8
+              ]
+            },
+            {
+              "coach": "Bryan Harsin",
+              "old": "Boise State",
+              "new": "Auburn",
+              "year": 2021,
+              "before": 64.6,
+              "results": [
+                46.2,
+                37.5,
+                46.2
+              ]
+            }
+          ]
+        }
+      },
+      "fitGrade": {
+        "status": "graded",
+        "grade": "B-",
+        "score": 70.6,
+        "coverage": 75,
+        "scope": "Prior non-Power job",
+        "games": 25,
+        "parts": [
+          {
+            "key": "impact",
+            "label": "Program improvement",
+            "value": -2.5,
+            "unit": "pp",
+            "detail": "Tenure win rate minus the preceding three-season school win rate.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 50,
+            "percentile": 42.0,
+            "score": 65.2,
+            "weight": 35
+          },
+          {
+            "key": "recruiting",
+            "label": "Recruiting improvement",
+            "value": -3,
+            "unit": "ranks",
+            "detail": "Prior average national class rank minus rank under the coach; positive is better.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 47,
+            "percentile": 45.7,
+            "score": 67.45,
+            "weight": 25
+          },
+          {
+            "key": "winning",
+            "label": "Prior job win rate",
+            "value": 60.0,
+            "unit": "%",
+            "detail": "All recorded games in the prior FBS job; includes the Nov. 29 snapshot.",
+            "benchmark": "Other G5/non-Power stints in the Nov. 29, 2026 snapshot",
+            "n": 51,
+            "percentile": 80.4,
+            "score": 88.24,
+            "weight": 15
+          }
+        ],
+        "missing": [
+          "geography"
+        ]
+      }
+    },
+    {
+      "school": "Louisiana Tech",
+      "coach": "Luke Olson",
+      "departing": "Sonny Cumbie",
+      "date": "2026-12-18",
+      "move": "DC → first permanent FBS HC",
+      "group": "other",
+      "prior": null,
+      "source": "https://latechsports.com/news/2026/12/18/luke-olson-named-35th-head-football-coach-at-louisiana-tech",
+      "source2": "https://bossierpress.com/college-football-louisiana-tech-promotes-defensive-coordinator-luke-olson-to-head-coach/",
+      "analog": null,
+      "schoolKey": "Louisiana Tech",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            8,
+            5
+          ],
+          [
+            2026,
+            9,
+            3
+          ]
+        ],
+        "footprint": {
+          "state": "LA",
+          "dest_n": 80,
+          "dest_top": [
+            [
+              "LA",
+              40
+            ],
+            [
+              "TX",
+              31
+            ],
+            [
+              "MS",
+              5
+            ]
+          ],
+          "dest_home": 40
+        },
+        "experience": {
+          "role": "Louisiana Tech defensive coordinator",
+          "facts": "2026 Louisiana Tech led the Sun Belt in takeaways (30) and interceptions (18) through the title game; earlier defensive coordinator at Tulsa and Jacksonville State.",
+          "source": "https://latechsports.com/news/2026/12/18/luke-olson-named-35th-head-football-coach-at-louisiana-tech"
+        }
+      },
+      "fitGrade": {
+        "status": "ungraded",
+        "reason": "No comparable record of at least two FBS head-coaching seasons."
+      }
+    },
+    {
+      "school": "UL Monroe",
+      "coach": "Chip Lindsey",
+      "departing": "Bryant Vincent",
+      "date": "2026-12-18",
+      "move": "OC → returning experienced HC",
+      "group": "return",
+      "prior": null,
+      "source": "https://ulmwarhawks.com/sports/football/roster/coaches/chip-lindsey/4495",
+      "source2": "https://www.knoe.com/2026/12/18/ulm-announces-chip-lindsey-new-head-football-coach/",
+      "analog": null,
+      "schoolKey": "UL Monroe",
+      "evidence": {
+        "destination": [
+          [
+            2025,
+            3,
+            9
+          ],
+          [
+            2026,
+            2,
+            10
+          ]
+        ],
+        "footprint": {
+          "state": "LA",
+          "dest_n": 37,
+          "dest_top": [
+            [
+              "AL",
+              11
+            ],
+            [
+              "TX",
+              7
+            ],
+            [
+              "LA",
+              6
+            ]
+          ],
+          "dest_home": 6,
+          "kind": "coach",
+          "label": "Chip Lindsey",
+          "origin_n": 40,
+          "origin_top": [
+            [
+              "AL",
+              22
+            ],
+            [
+              "GA",
+              13
+            ],
+            [
+              "FL",
+              5
+            ]
+          ],
+          "origin_home": 0,
+          "overlap": 43.2
+        }
+      },
+      "fitGrade": {
+        "status": "graded",
+        "grade": "B",
+        "score": 78.8,
+        "coverage": 75,
+        "scope": "Recorded FBS career",
+        "games": 34,
+        "parts": [
+          {
+            "key": "impact",
+            "label": "Winning above talent",
+            "value": 3.3,
+            "unit": "points",
+            "detail": "Career talent-adjusted scoring margin; used instead of a comparable prior-program turnaround.",
+            "benchmark": "Historical non-Power-peer FBS coaching careers through 2025",
+            "n": 163,
+            "percentile": 83.4,
+            "score": 90.06,
+            "weight": 35
+          },
+          {
+            "key": "geography",
+            "label": "Recruiting-state fit",
+            "value": 43.2,
+            "unit": "%",
+            "detail": "40 tracked coach signees vs 37 destination signees; descriptive distribution overlap.",
+            "benchmark": "Overlap mapped from 0–100% to 40–100 rubric points (not a percentile)",
+            "score": 65.92,
+            "weight": 25
+          },
+          {
+            "key": "winning",
+            "label": "FBS career win rate",
+            "value": 44.1,
+            "unit": "%",
+            "detail": "Career recorded FBS games through 2025, not an isolated current stint.",
+            "benchmark": "Historical non-Power-peer FBS coaching careers through 2025",
+            "n": 166,
+            "percentile": 56.3,
+            "score": 73.8,
+            "weight": 15
+          }
+        ],
+        "missing": [
+          "recruiting"
+        ]
+      }
+    },
     {
       "school": "Colorado State",
       "coach": "Brent Vigen",
@@ -1856,23 +2248,7 @@
       }
     }
   ],
-  "open": [
-    {
-      "school": "Wake Forest",
-      "interim": "Justin Kramer",
-      "source": "https://godeacs.com/news/2026/12/14/general-from-the-quad"
-    },
-    {
-      "school": "Louisiana Tech",
-      "interim": "Dan Sharp",
-      "source": "https://latechsports.com/news/2026/12/13/ryan-ivey-letter-head-football-search"
-    },
-    {
-      "school": "ULM",
-      "interim": null,
-      "source": "https://ulmwarhawks.com/news/2026/12/7/ulm-football-announces-program-update.aspx"
-    }
-  ],
+  "open": [],
   "evidence_asof": "2026-11-29",
   "evidence_sources": {
     "records": "site/portalwin.json, site/season.json",

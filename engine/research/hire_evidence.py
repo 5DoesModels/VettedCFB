@@ -27,6 +27,8 @@ def footprint(coach,school,prior):
 # Only facts from the official hiring announcements or linked official bios.
 # These statistics are not pooled with FBS head-coach grades; scope is explicit.
 experience={
+ 'Nick Benedetto':('Fresno State defensive coordinator','2025 Fresno State defense ranked 10th nationally in yards allowed (285.7 per game) and 16th in scoring (18.8); previously Northern Illinois defensive coordinator.',None),
+ 'Luke Olson':('Louisiana Tech defensive coordinator','2026 Louisiana Tech led the Sun Belt in takeaways (30) and interceptions (18) through the title game; earlier defensive coordinator at Tulsa and Jacksonville State.',None),
  'Brent Vigen':('Montana State head coach (FCS)','74–13 as FCS head coach; 2025 FCS national title; four conference titles.',None),
  'Shannon Dawson':('Miami offensive coordinator','2024 Miami offense: 43.9 points and 537.2 yards per game, both No. 1 nationally; Cam Ward went No. 1 in the 2025 NFL Draft.',None),
  'Matt Powledge':('North Texas defensive coordinator','2026 North Texas went 8–5 and reached the American title game; former Sam Houston player and captain.',None),
